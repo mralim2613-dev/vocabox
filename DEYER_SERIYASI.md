@@ -6,7 +6,8 @@
 > - **Məzmun və skript** bu sənəddən, **texniki və vizual istehsal** isə CLAUDE.md və `reklam/video-sablon/LAYIHE_VIDEO_TELIMATI.md`-dən götürülür (HTML şablonu, Remotion yox; Epidemic musiqi + effektlər; tətbiq ekranı real).
 > - **CTA (bütün seriya):** "Ətraflı məlumat üçün rəyə "Vocabox" yazın." — "Link bio-dadır" və DM əvəzinə. REKLAM_QAYDALARI §5-in DM qaydasına bu seriya üçün istisnadır.
 > - **§2.3 istisnası təsdiqlənib:** məhsul hissəsində bir funksiya kifayətdir.
-> - **Səs:** CLAUDE.md-dəki axınla (Abbas, eleven_v4, tək take). Musiqi danışıqdan ≥10 dB aşağı.
+> - **Səs:** CLAUDE.md-dəki axınla (Abbas, eleven_v4, tək take). Musiqi danışıqdan ≥10 dB aşağı. **ElevenLabs mətni bu sənəddəki skript bloklarından olduğu kimi köçürülmür** — CLAUDE.md §3 "Səs mətni formatı" qaydasına çevrilir (tək abzas, `[curious] [engaging]` … `[confident]` … `[warmly]`, `[pause]`/çox-sözlü teq/"..."/dırnaq yox).
+> - **Ekranda "Gün N / 26" nişanı və "Sabah: ..." yazısı yoxdur** (Gün 02-dən).
 
 > **(Orijinal qeyd)** Bu sənəd başqa bir söhbətdə hazırlanıb.
 > **Necə istifadə etməli:**
@@ -67,7 +68,7 @@ Hər gün bir video. Hər video **dil öyrənmə üsulu haqqında bir faydalı f
 
 - Məhsul hissəsi **fikirdən sonra** gəlir, ondan əvvəl yox. Video Vocabox adı ilə açılmır.
 - Məhsul cümləsi fikri "avtomatlaşdıran alət" kimi təqdim edir, yeni vəd əlavə etmir.
-- Ekranda kiçik seriya nişanı: **"Gün N / 26"** (yalnız yazı, səsdə deyil). Sonluqda kiçik yazı ilə sabahın mövzusu ("Sabah: ...").
+- ~~Seriya nişanı "Gün N / 26" və sonluqda "Sabah: ..."~~ — **Gün 02-dən etibarən YOXDUR** (istifadəçi qərarı, 2026-11-28). Videoda seriya nömrəsi və növbəti mövzu göstərilmir.
 
 ### 2.3 Seriya üçün istisna (✅ istifadəçi təsdiqləyib, 2026-11-28)
 REKLAM_QAYDALARI.md Bölmə 2 hər reklamda ən azı iki funksiya tələb edir. Bu seriyada məhsul hissəsi 5–10 saniyə olduğu üçün **bir funksiya kifayətdir** (qısa story istisnası kimi). Qalan bütün qaydalar (Q1–Q6, Bölmə 4, 5, 8) olduğu kimi qüvvədədir.
@@ -82,7 +83,7 @@ REKLAM_QAYDALARI.md Bölmə 2 hər reklamda ən azı iki funksiya tələb edir. 
 
 ### 2.5 Görüntü (ozansihay-motion skill-i)
 - Hər video **öz dünyasını** fikrin özündən götürür (təqvim, cib, qutu, yol...). Ardıcıl iki video eyni şrifti və eyni imza öğəni təkrar etməsin, hər video əvvəlkilərdən ən azı 3 oxda fərqlənsin.
-- Seriya boyunca sabit qalanlar yalnız bunlardır: "Gün N / 26" nişanı, sonluqdakı Vocabox loqosu, Abbas səsi.
+- Seriya boyunca sabit qalanlar yalnız bunlardır: sonluqdakı Vocabox loqosu, Abbas səsi.
 - Vocabox ekranı sadələşdirilmiş illüstrasiyadır (real tətbiqin rəngləri, qutu adları və quruluşu ilə). Hesabatda belə qeyd olunur.
 
 ### 2.6 Hər skriptdən sonra yoxlama
