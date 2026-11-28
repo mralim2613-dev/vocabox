@@ -1,0 +1,7 @@
+Səsləndirmə: ElevenLabs, model eleven_v4, səs "Abbas - Engaging Delivery" (voice_id IVMbfLv3KqUc4qDj6Yif), tək take (generation 9Z5g92JtAA3NUEmsiPCT, 636 kredit). Flow: 6hkKJJWx8s3hvNRtbnqr
+Söz vaxtları: ElevenLabs eleven_scribe_v1
+Fon musiqisi: Epidemic Sound — "Key to the City", Lovren
+Effektlər (Epidemic Sound): "Objects, Coin, Money, Australian Coins, Down On Soft Surface"; "Clocks, Mechanics, Old, Small, Mechanism, Soft, Light, Repetitive"; "Cartoon, Pop, Small Lid"; "Paper, Handle, Notepad, Several Pages, Flick Through, Flip Over"; "Paper, Friction, Envelope, Slide"
+Şrift: Inter (SIL OFL, sistem)
+Şəkillər: Vocabox loqosu; tətbiqin real ekranları (lokal veb, 2026-11-28): məşq ayarları, "Yaddaş səviyyəsi" — Zəiflər · 1–2 və Mənimsənilmiş
+Epidemic Sound materialları hesabın lisenziyası ilə işlənir; paylaşmadan əvvəl kanalın hesaba bağlı olduğunu yoxlayın. dl/ repoya əlavə edilmir.

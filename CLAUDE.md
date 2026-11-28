@@ -50,9 +50,10 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 | 03 | gun03 | Bir gündə 100 söz niyə işləmir (F2) | gecə-mavi fon, huni + banka, sarı söz çipləri, 3 kanallı hook; Space Grotesk + Caveat; "Walk Around" |
 | 04 | gun04 | Tanımaq və xatırlamaq fərqlidir (F2 yazaraq xatırla) | **ilk brend-palitralı video**; tətbiqin UI dili (kart + yazı xanası), "suitable/uyğun"; Inter; "sockervadd"; real ekranlar lokal vebdən |
 | 05 | gun05 | "Bilirəm" hissi aldada bilər (F2 fləşkart) | brend palitrası; kart + laym "əvvəl de!" qeydi + 1 s taymer, "circumstance/şərait"; Inter; "Mystery by the Night"; "İngilis dili" nişanı yoxdur |
+| 06 | gun06 | Bildiyin sözü təkrarlamaq vaxt itkisidir (F2 yaddaş səviyyəsi) | brend palitrası; vaxt zolağı + "1′" jetonlar + ÇƏTİNLƏR/TANIŞLAR səbətləri; Inter; "Key to the City" |
 
 ## 5. Açıq məsələlər / növbəti addımlar
-- **Növbəti video:** DEYER_SERIYASI.md Gün 06 (Bildiyin sözü təkrarlamaq vaxt itkisidir, F2 "Mənimsənilmiş (6)"). Hook 3 kanalda + dil konteksti (nişansız); rənglər brend.css. Real ekran: lokal veb (`npx vite --port 5173`), kart üçün `Math.random` seed.
+- **Növbəti video:** DEYER_SERIYASI.md Gün 07 (Çətin sözlərə daha çox vaxt ayır, F2 "Zəiflər (1–2)"). Diqqət: Gün 06 ilə mövzu yaxındır (vaxt/çətin sözlər) və eyni "Zəiflər" ekranı işləndi — fərqli bucaq və fərqli real ekran (məs. Zəiflər seçilib başlanmış məşq kartı) seç. Hook 3 kanalda + dil konteksti (nişansız); rənglər brend.css.
 - **Gün 01–03 brend palitrasından kənardır** — istifadəçi istəsə səs krediti xərcləmədən yenidən rənglənə bilər. (Köhnə plandakı 7/8-ci gün sualı artıq aktual deyil.)
 - **video03:** ingiliscə ifadələri Azərbaycan səsi oxuyur — aksent riski. Təklif: ingiliscə hissələri ingilisdilli səslə yaradıb calamaq. Cavab gözlənilir.
 - video02: pleyer saatı saniyədə ~10 s irəliləyir (kiçik qüsur, istəsə düzəldilə bilər, səs krediti tələb etmir).
