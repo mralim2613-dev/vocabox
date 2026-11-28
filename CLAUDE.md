@@ -42,9 +42,10 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 | Gün | Qovluq | Mövzu | Stil xülasəsi |
 |---|---|---|---|
 | 01 | gun01 | Söz əzbərləyirsən, bir həftə sonra unudursan? (F2) | divar təqvimi + qrafit qövslər; Fraunces/Plex; soyuq kağız + təqvim qırmızısı; "Gentle Steps" |
+| 02 | gun02 | Leitner qutuları nədir? (F2, ~1 dəq.) | kraft masa + 5 karton qutu + indeks kartları, "journey" kartı; Barlow Condensed + Newsreader italik; "Tilling Soil" |
 
 ## 5. Açıq məsələlər / növbəti addımlar
-- **Növbəti video:** DEYER_SERIYASI.md Gün 02 (Leitner qutuları nədir?). Diqqət: video04 ilə mövzu oxşardır — vizual olaraq fərqli et. (Köhnə plandakı 7/8-ci gün sualı artıq aktual deyil.)
+- **Növbəti video:** DEYER_SERIYASI.md Gün 03 (Bir gündə 100 söz niyə işləmir). Diqqət: Gün 02 də "100 kart" hook-u işlətdi — hook-u fərqli qur. (Köhnə plandakı 7/8-ci gün sualı artıq aktual deyil.)
 - **video03:** ingiliscə ifadələri Azərbaycan səsi oxuyur — aksent riski. Təklif: ingiliscə hissələri ingilisdilli səslə yaradıb calamaq. Cavab gözlənilir.
 - video02: pleyer saatı saniyədə ~10 s irəliləyir (kiçik qüsur, istəsə düzəldilə bilər, səs krediti tələb etmir).
 - Rus dili üçün story sorğusu mətni hazırlamaq təklif olunub.

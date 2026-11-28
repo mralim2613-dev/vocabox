@@ -1,0 +1,7 @@
+Səsləndirmə: ElevenLabs, model eleven_v4, səs "Abbas - Engaging Delivery" (voice_id IVMbfLv3KqUc4qDj6Yif), tək take (generation qinOFNqgrkGslj8MaSxQ, 889 kredit). Flow: 6hkKJJWx8s3hvNRtbnqr
+Söz vaxtları: ElevenLabs eleven_scribe_v1
+Fon musiqisi: Epidemic Sound — "Tilling Soil", View Points
+Effektlər (Epidemic Sound): "Objects, Container, Cardboard Box, Shoe Box, Remove Lid"; "Paper, Impact, Letter, Drop On Table 02"; "Paper, Friction, Envelope, Slide"
+Şriftlər: Barlow Condensed, Newsreader (SIL OFL, @fontsource; fonts/ qovluğunda)
+Şəkillər: Vocabox loqosu; tətbiqin real ekranları — "Yaddaş qutuları", "Düz cavab · Qutu 3 → 4", "Səhv cavab · Qutu 3 → 2" (video04 çəkilişləri)
+Epidemic Sound materialları hesabın lisenziyası ilə işlənir; paylaşmadan əvvəl kanalın hesaba bağlı olduğunu yoxlayın. dl/ repoya əlavə edilmir.

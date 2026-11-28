@@ -104,7 +104,7 @@ F1 = hazır söz bazaları, F2 = Leitner qutuları, F3 = mətn → lüğət. "M�
 | Gün | Mövzu (başlıq) | Fikir (bir cümlə) | Məhsul | Status |
 |---|---|---|---|---|
 | 01 | Söz əzbərləyirsən, bir həftə sonra unudursan? | Sözlə bir dəfə görüşmək azdır, ona aralarla qayıtmaq lazımdır. | F2 | ✅ **hazırdır (reklam/gun01/vocabox_gun01.mp4)** |
-| 02 | Leitner qutuları nədir? Bir dəqiqəlik izah | Kartları qutulara böl: bildiyin irəli, bilmədiyin geri. | F2 | — |
+| 02 | Leitner qutuları nədir? Bir dəqiqəlik izah | Kartları qutulara böl: bildiyin irəli, bilmədiyin geri. | F2 | ✅ **hazırdır (reklam/gun02/vocabox_gun02.mp4, 57,9 s)** |
 | 03 | Bir gündə 100 söz niyə işləmir | Az, amma aralarla təkrar, bir dəfəlik böyük yükdən yaxşıdır. | F2 | — |
 | 04 | Tanımaq və xatırlamaq fərqlidir | Sözü görəndə tanımaq hələ onu deyə bilmək deyil, özünü yazaraq yoxla. | F2 (yazaraq xatırla) | — |
 | 05 | "Bilirəm" hissi aldada bilər | Cavaba baxmadan əvvəl özün de, sonra yoxla. | F2 (fləşkart) | — |

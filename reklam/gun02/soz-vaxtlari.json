@@ -1,0 +1,794 @@
+[
+ {
+  "i": 0,
+  "text": "Yüz",
+  "start": 0.16,
+  "end": 0.32
+ },
+ {
+  "i": 1,
+  "text": "söz",
+  "start": 0.4,
+  "end": 0.56
+ },
+ {
+  "i": 2,
+  "text": "kartın",
+  "start": 0.64,
+  "end": 0.96
+ },
+ {
+  "i": 3,
+  "text": "var.",
+  "start": 1.04,
+  "end": 1.22
+ },
+ {
+  "i": 4,
+  "text": "Hamısını",
+  "start": 1.562,
+  "end": 2.08
+ },
+ {
+  "i": 5,
+  "text": "hər",
+  "start": 2.16,
+  "end": 2.32
+ },
+ {
+  "i": 6,
+  "text": "gün",
+  "start": 2.4,
+  "end": 2.48
+ },
+ {
+  "i": 7,
+  "text": "təkrar",
+  "start": 2.56,
+  "end": 2.88
+ },
+ {
+  "i": 8,
+  "text": "edirsən.",
+  "start": 2.96,
+  "end": 3.328
+ },
+ {
+  "i": 9,
+  "text": "Bir",
+  "start": 3.63,
+  "end": 3.68
+ },
+ {
+  "i": 10,
+  "text": "həftə",
+  "start": 3.76,
+  "end": 3.96
+ },
+ {
+  "i": 11,
+  "text": "sonra",
+  "start": 4.0,
+  "end": 4.24
+ },
+ {
+  "i": 12,
+  "text": "yorulub",
+  "start": 4.32,
+  "end": 4.64
+ },
+ {
+  "i": 13,
+  "text": "buraxırsan.",
+  "start": 4.72,
+  "end": 5.244
+ },
+ {
+  "i": 14,
+  "text": "Problem",
+  "start": 5.592,
+  "end": 5.92
+ },
+ {
+  "i": 15,
+  "text": "kartlarda",
+  "start": 6.0,
+  "end": 6.48
+ },
+ {
+  "i": 16,
+  "text": "deyil,",
+  "start": 6.56,
+  "end": 6.836
+ },
+ {
+  "i": 17,
+  "text": "sırasındadır.",
+  "start": 7.081,
+  "end": 7.828
+ },
+ {
+  "i": 18,
+  "text": "Leitner",
+  "start": 8.273,
+  "end": 8.64
+ },
+ {
+  "i": 19,
+  "text": "qutuları",
+  "start": 8.72,
+  "end": 9.2
+ },
+ {
+  "i": 20,
+  "text": "bunu",
+  "start": 9.28,
+  "end": 9.52
+ },
+ {
+  "i": 21,
+  "text": "sadə",
+  "start": 9.64,
+  "end": 9.84
+ },
+ {
+  "i": 22,
+  "text": "bir",
+  "start": 9.92,
+  "end": 10.0
+ },
+ {
+  "i": 23,
+  "text": "qaydayla",
+  "start": 10.08,
+  "end": 10.48
+ },
+ {
+  "i": 24,
+  "text": "həll",
+  "start": 10.52,
+  "end": 10.72
+ },
+ {
+  "i": 25,
+  "text": "edir.",
+  "start": 10.8,
+  "end": 10.988
+ },
+ {
+  "i": 26,
+  "text": "Bir",
+  "start": 11.333,
+  "end": 11.44
+ },
+ {
+  "i": 27,
+  "text": "neçə",
+  "start": 11.48,
+  "end": 11.68
+ },
+ {
+  "i": 28,
+  "text": "qutu",
+  "start": 11.72,
+  "end": 11.92
+ },
+ {
+  "i": 29,
+  "text": "götür,",
+  "start": 11.973,
+  "end": 12.217
+ },
+ {
+  "i": 30,
+  "text": "məsələn,",
+  "start": 12.542,
+  "end": 13.12
+ },
+ {
+  "i": 31,
+  "text": "beş.",
+  "start": 13.2,
+  "end": 13.485
+ },
+ {
+  "i": 32,
+  "text": "Bütün",
+  "start": 13.805,
+  "end": 14.08
+ },
+ {
+  "i": 33,
+  "text": "yeni",
+  "start": 14.12,
+  "end": 14.32
+ },
+ {
+  "i": 34,
+  "text": "kartlar",
+  "start": 14.44,
+  "end": 14.72
+ },
+ {
+  "i": 35,
+  "text": "birinci",
+  "start": 14.8,
+  "end": 15.12
+ },
+ {
+  "i": 36,
+  "text": "qutuya",
+  "start": 15.16,
+  "end": 15.44
+ },
+ {
+  "i": 37,
+  "text": "gedir.",
+  "start": 15.52,
+  "end": 15.765
+ },
+ {
+  "i": 38,
+  "text": "Kartı",
+  "start": 16.126,
+  "end": 16.4
+ },
+ {
+  "i": 39,
+  "text": "götür",
+  "start": 16.48,
+  "end": 16.88
+ },
+ {
+  "i": 40,
+  "text": "və",
+  "start": 16.96,
+  "end": 17.12
+ },
+ {
+  "i": 41,
+  "text": "arxasına",
+  "start": 17.2,
+  "end": 17.68
+ },
+ {
+  "i": 42,
+  "text": "baxmadan",
+  "start": 17.733,
+  "end": 18.32
+ },
+ {
+  "i": 43,
+  "text": "əvvəl",
+  "start": 18.4,
+  "end": 18.64
+ },
+ {
+  "i": 44,
+  "text": "cavabı",
+  "start": 18.72,
+  "end": 19.12
+ },
+ {
+  "i": 45,
+  "text": "özün",
+  "start": 19.2,
+  "end": 19.36
+ },
+ {
+  "i": 46,
+  "text": "de.",
+  "start": 19.44,
+  "end": 19.561
+ },
+ {
+  "i": 47,
+  "text": "Bildin?",
+  "start": 19.981,
+  "end": 20.349
+ },
+ {
+  "i": 48,
+  "text": "Kart",
+  "start": 20.78,
+  "end": 21.04
+ },
+ {
+  "i": 49,
+  "text": "bir",
+  "start": 21.2,
+  "end": 21.36
+ },
+ {
+  "i": 50,
+  "text": "qutu",
+  "start": 21.4,
+  "end": 21.6
+ },
+ {
+  "i": 51,
+  "text": "irəli",
+  "start": 21.64,
+  "end": 21.92
+ },
+ {
+  "i": 52,
+  "text": "gedir.",
+  "start": 22.0,
+  "end": 22.203
+ },
+ {
+  "i": 53,
+  "text": "Bilmədin?",
+  "start": 22.616,
+  "end": 23.093
+ },
+ {
+  "i": 54,
+  "text": "Bir",
+  "start": 23.46,
+  "end": 23.52
+ },
+ {
+  "i": 55,
+  "text": "qutu",
+  "start": 23.6,
+  "end": 23.84
+ },
+ {
+  "i": 56,
+  "text": "geri",
+  "start": 23.92,
+  "end": 24.08
+ },
+ {
+  "i": 57,
+  "text": "qayıdır.",
+  "start": 24.12,
+  "end": 24.49
+ },
+ {
+  "i": 58,
+  "text": "Birinci",
+  "start": 24.925,
+  "end": 25.2
+ },
+ {
+  "i": 59,
+  "text": "qutunu",
+  "start": 25.28,
+  "end": 25.68
+ },
+ {
+  "i": 60,
+  "text": "tez-tez",
+  "start": 25.72,
+  "end": 26.08
+ },
+ {
+  "i": 61,
+  "text": "aç,",
+  "start": 26.12,
+  "end": 26.289
+ },
+ {
+  "i": 62,
+  "text": "sonuncunu",
+  "start": 26.532,
+  "end": 27.04
+ },
+ {
+  "i": 63,
+  "text": "seyrək.",
+  "start": 27.16,
+  "end": 27.399
+ },
+ {
+  "i": 64,
+  "text": "Vaxtın",
+  "start": 27.793,
+  "end": 28.16
+ },
+ {
+  "i": 65,
+  "text": "çətin",
+  "start": 28.2,
+  "end": 28.48
+ },
+ {
+  "i": 66,
+  "text": "sözlərə",
+  "start": 28.52,
+  "end": 28.88
+ },
+ {
+  "i": 67,
+  "text": "gedir,",
+  "start": 28.96,
+  "end": 29.218
+ },
+ {
+  "i": 68,
+  "text": "bildiyin",
+  "start": 29.497,
+  "end": 29.84
+ },
+ {
+  "i": 69,
+  "text": "sözlər",
+  "start": 29.92,
+  "end": 30.24
+ },
+ {
+  "i": 70,
+  "text": "isə",
+  "start": 30.32,
+  "end": 30.56
+ },
+ {
+  "i": 71,
+  "text": "sakitcə",
+  "start": 30.6,
+  "end": 31.04
+ },
+ {
+  "i": 72,
+  "text": "irəliləyir.",
+  "start": 31.12,
+  "end": 31.587
+ },
+ {
+  "i": 73,
+  "text": "Bir",
+  "start": 31.983,
+  "end": 32.08
+ },
+ {
+  "i": 74,
+  "text": "müddət",
+  "start": 32.12,
+  "end": 32.4
+ },
+ {
+  "i": 75,
+  "text": "sonra",
+  "start": 32.48,
+  "end": 32.88
+ },
+ {
+  "i": 76,
+  "text": "hansı",
+  "start": 32.96,
+  "end": 33.28
+ },
+ {
+  "i": 77,
+  "text": "sözün",
+  "start": 33.32,
+  "end": 33.6
+ },
+ {
+  "i": 78,
+  "text": "çətin",
+  "start": 33.68,
+  "end": 33.92
+ },
+ {
+  "i": 79,
+  "text": "olduğunu",
+  "start": 34.0,
+  "end": 34.48
+ },
+ {
+  "i": 80,
+  "text": "qutular",
+  "start": 34.533,
+  "end": 34.96
+ },
+ {
+  "i": 81,
+  "text": "özü",
+  "start": 35.04,
+  "end": 35.2
+ },
+ {
+  "i": 82,
+  "text": "göstərir.",
+  "start": 35.28,
+  "end": 35.645
+ },
+ {
+  "i": 83,
+  "text": "Yəni",
+  "start": 36.059,
+  "end": 36.4
+ },
+ {
+  "i": 84,
+  "text": "hər",
+  "start": 36.427,
+  "end": 36.56
+ },
+ {
+  "i": 85,
+  "text": "gün",
+  "start": 36.64,
+  "end": 36.88
+ },
+ {
+  "i": 86,
+  "text": "yüz",
+  "start": 36.92,
+  "end": 37.04
+ },
+ {
+  "i": 87,
+  "text": "kart",
+  "start": 37.12,
+  "end": 37.36
+ },
+ {
+  "i": 88,
+  "text": "yox,",
+  "start": 37.44,
+  "end": 37.609
+ },
+ {
+  "i": 89,
+  "text": "ön",
+  "start": 37.952,
+  "end": 38.08
+ },
+ {
+  "i": 90,
+  "text": "qutudakı",
+  "start": 38.16,
+  "end": 38.72
+ },
+ {
+  "i": 91,
+  "text": "bir",
+  "start": 38.76,
+  "end": 38.8
+ },
+ {
+  "i": 92,
+  "text": "neçə",
+  "start": 38.88,
+  "end": 39.12
+ },
+ {
+  "i": 93,
+  "text": "kart.",
+  "start": 39.2,
+  "end": 39.31
+ },
+ {
+  "i": 94,
+  "text": "Vocabox-da",
+  "start": 39.813,
+  "end": 40.56
+ },
+ {
+  "i": 95,
+  "text": "bu",
+  "start": 40.6,
+  "end": 40.64
+ },
+ {
+  "i": 96,
+  "text": "qutular",
+  "start": 40.68,
+  "end": 41.04
+ },
+ {
+  "i": 97,
+  "text": "hazırdır:",
+  "start": 41.12,
+  "end": 41.581
+ },
+ {
+  "i": 98,
+  "text": "altı",
+  "start": 41.972,
+  "end": 42.24
+ },
+ {
+  "i": 99,
+  "text": "qutu,",
+  "start": 42.32,
+  "end": 42.88
+ },
+ {
+  "i": 100,
+  "text": "yeni",
+  "start": 42.96,
+  "end": 43.12
+ },
+ {
+  "i": 101,
+  "text": "kart",
+  "start": 43.2,
+  "end": 43.44
+ },
+ {
+  "i": 102,
+  "text": "üçüncüdən",
+  "start": 43.52,
+  "end": 44.0
+ },
+ {
+  "i": 103,
+  "text": "başlayır.",
+  "start": 44.04,
+  "end": 44.431
+ },
+ {
+  "i": 104,
+  "text": "Düz",
+  "start": 44.853,
+  "end": 45.04
+ },
+ {
+  "i": 105,
+  "text": "cavab",
+  "start": 45.08,
+  "end": 45.36
+ },
+ {
+  "i": 106,
+  "text": "bir",
+  "start": 45.44,
+  "end": 45.52
+ },
+ {
+  "i": 107,
+  "text": "qutu",
+  "start": 45.6,
+  "end": 45.84
+ },
+ {
+  "i": 108,
+  "text": "irəli,",
+  "start": 45.92,
+  "end": 46.56
+ },
+ {
+  "i": 109,
+  "text": "səhv",
+  "start": 46.6,
+  "end": 46.8
+ },
+ {
+  "i": 110,
+  "text": "cavab",
+  "start": 46.84,
+  "end": 47.2
+ },
+ {
+  "i": 111,
+  "text": "bir",
+  "start": 47.28,
+  "end": 47.36
+ },
+ {
+  "i": 112,
+  "text": "qutu",
+  "start": 47.44,
+  "end": 47.6
+ },
+ {
+  "i": 113,
+  "text": "geri.",
+  "start": 47.68,
+  "end": 47.885
+ },
+ {
+  "i": 114,
+  "text": "Yüz",
+  "start": 48.23,
+  "end": 48.4
+ },
+ {
+  "i": 115,
+  "text": "söz",
+  "start": 48.48,
+  "end": 48.72
+ },
+ {
+  "i": 116,
+  "text": "kartın",
+  "start": 48.84,
+  "end": 49.12
+ },
+ {
+  "i": 117,
+  "text": "var.",
+  "start": 49.2,
+  "end": 49.308
+ },
+ {
+  "i": 118,
+  "text": "İndi",
+  "start": 49.606,
+  "end": 49.84
+ },
+ {
+  "i": 119,
+  "text": "onları",
+  "start": 49.92,
+  "end": 50.24
+ },
+ {
+  "i": 120,
+  "text": "hər",
+  "start": 50.267,
+  "end": 50.4
+ },
+ {
+  "i": 121,
+  "text": "gün",
+  "start": 50.48,
+  "end": 50.64
+ },
+ {
+  "i": 122,
+  "text": "yox,",
+  "start": 50.68,
+  "end": 50.877
+ },
+ {
+  "i": 123,
+  "text": "qutu-qutu",
+  "start": 51.169,
+  "end": 51.6
+ },
+ {
+  "i": 124,
+  "text": "təkrar",
+  "start": 51.68,
+  "end": 52.0
+ },
+ {
+  "i": 125,
+  "text": "edirsən.",
+  "start": 52.08,
+  "end": 52.425
+ },
+ {
+  "i": 126,
+  "text": "Ətraflı",
+  "start": 52.776,
+  "end": 53.2
+ },
+ {
+  "i": 127,
+  "text": "məlumat",
+  "start": 53.24,
+  "end": 53.6
+ },
+ {
+  "i": 128,
+  "text": "üçün",
+  "start": 53.68,
+  "end": 54.0
+ },
+ {
+  "i": 129,
+  "text": "rəyə",
+  "start": 54.08,
+  "end": 54.32
+ },
+ {
+  "i": 130,
+  "text": "Vocabox",
+  "start": 54.4,
+  "end": 54.88
+ },
+ {
+  "i": 131,
+  "text": "yazın.",
+  "start": 54.96,
+  "end": 55.52
+ }
+]
