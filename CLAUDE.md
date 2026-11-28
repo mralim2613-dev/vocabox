@@ -9,6 +9,7 @@
 Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, məzmun planı, qısa şaquli reklam/kontent videoları (Reels/TikTok/Shorts).
 
 ## 2. Əvvəlcə oxu (bu sırayla)
+00. `DEYER_DAVAM_TELIMATI.md` — **yeni agent buradan başlayır:** hazır prompt, dəyişməz qaydalar, addım-addım istehsal, yoxlama siyahısı (etalon video: `reklam/gun07/`).
 0. `DEYER_SERIYASI.md` — **cari iş:** 26 günlük dəyər seriyası (mövzu, skript, status).
 0a. `AUDITORIYA_PROBLEMLERI.md` — auditoriyanın 4 real problemi (kurs nəticəsizliyi, üsul çoxluğu, internet texnikaları, danışanda söz tapmamaq) + hook tipləri (müşahidə / kontrast / səhvin adı, nəqli cümlə). **Skriptlər buradan başlayır, fləşkartdan yox.**
 1. `REKLAM_QAYDALARI.md` — **məcburi**, hər şeydən üstündür (Q1–Q6 qadağalar, CTA qaydası).
@@ -62,17 +63,5 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 - Rus dili üçün story sorğusu mətni hazırlamaq təklif olunub.
 - Strategiya bölmə 12-dəki sahib qərarları (qiymət, zəmanət, ödəniş yolu və s.) hələ təsdiqlənməyib → reklamlarda qiymət/pulsuz yoxdur.
 
-## 6. Video istehsal axını (qısa)
-Şablon: `reklam/video-sablon/` (build.py, frames.cjs, sheet.py, mix.py, reel.src.ornek.html).
-1. `reklam/videoNN-ad/{dl,img,work}` yarat; `brend.md`, `img/logo.svg`, şablon skriptlərini, `.gitignore`-u əvvəlki videodan kopyala.
-2. `skript.txt` yaz (REKLAM_QAYDALARI yoxlaması, CTA = mesaj). ~45–65 söz, 20–30 s.
-3. Səs (tək take) → `dl/vo.mp3`; `ffmpeg silencedetect` ilə fasilələri yoxla.
-4. Transkripsiya: `creative_transcribe_audio` (connect_from = TTS node id) → `dl/words.json` → `soz-vaxtlari.json` (skriptlə söz-söz assert).
-5. Real ekranları Playwright ilə çək → `img/`.
-6. Musiqi + effektlər (Epidemic) → `dl/`.
-7. `work/reel.src.html` yaz (hər kadr `render(t)`; hadisələr sözlərə bağlı `IX('söz')`; altyazı y=1418, təhlükəsiz zona y 250–1536, sağ-aşağı 140 px boş). `build.py`-də yer tutucuları (`__WORDS__`, `__LOGO__`, şəkillər) uyğunlaşdır.
-8. `python3 -I work/build.py "$PWD"` → `node work/frames.cjs work/reel.html work/checkN --at 0,1,...` → `python3 -I work/sheet.py work/checkN work/sheetN.png 8` → bax, düzəlt. (`rm` ilə glob silmə bloklanır — yeni checkN qovluğu yarat.)
-9. Tam render: 3 paralel `frames.cjs` (0–a, a–b, b–TT) → `work/frames`.
-10. `python3 -I ../video-sablon/mix.py N MUS sfx.json videoNN.mp4` → yoxla: kadr sayı = T×30, 30/1, musiqi ≥10 dB aşağı, pik ≤ −1 dBFS; final kadrlara bax.
-11. Sənədlər: `vurgu-yoxlama.md`, `stil-karti.md`, `lisenziyalar.txt`, `uz-qabigi.png`; `MEZMUN_PLANI.md`-də günü ✅ et; commit + push; `SendUserFile` ilə mp4 + üz qabığını göndər.
-12. Dürüstlük: səsi qulaqla yoxlaya bilmirsən — həmişə istifadəçiyə dinləməsini de.
+## 6. Video istehsal axını
+Dəyər seriyası üçün **aktual axın `DEYER_DAVAM_TELIMATI.md` bölmə 3-dədir** (şablon fayllar: `reklam/video-sablon/deyer/`, real ekran skriptləri: `reklam/video-sablon/deyer/cap/`, söz vaxtları: `reklam/video-sablon/deyer/soz_vaxtlari.py`, brend rəngləri: `reklam/video-sablon/brend.css`). Köhnə videoNN axını (DM CTA, 20–30 s) artıq işlədilmir.
