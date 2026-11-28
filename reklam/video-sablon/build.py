@@ -1,6 +1,7 @@
 import json,base64,re,sys
 d=sys.argv[1]
 src=open(d+'/work/reel.src.html',encoding='utf-8').read()
+sys.path.insert(0,__import__('os').path.join(d,'..','video-sablon'));from brend_check import brend;src=brend(src)  # brend rəngləri: yalnız brend.css
 b64=lambda p,m:'data:%s;base64,%s'%(m,base64.b64encode(open(p,'rb').read()).decode())
 logo=open(d+'/img/logo.svg',encoding='utf-8').read()
 logo=re.sub(r'<svg ','<svg width="100%" height="100%" ',logo,count=1)

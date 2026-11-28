@@ -1,0 +1,24 @@
+/* Vocabox brend rəngləri — mənbə: src/styles/app.css :root (tətbiqin öz tokenləri).
+   Bütün videolar YALNIZ bu dəyişənləri işlədir. build.py bu faylı __BREND__ yer tutucusunun yerinə qoyur
+   və reel.src.html-də burada olmayan #hex rəngi tapsa, build-i dayandırır. */
+:root{
+ --bg:#f5f4ef;      /* tətbiq fonu (--bg) */
+ --paper:#ffffff;   /* kart/panel (--paper) */
+ --ink:#172f29;     /* mətn (--ink) */
+ --muted:#6b7872;   /* ikinci dərəcəli mətn (--muted) */
+ --line:#e2e7e1;    /* xətt (--line) */
+ --p:#204e40;       /* əsas yaşıl (--green) */
+ --pd:#15382d;      /* tünd yaşıl (button.primary:hover) */
+ --pdd:#173b30;     /* ən tünd yaşıl (.toast) */
+ --pl:#eef2e9;      /* açıq yaşıl (.pill, .box b) */
+ --pl2:#f1f5e9;     /* açıq yaşıl 2 (.note) */
+ --y:#d8ed9b;       /* laym vurğu (--lime) */
+ --yd:#8fd463;      /* laym tünd (loqo accentGrad) */
+ --meter:#91b477;   /* qutu göstəricisi (.meter i) */
+ --ok:#e4f2d7;      /* düz cavab fonu (.choices .correct) */
+ --okb:#81a665;     /* düz cavab çərçivəsi */
+ --red:#a33c3c;     /* səhv/xəbərdarlıq (--red) */
+ --bad:#fff0ed;     /* səhv cavab fonu (.choices .incorrect) */
+ --badb:#b44b4b;    /* səhv cavab çərçivəsi */
+ --gr:#16a34a;      /* altyazı vurğusu (şablon, LAYIHE_VIDEO_TELIMATI §1) */
+}

@@ -9,6 +9,7 @@
 > - **Səs:** CLAUDE.md-dəki axınla (Abbas, eleven_v4, tək take). Musiqi danışıqdan ≥10 dB aşağı. **ElevenLabs mətni bu sənəddəki skript bloklarından olduğu kimi köçürülmür** — CLAUDE.md §3 "Səs mətni formatı" qaydasına çevrilir (tək abzas, `[curious] [engaging]` … `[confident]` … `[warmly]`, `[pause]`/çox-sözlü teq/"..."/dırnaq yox).
 > - **Ekranda "Gün N / 26" nişanı və "Sabah: ..." yazısı yoxdur** (Gün 02-dən).
 > - **Hook 3 kanalda (Gün 03-dən, 2026-11-28 qərarı):** 0–3 s ərzində eyni fikri üç yolla ver: (1) **mətn hook-u** — ilk kadrdan ekranda böyük, qısa yazı; (2) **səs hook-u** — ilk cümlə, aydın və konkret (ziddiyyət/sual), izahsız; (3) **vizual hook** — ilk saniyədə fikri göstərən hərəkət. Üçü eyni anda başlayır və bir-birini təkrar yox, tamamlayır. Skriptdə və stil kartında üçü ayrıca yazılır.
+> - **Hook dil öyrənmə kontekstini ilk saniyədə verir (Gün 04-dən):** videonu ilk dəfə görən adam 1 saniyədə bunun **xarici dil / söz öyrənmək** barədə olduğunu anlamalıdır. Mətn hook-unda "ingilis dili" (və ya hədəf dil) və ya "söz öyrən…" ifadəsi + real xarici söz (tərcüməsi ilə) olur; səs hook-unun ilk cümləsində dil və ya "söz öyrənmək" adı çəkilir; vizual hook-da ingiliscə söz/kart görünür. Ümumi "100 söz?" kimi kontekstsiz hook yazılmır.
 > - **CTA balonu:** rəy balonundakı "Vocabox" yazısı balonun **ortasında** (mətn mərkəzdən böyüyür).
 
 > **(Orijinal qeyd)** Bu sənəd başqa bir söhbətdə hazırlanıb.
@@ -85,7 +86,8 @@ REKLAM_QAYDALARI.md Bölmə 2 hər reklamda ən azı iki funksiya tələb edir. 
 
 ### 2.5 Görüntü (ozansihay-motion skill-i)
 - Hər video **öz dünyasını** fikrin özündən götürür (təqvim, cib, qutu, yol...). Ardıcıl iki video eyni şrifti və eyni imza öğəni təkrar etməsin, hər video əvvəlkilərdən ən azı 3 oxda fərqlənsin.
-- Seriya boyunca sabit qalanlar yalnız bunlardır: sonluqdakı Vocabox loqosu, Abbas səsi.
+- Seriya boyunca sabit qalanlar: sonluqdakı Vocabox loqosu, Abbas səsi və **rəng palitrası** (2026-11-28 düzəlişi).
+- **Rənglər həmişə layihənin brend rəngləridir** (`reklam/video-sablon/brend.css`, mənbə: `src/styles/app.css`). Fərqlənmə oxu rəng ola bilməz; fərq material/metafora, kompozisiya, hərəkət, imza öğə, şrift və musiqi ilə qurulur. `build.py` brenddən kənar #hex rəngi tapsa dayanır. Gün 01–03 bu qaydadan əvvəl hazırlanıb və brend palitrasından kənardır (səbəb: bu bənd əvvəl "sabit yalnız loqo və səs" deyirdi, `LAYIHE_VIDEO_TELIMATI.md` §3 ilə ziddiyyət təşkil edirdi).
 - Vocabox ekranı sadələşdirilmiş illüstrasiyadır (real tətbiqin rəngləri, qutu adları və quruluşu ilə). Hesabatda belə qeyd olunur.
 
 ### 2.6 Hər skriptdən sonra yoxlama
@@ -108,7 +110,7 @@ F1 = hazır söz bazaları, F2 = Leitner qutuları, F3 = mətn → lüğət. "M�
 | 01 | Söz əzbərləyirsən, bir həftə sonra unudursan? | Sözlə bir dəfə görüşmək azdır, ona aralarla qayıtmaq lazımdır. | F2 | ✅ **hazırdır (reklam/gun01/vocabox_gun01.mp4)** |
 | 02 | Leitner qutuları nədir? Bir dəqiqəlik izah | Kartları qutulara böl: bildiyin irəli, bilmədiyin geri. | F2 | ✅ **hazırdır (reklam/gun02/vocabox_gun02.mp4, 57,9 s)** |
 | 03 | Bir gündə 100 söz niyə işləmir | Az, amma aralarla təkrar, bir dəfəlik böyük yükdən yaxşıdır. | F2 | ✅ **hazırdır (reklam/gun03/vocabox_gun03.mp4, 49,5 s)** |
-| 04 | Tanımaq və xatırlamaq fərqlidir | Sözü görəndə tanımaq hələ onu deyə bilmək deyil, özünü yazaraq yoxla. | F2 (yazaraq xatırla) | — |
+| 04 | Tanımaq və xatırlamaq fərqlidir | Sözü görəndə tanımaq hələ onu deyə bilmək deyil, özünü yazaraq yoxla. | F2 (yazaraq xatırla) | ✅ **hazırdır (reklam/gun04/vocabox_gun04.mp4, 46,4 s)** |
 | 05 | "Bilirəm" hissi aldada bilər | Cavaba baxmadan əvvəl özün de, sonra yoxla. | F2 (fləşkart) | — |
 | 06 | Bildiyin sözü təkrarlamaq vaxt itkisidir | Vaxtını bildiklərinə yox, çətinlərə ver. | F2 (Mənimsənilmiş 6) | — |
 | 07 | Çətin sözlərə daha çox vaxt ayır | Zəif sözləri ayrıca məşq et. | F2 (Zəiflər 1–2) | — |
