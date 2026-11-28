@@ -1,0 +1,7 @@
+Səsləndirmə: ElevenLabs, model eleven_v4, səs "Abbas - Engaging Delivery" (voice_id IVMbfLv3KqUc4qDj6Yif), tək take (generation v892YyjRxLmMlyGEPFEF, 672 kredit). Flow: 6hkKJJWx8s3hvNRtbnqr
+Söz vaxtları: ElevenLabs eleven_scribe_v1
+Fon musiqisi: Epidemic Sound — "Mystery by the Night", The Waiting World
+Effektlər (Epidemic Sound): "Clocks, Mechanics, Old, Small, Mechanism, Soft, Light, Repetitive"; "Cartoon, Pop, Small Lid"; "Paper, Handle, Notepad, Several Pages, Flick Through, Flip Over"; "Paper, Friction, Envelope, Slide"
+Şrift: Inter (SIL OFL, sistem)
+Şəkillər: Vocabox loqosu; tətbiqin real ekranları (lokal veb, 2026-11-28): fləşkart ön və arxa üzü
+Epidemic Sound materialları hesabın lisenziyası ilə işlənir; paylaşmadan əvvəl kanalın hesaba bağlı olduğunu yoxlayın. dl/ repoya əlavə edilmir.

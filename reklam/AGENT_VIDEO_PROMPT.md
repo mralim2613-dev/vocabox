@@ -171,6 +171,7 @@ Hər `Video.tsx`-də `useFontlar()` çağır (render şriftlər yüklənənə q�
 | 4 | Dəyər seriyası Gün 02 · ümumi · F2 (~1 dəq.) | `reklam/gun02/vocabox_gun02.mp4` | 889 (1 variant) | Kraft masa, 5 karton qutu, mavi xətli indeks kartları, Barlow Condensed + Newsreader italik, real Yaddaş qutuları + Düz/Səhv ekranları, "Tilling Soil". İmza: "journey" kartı çevrilir → "səyahət". |
 | 5 | Dəyər seriyası Gün 03 · ümumi · F2 | `reklam/gun03/vocabox_gun03.mp4` | 749 (1 variant) | Gecə-mavi fon, şüşə huni + banka, sarı söz çipləri, nanə təkrar döngəsi, Space Grotesk + Caveat, "Walk Around". 3 kanallı hook. İmza: huninin daşması + çipdə say nişanı. |
 | 6 | Dəyər seriyası Gün 04 · EN · F2 (yazaraq xatırla) | `reklam/gun04/vocabox_gun04.mp4` | 729 (1 variant) | Brend palitrası (brend.css), tətbiqin UI dili: kart + yazı xanası, Inter, "sockervadd". İmza: "sutable" ✗ → "suitable" ✓. |
+| 7 | Dəyər seriyası Gün 05 · EN · F2 (fləşkart) | `reklam/gun05/vocabox_gun05.mp4` | 672 (1 variant) | Brend palitrası, kart + laym "əvvəl de!" qeydi + 1 s taymer, Inter, "Mystery by the Night". İmza: qeydin qopması. |
 
 **Növbəti video:** yuxarıdakılardan ən azı 3 oxda fərqlən (şrift, palitra, kadraj, imza öğə, zaman). Eyni şrift və imza öğə ardıcıl iki videoda təkrar olunmasın.
 

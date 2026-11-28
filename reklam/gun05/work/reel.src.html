@@ -1,0 +1,145 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+/*__BREND__*/
+html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif}
+#glow{position:absolute;inset:0;background:radial-gradient(ellipse 900px 820px at 50% 46%,var(--pl),var(--bg) 70%)}
+.sc{position:absolute;inset:0;display:none}
+.ht{position:absolute;left:50px;right:50px;text-align:center;font:800 70px/1.1 Inter;letter-spacing:-2px}
+#card{position:absolute;left:140px;top:560px;width:800px;height:540px;border-radius:40px;background:var(--paper);box-shadow:0 22px 60px rgba(32,78,64,.16),0 0 0 2px var(--line)}
+#card .word{position:absolute;left:0;right:0;top:70px;text-align:center;font:800 100px/1 Inter;letter-spacing:-3px}
+#card .div{position:absolute;left:60px;right:60px;top:250px;border-top:3px solid var(--line)}
+#card .ans{position:absolute;left:0;right:0;top:320px;text-align:center;font:700 86px/1 Inter;color:var(--p);letter-spacing:-2px}
+#card .hint{position:absolute;left:0;right:0;top:440px;text-align:center;font:600 30px/1 Inter;color:var(--muted)}
+#note{position:absolute;left:190px;top:820px;width:700px;height:250px;background:var(--y);border-radius:10px;box-shadow:0 14px 30px rgba(23,47,41,.22);font:800 88px/250px Inter;text-align:center;color:var(--p);letter-spacing:-2px;transform-origin:100% 0}
+.bub{position:absolute;padding:26px 40px;border-radius:40px;font:800 62px/1 Inter;white-space:nowrap;letter-spacing:-1px}
+.bub:after{content:'';position:absolute;bottom:-22px;width:44px;height:44px;transform:rotate(45deg)}
+#think{background:var(--y);color:var(--p);font-size:54px;padding:20px 34px}#think:after{left:60px;background:var(--y)}
+#say{background:var(--p);color:var(--paper)}#say:after{left:70px;background:var(--p)}
+#hum{background:var(--paper);color:var(--muted);box-shadow:0 0 0 3px var(--line)}#hum:after{left:70px;background:var(--paper)}
+#qm{position:absolute;width:150px;height:150px;border-radius:50%;background:var(--red);color:var(--paper);font:800 110px/150px Inter;text-align:center}
+.bar{position:absolute;left:170px;width:740px;height:56px;border-radius:28px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:28px}
+.blab{position:absolute;left:170px;font:700 38px/1 Inter;color:var(--ink)}
+#ring{position:absolute;left:420px;top:280px;width:240px;height:240px}
+.tag{position:absolute;padding:14px 30px;border-radius:999px;font:800 46px/1 Inter;white-space:nowrap}
+.tOk{background:var(--ok);color:var(--p);box-shadow:0 0 0 4px var(--okb)}.tBad{background:var(--bad);color:var(--red);box-shadow:0 0 0 4px var(--badb)}
+.shot{position:absolute;border-radius:30px;box-shadow:0 0 0 4px var(--p),0 24px 60px rgba(23,47,41,.25);display:none}
+.hi{position:absolute;border:7px solid var(--yd);border-radius:26px;box-sizing:border-box;display:none}
+#steps{position:absolute;left:0;right:0;top:600px;text-align:center}
+#steps div{font:800 150px/1.15 Inter;letter-spacing:-4px}
+#cta{display:none}
+#logoBox{position:absolute;left:440px;top:330px;width:200px;height:200px}
+#word{position:absolute;left:0;right:0;top:560px;text-align:center;font:800 120px/1 Inter;color:var(--p);letter-spacing:-3px}
+#bubble{position:absolute;left:150px;top:760px;width:780px;height:220px;background:var(--paper);border-radius:40px;box-sizing:border-box;font:800 96px/220px Inter;color:var(--ink);text-align:center;letter-spacing:-2px;box-shadow:0 0 0 4px var(--p)}
+#bubble:after{content:'';position:absolute;left:96px;bottom:-30px;width:56px;height:56px;background:var(--paper);transform:rotate(45deg);box-shadow:4px 4px 0 var(--p)}
+.caret{display:inline-block;width:7px;height:80px;background:var(--p);vertical-align:-10px;margin-left:6px}
+#cap{position:absolute;left:40px;right:40px;top:1418px;text-align:center;font:800 64px/1.25 Inter;z-index:10;letter-spacing:-1px}
+#cap b{display:inline-block;padding:2px 14px;margin:0 2px;border-radius:14px;text-shadow:0 0 12px var(--bg),0 2px 0 var(--bg)}
+#cap b.on{background:var(--gr);color:var(--paper);text-shadow:none}
+#prog{position:absolute;left:0;bottom:0;height:10px;background:var(--p);z-index:11}
+</style></head><body>
+<div id="glow"></div>
+<div class="sc" id="main">
+ <div class="ht" id="h1" style="top:285px;font-size:66px">İngiliscə sözə baxıb</div>
+ <div class="ht" id="h2" style="top:365px;color:var(--p);font-size:66px">“bunu bilirdim” deyirsən?</div>
+ <div class="ht" id="hR" style="top:330px;font-size:64px">Qayda: <span style="color:var(--p)">əvvəl de</span>, sonra bax</div>
+ <div id="card"><div class="word">circumstance</div><div class="div"></div><div class="ans" id="ans">şərait; hal</div><div class="hint" id="hint">cavab artıq gözünün qarşısında</div></div>
+ <div id="note">əvvəl de!</div>
+ <div class="bub" id="think">hə, bilirdim!</div>
+ <div id="qm">?</div>
+ <div class="bub" id="say">şərait!</div>
+ <div class="bub" id="hum">ımm… …</div>
+ <svg id="ring" viewBox="0 0 240 240"><circle cx="120" cy="120" r="100" fill="none" style="stroke:var(--line)" stroke-width="18"/><circle id="ringA" cx="120" cy="120" r="100" fill="none" style="stroke:var(--p)" stroke-width="18" stroke-linecap="round" stroke-dasharray="628.3" stroke-dashoffset="628.3" transform="rotate(-90 120 120)"/><text x="120" y="150" text-anchor="middle" font-family="Inter" font-weight="800" font-size="92" style="fill:var(--ink)">1 s</text></svg>
+ <div class="tag tOk" id="tOk">✓ bilirsən</div>
+ <div class="tag tBad" id="tBad">hələ bilmirsən</div>
+ <div class="tag tBad" id="tRep" style="font-size:40px">↻ yenə təkrar</div>
+</div>
+<div class="sc" id="bars">
+ <div class="ht" style="top:330px;font-size:66px">Görəndə <span style="color:var(--p)">tanış gəlir</span>.<br>Bəs bilirsən?</div>
+ <div class="blab" style="top:660px">tanışlıq hissi</div><div class="bar" style="top:715px"><i id="bA" style="background:var(--meter)"></i></div>
+ <div class="blab" style="top:850px">özün deyə bilirsən?</div><div class="bar" style="top:905px"><i id="bB" style="background:var(--red);width:0"></i></div>
+ <div class="tag tBad" id="bQ" style="left:780px;top:880px;font-size:56px;padding:4px 30px">?</div>
+</div>
+<div class="sc" id="prod">
+ <img class="shot" id="pF" src="__FF__" style="left:240px;top:290px;width:600px">
+ <div class="hi" id="hiBtn"></div>
+ <img class="shot" id="pB" src="__FB__" style="left:250px;top:280px;width:580px">
+ <div class="hi" id="hiR"></div><div class="hi" id="hiW"></div>
+</div>
+<div class="sc" id="cls"><div id="steps"><div id="s1">1. de</div><div id="s2" style="color:var(--p)">2. bax</div></div></div>
+<div class="sc" id="cta">
+ <div id="logoBox">__LOGO__</div>
+ <div id="word">Vocabox</div>
+ <div id="bubble"><span id="typed"></span><i class="caret" id="caret2"></i></div>
+</div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+const WORDS=__WORDS__,OFF=0.4,LEAD=2/30;
+const TT=Math.ceil((WORDS.at(-1).end+OFF+2)*30)/30;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-(1-x)**3,eio=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,back=x=>1+2.70158*(x-1)**3+1.70158*(x-1)**2;
+const norm=s=>s.toLowerCase().replace(/[.,?!:;“”"«»]/g,'');
+function Wd(w,n=1){let c=0;for(const x of WORDS)if(norm(x.text)===w&&++c===n)return x;throw Error('söz yoxdur: '+w+' '+n)}
+const W=(w,n)=>Wd(w,n).start+OFF-LEAD, WE=(w,n)=>Wd(w,n).end+OFF;
+const E={he:W('hə'),bes:W('bəs'),cav:W('cavabı',1),ald:W('aldada'),cun:W('çünki'),ona:W('ona'),qay:W('qayda'),sesli:W('səsli'),san:W('saniyə'),cev:W('çevir'),yox:W('yoxla'),
+ ded:W('dediyin'),bils:W('bilirsən'),hec:W('heç'),ter:W('tərəddüd'),bilm:W('bilmirsən'),onda:W('onda'),vb:W('vocabox-da'),gos:W('göstər'),sec:W('seçirsən'),duz:W('düz',2),sehv:W('səhv'),
+ evv:W('əvvəl',3),bax:W('bax',1),cta:W('ətraflı'),vx:W('vocabox'),vxe:WE('vocabox')};
+const $=id=>document.getElementById(id);
+const vis=(id,on,op)=>{const e=$(id);e.style.display=on?'block':'none';if(on&&op!==undefined)e.style.opacity=op;return on};
+const pop=(t,a)=>t<a?0:(t<a+.14?lerp(1.3,1,(t-a)/.14):1);
+const fade=(t,a,b,fi=.3,fo=.3)=>eo(seg(t,a,a+fi))*(1-seg(t,b-fo,b));
+const place=(id,x,y,s=1,r=0)=>{const e=$(id);e.style.left=x+'px';e.style.top=y+'px';e.style.transform=`scale(${s}) rotate(${r}deg)`};
+const CH=[];{let c=[];const L=a=>a.reduce((s,i)=>s+WORDS[i].text.length+1,0);
+ WORDS.forEach((w,i)=>{if(c.length&&L(c)+w.text.length>24){CH.push(c);c=[]}c.push(i);if(c.length===3||/[.,?!:]$/.test(w.text)||i===WORDS.length-1){CH.push(c);c=[]}})}
+function caption(t){const el=$('cap');let k=-1;CH.forEach((c,j)=>{if(t>=WORDS[c[0]].start+OFF-.02)k=j});
+ if(k<0)return el.innerHTML='';const last=WORDS[CH[k].at(-1)],nx=CH[k+1];
+ if(t>last.end+OFF+.6&&(!nx||t<WORDS[nx[0]].start+OFF-.02))return el.innerHTML='';
+ const h=CH[k].map(i=>{const w=WORDS[i];return `<b${t>=w.start+OFF&&t<w.end+OFF?' class="on"':''}>${w.text}</b>`}).join('');if(el.innerHTML!==h)el.innerHTML=h}
+function render(t){caption(t);$('prog').style.width=(1080*(1-4**-cl(t/TT))/(1-1/4))+'px';
+ const blink=(Math.floor(t*2.4)%2)?1:.15;
+ const mainOn=t<E.cav-.05||(t>=E.ona-.1&&t<E.vb+.3);vis('main',mainOn,t>=E.vb?1-seg(t,E.vb,E.vb+.3):(t<E.cav?1-seg(t,E.cav-.3,E.cav-.05):eo(seg(t,E.ona-.1,E.ona+.25))));
+ if(mainOn){
+  vis('h1',t<E.cav,1);vis('h2',t>=E.he-.15&&t<E.cav,1);$('h2').style.transform=`scale(${pop(t,E.he-.15)})`;
+  vis('hR',t>=E.qay&&t<E.vb+.3,eo(seg(t,E.qay,E.qay+.3)));
+  // answer visible in hook (peeking), hidden under note in rule part, revealed at "çevir"
+  const hook=t<E.cav;
+  $('ans').style.opacity=hook?eo(seg(t,.35,.6)):(t>=E.cev+.2?1:0);
+  vis('hint',hook&&t>=.6&&t<E.he,1);
+  $('card').style.transform=`scale(${t<.12?lerp(1.06,1,t/.12):1})`;
+  // sticky note: slaps on at "qayda", peels off at "çevir", back on at "onda"? (stays off)
+  const nOn=!hook&&t>=E.qay&&t<E.cev+.5;vis('note',nOn);
+  if(nOn){const peel=eio(seg(t,E.cev,E.cev+.5));const n=$('note');n.style.transform=`scale(${pop(t,E.qay)}) rotate(${-3-peel*40}deg) translate(${peel*500}px,${-peel*200}px)`;n.style.opacity=1-peel}
+  // hook bubbles
+  vis('think',t>=E.he&&t<E.cav);place('think',540,478,pop(t,E.he),3);
+  vis('qm',t>=E.bes&&t<E.cav);place('qm',870,500,pop(t,E.bes)*.8,-8);
+  // say / hum bubbles
+  vis('say',t>=E.sesli&&t<E.hec);place('say',150,1150,pop(t,E.sesli),-2);
+  vis('hum',t>=E.hec&&t<E.onda+.3);place('hum',150,1150,pop(t,E.hec),-2);
+  // 1-second ring
+  vis('ring',t>=E.san-.1&&t<E.cev+.3,fade(t,E.san-.1,E.cev+.3,.2,.3));$('ringA').setAttribute('stroke-dashoffset',628.3*(1-seg(t,E.san,E.san+1)));
+  $('ring').style.top='300px';if(t>=E.san-.1&&t<E.cev+.3)vis('hR',false);
+  vis('tOk',t>=E.bils-.1&&t<E.hec);place('tOk',560,1160,pop(t,E.bils-.1),3);
+  vis('tBad',t>=E.bilm-.1&&t<E.vb+.3);place('tBad',580,1160,pop(t,E.bilm-.1),3);
+  vis('tRep',t>=E.onda+.3&&t<E.vb+.3);place('tRep',150,1160,pop(t,E.onda+.3),-2);
+ }
+ // bars scene
+ const bOn=t>=E.cav-.05&&t<E.ona;vis('bars',bOn,fade(t,E.cav-.05,E.ona,.3,.25));
+ if(bOn){$('bA').style.width=(100*eo(seg(t,E.cav+.4,E.cav+1.4)))+'%';vis('bQ',t>=E.ald);$('bQ').style.transform=`scale(${pop(t,E.ald)})`}
+ // product
+ const pOn=t>=E.vb&&t<E.evv;vis('prod',pOn,fade(t,E.vb,E.evv,.35,.25));
+ if(pOn){const fb=E.sec-.1;vis('pF',t<fb+.2,1-seg(t,fb,fb+.2));$('pF').style.transform=`translateY(${(1-eo(seg(t,E.vb,E.vb+.5)))*90}px)`;
+  const s1=600/936;const hb=$('hiBtn');vis('hiBtn',t>=E.gos-.1&&t<fb);hb.style.left=(240+262*s1)+'px';hb.style.top=(290+1180*s1)+'px';hb.style.width=(412*s1)+'px';hb.style.height=(146*s1)+'px';hb.style.transform=`scale(${pop(t,E.gos-.1)})`;
+  vis('pB',t>=fb,eo(seg(t,fb,fb+.3)));
+  const s2=580/936;const R=$('hiR'),Wr=$('hiW');
+  vis('hiR',t>=E.duz-.1);R.style.left=(250+486*s2)+'px';R.style.top=(280+1305*s2)+'px';R.style.width=(406*s2)+'px';R.style.height=(156*s2)+'px';R.style.transform=`scale(${pop(t,E.duz-.1)})`;
+  vis('hiW',t>=E.sehv-.1);Wr.style.left=(250+48*s2)+'px';Wr.style.top=(280+1305*s2)+'px';Wr.style.width=(414*s2)+'px';Wr.style.height=(156*s2)+'px';Wr.style.transform=`scale(${pop(t,E.sehv-.1)})`}
+ // closing
+ const cOn=t>=E.evv&&t<E.cta;vis('cls',cOn,fade(t,E.evv,E.cta,.25,.25));
+ if(cOn){vis('s1',true);$('s1').style.transform=`scale(${pop(t,E.evv)})`;vis('s2',t>=E.bax);$('s2').style.transform=`scale(${pop(t,E.bax)})`}
+ // CTA
+ const inC=t>=E.cta;vis('cta',inC,eo(seg(t,E.cta,E.cta+.45)));
+ if(inC){$('typed').textContent='Vocabox'.slice(0,Math.round(7*seg(t,E.vx,E.vxe-.05)));$('caret2').style.opacity=blink;
+  $('logoBox').style.transform=`scale(${lerp(.8,1,eo(seg(t,E.cta,E.cta+.5)))})`}
+}
+window.render=render;window.E=E;window.TT=TT;
+</script></body></html>

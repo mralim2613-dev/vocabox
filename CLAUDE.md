@@ -24,7 +24,7 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 - **Dəyər seriyasında ekranda "Gün N / 26" və "Sabah: ..." yoxdur** (2026-11-28 qərarı, Gün 02-dən).
 - **Hook 3 kanalda** (Gün 03-dən): mətn hook-u (ilk kadrdan ekranda) + səs hook-u (ilk cümlə, aydın) + vizual hook (ilk saniyədə hərəkət). Ətraflı: DEYER_SERIYASI.md başlığı.
 - **CTA rəy balonunda "Vocabox" ortalanır.**
-- **Hook dil öyrənmə kontekstini ilk saniyədə verir** (Gün 04-dən): mətn hook-unda hədəf dil adı və ya "söz öyrən…" + real xarici söz (tərcüməsi ilə); səs hook-unun ilk cümləsində dil/söz öyrənmək; vizualda xarici söz kartı.
+- **Hook dil öyrənmə kontekstini ilk saniyədə verir** (Gün 04-dən): mətn hook-unda hədəf dil adı və ya "söz öyrən…" + real xarici söz (tərcüməsi ilə); səs hook-unun ilk cümləsində dil/söz öyrənmək; vizualda xarici söz kartı. Ayrıca "İNGİLİS DİLİ" nişanı/etiketi **qoyulmur** (2026-11-28 qərarı) — kontekst mətn hook-unun özündə və kartdakı sözdə verilir.
 - **Rəng palitrası = layihənin brend rəngləri** (`reklam/video-sablon/brend.css`, mənbə `src/styles/app.css`). `reel.src.html`-də `/*__BREND__*/` yer tutucusu olmalıdır, rənglər yalnız `var(--...)` ilə; `build.py` (`brend_check.py`) brenddən kənar rəngi tapsa dayanır. Fərqlənmə oxları rəng deyil: metafora/material, kompozisiya, hərəkət, imza öğə, şrift, musiqi. (Gün 01–03 bu qaydadan əvvəl hazırlanıb və brenddən kənardır.)
 - Musiqi/effekt: Epidemic Sound MCP. Musiqi danışıqdan ≥10 dB aşağı. Hər videoda **fərqli trek** və fərqli vizual üslub (3+ oxda əvvəlkilərdən fərqlən — **rəng ox deyil**, rəng həmişə brenddir).
 - Tətbiq ekranları **yalnız real** (lokal veb versiya: `npx vite --port 5173`, Playwright 390×844 @3x). Tətbiqdə ispan dili seçimdə görünür — açıq dil siyahısını kadra salma (Q5). Alman dəstinin adı "Əsas — Goethe A1–B1"dir — kadra salma (Q6).
@@ -49,9 +49,10 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 | 02 | gun02 | Leitner qutuları nədir? (F2, ~1 dəq.) | kraft masa + 5 karton qutu + indeks kartları, "journey" kartı; Barlow Condensed + Newsreader italik; "Tilling Soil" |
 | 03 | gun03 | Bir gündə 100 söz niyə işləmir (F2) | gecə-mavi fon, huni + banka, sarı söz çipləri, 3 kanallı hook; Space Grotesk + Caveat; "Walk Around" |
 | 04 | gun04 | Tanımaq və xatırlamaq fərqlidir (F2 yazaraq xatırla) | **ilk brend-palitralı video**; tətbiqin UI dili (kart + yazı xanası), "suitable/uyğun"; Inter; "sockervadd"; real ekranlar lokal vebdən |
+| 05 | gun05 | "Bilirəm" hissi aldada bilər (F2 fləşkart) | brend palitrası; kart + laym "əvvəl de!" qeydi + 1 s taymer, "circumstance/şərait"; Inter; "Mystery by the Night"; "İngilis dili" nişanı yoxdur |
 
 ## 5. Açıq məsələlər / növbəti addımlar
-- **Növbəti video:** DEYER_SERIYASI.md Gün 05 ("Bilirəm" hissi aldada bilər, F2 fləşkart). Hook 3 kanalda + dil konteksti; rənglər brend.css. Real ekran: lokal veb (`npx vite --port 5173`), kart seçmək üçün `Math.random` seed (bax gun04 stil kartı).
+- **Növbəti video:** DEYER_SERIYASI.md Gün 06 (Bildiyin sözü təkrarlamaq vaxt itkisidir, F2 "Mənimsənilmiş (6)"). Hook 3 kanalda + dil konteksti (nişansız); rənglər brend.css. Real ekran: lokal veb (`npx vite --port 5173`), kart üçün `Math.random` seed.
 - **Gün 01–03 brend palitrasından kənardır** — istifadəçi istəsə səs krediti xərcləmədən yenidən rənglənə bilər. (Köhnə plandakı 7/8-ci gün sualı artıq aktual deyil.)
 - **video03:** ingiliscə ifadələri Azərbaycan səsi oxuyur — aksent riski. Təklif: ingiliscə hissələri ingilisdilli səslə yaradıb calamaq. Cavab gözlənilir.
 - video02: pleyer saatı saniyədə ~10 s irəliləyir (kiçik qüsur, istəsə düzəldilə bilər, səs krediti tələb etmir).

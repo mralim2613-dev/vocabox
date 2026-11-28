@@ -9,7 +9,7 @@
 > - **Səs:** CLAUDE.md-dəki axınla (Abbas, eleven_v4, tək take). Musiqi danışıqdan ≥10 dB aşağı. **ElevenLabs mətni bu sənəddəki skript bloklarından olduğu kimi köçürülmür** — CLAUDE.md §3 "Səs mətni formatı" qaydasına çevrilir (tək abzas, `[curious] [engaging]` … `[confident]` … `[warmly]`, `[pause]`/çox-sözlü teq/"..."/dırnaq yox).
 > - **Ekranda "Gün N / 26" nişanı və "Sabah: ..." yazısı yoxdur** (Gün 02-dən).
 > - **Hook 3 kanalda (Gün 03-dən, 2026-11-28 qərarı):** 0–3 s ərzində eyni fikri üç yolla ver: (1) **mətn hook-u** — ilk kadrdan ekranda böyük, qısa yazı; (2) **səs hook-u** — ilk cümlə, aydın və konkret (ziddiyyət/sual), izahsız; (3) **vizual hook** — ilk saniyədə fikri göstərən hərəkət. Üçü eyni anda başlayır və bir-birini təkrar yox, tamamlayır. Skriptdə və stil kartında üçü ayrıca yazılır.
-> - **Hook dil öyrənmə kontekstini ilk saniyədə verir (Gün 04-dən):** videonu ilk dəfə görən adam 1 saniyədə bunun **xarici dil / söz öyrənmək** barədə olduğunu anlamalıdır. Mətn hook-unda "ingilis dili" (və ya hədəf dil) və ya "söz öyrən…" ifadəsi + real xarici söz (tərcüməsi ilə) olur; səs hook-unun ilk cümləsində dil və ya "söz öyrənmək" adı çəkilir; vizual hook-da ingiliscə söz/kart görünür. Ümumi "100 söz?" kimi kontekstsiz hook yazılmır.
+> - **Hook dil öyrənmə kontekstini ilk saniyədə verir (Gün 04-dən):** videonu ilk dəfə görən adam 1 saniyədə bunun **xarici dil / söz öyrənmək** barədə olduğunu anlamalıdır. Mətn hook-unda "ingilis dili" (və ya hədəf dil) və ya "söz öyrən…" ifadəsi + real xarici söz (tərcüməsi ilə) olur; səs hook-unun ilk cümləsində dil və ya "söz öyrənmək" adı çəkilir; vizual hook-da ingiliscə söz/kart görünür. Ümumi "100 söz?" kimi kontekstsiz hook yazılmır. Ayrıca "İNGİLİS DİLİ" nişanı/etiketi **qoyulmur** (2026-11-28 qərarı) — kontekst mətn hook-unun özündə və kartdakı sözdə verilir.
 > - **CTA balonu:** rəy balonundakı "Vocabox" yazısı balonun **ortasında** (mətn mərkəzdən böyüyür).
 
 > **(Orijinal qeyd)** Bu sənəd başqa bir söhbətdə hazırlanıb.
@@ -111,7 +111,7 @@ F1 = hazır söz bazaları, F2 = Leitner qutuları, F3 = mətn → lüğət. "M�
 | 02 | Leitner qutuları nədir? Bir dəqiqəlik izah | Kartları qutulara böl: bildiyin irəli, bilmədiyin geri. | F2 | ✅ **hazırdır (reklam/gun02/vocabox_gun02.mp4, 57,9 s)** |
 | 03 | Bir gündə 100 söz niyə işləmir | Az, amma aralarla təkrar, bir dəfəlik böyük yükdən yaxşıdır. | F2 | ✅ **hazırdır (reklam/gun03/vocabox_gun03.mp4, 49,5 s)** |
 | 04 | Tanımaq və xatırlamaq fərqlidir | Sözü görəndə tanımaq hələ onu deyə bilmək deyil, özünü yazaraq yoxla. | F2 (yazaraq xatırla) | ✅ **hazırdır (reklam/gun04/vocabox_gun04.mp4, 46,4 s)** |
-| 05 | "Bilirəm" hissi aldada bilər | Cavaba baxmadan əvvəl özün de, sonra yoxla. | F2 (fləşkart) | — |
+| 05 | "Bilirəm" hissi aldada bilər | Cavaba baxmadan əvvəl özün de, sonra yoxla. | F2 (fləşkart) | ✅ **hazırdır (reklam/gun05/vocabox_gun05.mp4, 42,9 s)** |
 | 06 | Bildiyin sözü təkrarlamaq vaxt itkisidir | Vaxtını bildiklərinə yox, çətinlərə ver. | F2 (Mənimsənilmiş 6) | — |
 | 07 | Çətin sözlərə daha çox vaxt ayır | Zəif sözləri ayrıca məşq et. | F2 (Zəiflər 1–2) | — |
 | 08 | Səhv etmək niyə faydalıdır | Səhv, sözü yenidən qarşına gətirən siqnaldır. | F2 (bir qutu geri) | — |
