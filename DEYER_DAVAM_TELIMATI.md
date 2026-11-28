@@ -53,7 +53,8 @@ Qovluq: `reklam/gunNN/` (NN = iki rəqəm). Fayl adları Gün 07 ilə eynidir.
    - `kart_axtar_seed.cjs` — `Math.random` toxumu ilə kart tapmaq (hansı toxumda hansı söz),
    - `flashkart_on_arxa.cjs` — fləşkartın ön/arxa üzü,
    - `yaddas_seviyyesi.cjs` — "Yaddaş səviyyəsi" seçimləri,
-   - `zeif_kartlar_sessiya.cjs` — tətbiqdə real zəif kartlar yaradıb "Zəiflər" sessiyası.
+   - `zeif_kartlar_sessiya.cjs` — tətbiqdə real zəif kartlar yaradıb "Zəiflər" sessiyası,
+   - `sehv_bir_qutu_geri.cjs` — yazaraq xatırla rejimində səhv cavab yazıb "Səhv cavab · Qutu 3 → 2" rəyini çəkmək (Gün 08).
    İstifadə: `node <skript> reklam/gunNN/img`. `build.py`-də `[('__X__','fayl_adı'), ...]` siyahısını yeni şəkillərə uyğunlaşdır.
 4. **Səs**: ElevenLabs `creative_generate_speech` (yuxarıdakı parametrlər) → `dl/vo.mp3`. Fasilələr:
    `ffmpeg -i dl/vo.mp3 -af silencedetect=noise=-38dB:d=0.18 -f null - 2>&1 | grep -o "silence_\(start\|end\): [0-9.]*" > dl/sil.txt` (0,2–0,5 s normaldır, ikinci variant yaratma).

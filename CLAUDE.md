@@ -54,9 +54,10 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 | 05 | gun05 | "Bilirəm" hissi aldada bilər (F2 fləşkart) | brend palitrası; kart + laym "əvvəl de!" qeydi + 1 s taymer, "circumstance/şərait"; Inter; "Mystery by the Night"; "İngilis dili" nişanı yoxdur |
 | 06 | gun06 | Bildiyin sözü təkrarlamaq vaxt itkisidir (F2 yaddaş səviyyəsi) | brend palitrası; vaxt zolağı + "1′" jetonlar + ÇƏTİNLƏR/TANIŞLAR səbətləri; Inter; "Key to the City" |
 | 07 | gun07 | Çətin sözlərə daha çox vaxt ayır (F2 Zəiflər) — **ilk problem-yönümlü video** (P4 danışanda ilişmək + P1/P3) | brend palitrası; danışıq balonlarında boşluqlar + "İlişdiyim sözlər" dəftəri; nəqli hook (müşahidə) + kontrast; Inter; "Matter of Time" |
+| 08 | gun08 | Səhv etmək niyə faydalıdır (F2 bir qutu geri) — P1 ("bacarmıram") + P4 | brend palitrası; real "quiet/quite" səhvi + SİQNAL kartı + diaqonal 6 pilləli pilləkən (−1 pillə, sonra tullanaraq yuxarı); nəqli kontrast hook; Inter; "Backwards Walk" |
 
 ## 5. Açıq məsələlər / növbəti addımlar
-- **Növbəti video:** DEYER_SERIYASI.md Gün 08 (Səhv etmək niyə faydalıdır, F2 bir qutu geri). Skript AUDITORIYA_PROBLEMLERI.md-dən başlayır (P4/P1), hook nəqli (tip 1/2/5), 3 kanal + dil konteksti (nişansız); rənglər brend.css.
+- **Növbəti video:** DEYER_SERIYASI.md Gün 09 (Söz dəftəri niyə yarımçıq qalır, F1). Skript AUDITORIYA_PROBLEMLERI.md-dən başlayır (P2/P3), hook nəqli (tip 1/2/5), 3 kanal + dil konteksti (nişansız); rənglər brend.css. Gün 08 real ekran skripti: `reklam/video-sablon/deyer/cap/sehv_bir_qutu_geri.cjs`.
 - **Gün 01–03 brend palitrasından kənardır** — istifadəçi istəsə səs krediti xərcləmədən yenidən rənglənə bilər. (Köhnə plandakı 7/8-ci gün sualı artıq aktual deyil.)
 - **video03:** ingiliscə ifadələri Azərbaycan səsi oxuyur — aksent riski. Təklif: ingiliscə hissələri ingilisdilli səslə yaradıb calamaq. Cavab gözlənilir.
 - video02: pleyer saatı saniyədə ~10 s irəliləyir (kiçik qüsur, istəsə düzəldilə bilər, səs krediti tələb etmir).

@@ -1,0 +1,8 @@
+Səsləndirmə: ElevenLabs, model eleven_v4, səs "Abbas - Engaging Delivery" (voice_id IVMbfLv3KqUc4qDj6Yif), tək take (generation xzuO9kDFL70w65ty48xy, 627 kredit). Flow: 6hkKJJWx8s3hvNRtbnqr
+Söz vaxtları: ElevenLabs eleven_scribe_v1
+Fon musiqisi: Epidemic Sound — "Backwards Walk", Stationary Sign
+Effektlər (Epidemic Sound): "Computers, Keyboard & Mouse, Keyboard, Small, Bluetooth, Typing, Short, Key Presses 01"; "User Interface, Alert, Mobile, App, Error 01"; "Wood, Impact, Wooden Block, Small, Thin, Light, Down On Wood 02"
+Şrift: Inter (SIL OFL, sistem)
+Şəkillər: Vocabox loqosu; tətbiqin real ekranları (lokal veb, 2026-11-28): yazaraq xatırla rejimində "olduqca; xeyli" kartı, "Səhv bildim" və rəy "Səhv cavab · Qutu 3 → 2"
+Araşdırma mənbələri: AUDITORIYA_PROBLEMLERI.md (videoda statistika işlədilməyib)
+Epidemic Sound materialları hesabın lisenziyası ilə işlənir; paylaşmadan əvvəl kanalın hesaba bağlı olduğunu yoxlayın. dl/ repoya əlavə edilmir.

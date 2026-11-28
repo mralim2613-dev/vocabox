@@ -1,0 +1,189 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+/*__BREND__*/
+html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif}
+#glow{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,var(--pl) 100%)}
+.sc{position:absolute;inset:0;display:none}
+.ht{position:absolute;left:50px;right:50px;text-align:center;font:800 66px/1.1 Inter;letter-spacing:-2px}
+/* hook kartı */
+#card{position:absolute;left:150px;top:520px;width:780px;height:640px;border-radius:44px;background:var(--paper);box-shadow:0 0 0 3px var(--line),0 24px 60px rgba(32,78,64,.14);box-sizing:border-box;text-align:center}
+#card .lab{position:absolute;left:0;right:0;top:56px;font:600 34px/1 Inter;color:var(--muted)}
+#card .az{position:absolute;left:0;right:0;top:112px;font:800 104px/1 Inter;letter-spacing:-3px;color:var(--ink)}
+#inp{position:absolute;left:60px;right:60px;top:280px;height:120px;border-radius:26px;box-shadow:0 0 0 5px var(--okb);font:700 64px/120px Inter;text-align:left;padding-left:40px;color:var(--ink);background:var(--paper)}
+#inp.bad{box-shadow:0 0 0 6px var(--red);background:var(--bad);color:var(--red)}
+#inp .x{position:absolute;right:30px;top:0;font:800 70px/120px Inter;color:var(--red)}
+.caret{display:inline-block;width:6px;height:64px;background:var(--p);vertical-align:-8px;margin-left:4px}
+#ans{position:absolute;left:0;right:0;top:450px;font:800 96px/1 Inter;color:var(--p);letter-spacing:-2px}
+#ans small{display:block;margin-top:18px;font:600 38px/1 Inter;color:var(--muted);letter-spacing:0}
+#flag{position:absolute;left:770px;top:470px;padding:14px 26px;border-radius:999px;background:var(--red);color:var(--paper);font:800 36px/1 Inter;box-shadow:0 10px 24px rgba(163,60,60,.3)}
+/* qaçış */
+.esc{position:absolute;left:150px;width:780px;height:150px;border-radius:34px;background:var(--paper);box-shadow:0 0 0 3px var(--line);font:800 54px/150px Inter;padding-left:50px;box-sizing:border-box;color:var(--muted);letter-spacing:-1px}
+.esc i{font-style:normal;color:var(--red);margin-right:20px}
+/* siqnal */
+#neq{position:absolute;left:100px;right:100px;top:560px;text-align:center;font:800 64px/1.2 Inter;letter-spacing:-1.5px}
+#neq .s{position:relative;display:inline-block;color:var(--muted)}
+#neq .s:after{content:'';position:absolute;left:-10px;right:-10px;top:52%;height:10px;border-radius:5px;background:var(--red);transform:scaleX(var(--k,0));transform-origin:0 50%}
+#sig{position:absolute;left:150px;top:860px;width:780px;border-radius:40px;background:var(--paper);box-shadow:0 0 0 5px var(--red),0 22px 54px rgba(163,60,60,.16);padding:40px 46px;box-sizing:border-box;text-align:center}
+#sig .t{font:700 34px/1 Inter;color:var(--red);letter-spacing:2px}
+#sig .m{margin-top:24px;font:800 58px/1.2 Inter;letter-spacing:-1px}
+#sig .q{display:inline-block;margin-top:26px;padding:10px 30px;border-radius:999px;background:var(--bad);box-shadow:0 0 0 3px var(--badb);font:800 50px/1.2 Inter;color:var(--red)}
+/* dürüst qeyd */
+.btn{position:absolute;top:640px;width:370px;height:170px;border-radius:36px;font:800 52px/170px Inter;text-align:center;box-sizing:border-box}
+#bW{left:150px;background:var(--bad);color:var(--red);box-shadow:0 0 0 5px var(--badb)}
+#bR{left:560px;background:var(--paper);color:var(--muted);box-shadow:0 0 0 3px var(--line)}
+#tick{position:absolute;left:280px;top:870px;width:110px;height:110px;border-radius:50%;background:var(--red);color:var(--paper);font:800 70px/110px Inter;text-align:center}
+#noFake{position:absolute;left:560px;top:860px;width:370px;text-align:center;font:700 40px/1.25 Inter;color:var(--muted)}
+/* pilləkən */
+.st{position:absolute;width:140px;border-radius:18px 18px 0 0;background:var(--pl);box-shadow:inset 0 8px 0 var(--p);box-sizing:border-box;text-align:center;font:800 40px/1 Inter;color:var(--p);padding-top:30px}
+.st.w{background:var(--bad);box-shadow:inset 0 8px 0 var(--red);color:var(--red)}
+#floor{position:absolute;left:90px;right:90px;top:1290px;height:6px;border-radius:3px;background:var(--p)}
+.chip{position:absolute;width:160px;height:84px;border-radius:22px;background:var(--paper);box-shadow:0 0 0 4px var(--p),0 12px 26px rgba(32,78,64,.18);font:800 44px/84px Inter;text-align:center;color:var(--p)}
+.chip.bad{box-shadow:0 0 0 5px var(--red),0 12px 26px rgba(163,60,60,.2);color:var(--red)}
+.mk{position:absolute;padding:8px 20px;border-radius:999px;font:800 34px/1 Inter;white-space:nowrap}
+.mk.r{background:var(--red);color:var(--paper)}.mk.g{background:var(--y);color:var(--p);box-shadow:0 0 0 3px var(--yd)}
+#days{position:absolute;left:120px;right:120px;top:520px;height:120px}
+.dot{position:absolute;top:0;padding:12px 22px;border-radius:999px;background:var(--paper);box-shadow:0 0 0 3px var(--okb);font:800 36px/1 Inter;color:var(--p);white-space:nowrap;transform:translateX(-50%)}
+#gapline{position:absolute;left:0;top:90px;height:6px;border-radius:3px;background:var(--yd);transform-origin:0 50%}
+/* məhsul */
+.shot{position:absolute;left:260px;top:270px;width:560px;border-radius:28px;box-shadow:0 0 0 4px var(--p),0 22px 54px rgba(23,47,41,.22);display:none}
+.hi{position:absolute;border:7px solid var(--red);border-radius:24px;box-sizing:border-box;display:none}
+.hi.g{border-color:var(--yd)}
+#cta{display:none}
+#logoBox{position:absolute;left:440px;top:330px;width:200px;height:200px}
+#word{position:absolute;left:0;right:0;top:560px;text-align:center;font:800 120px/1 Inter;color:var(--p);letter-spacing:-3px}
+#bubble{position:absolute;left:150px;top:760px;width:780px;height:220px;background:var(--paper);border-radius:40px;box-sizing:border-box;font:800 96px/220px Inter;color:var(--ink);text-align:center;letter-spacing:-2px;box-shadow:0 0 0 4px var(--p)}
+#bubble:after{content:'';position:absolute;left:96px;bottom:-30px;width:56px;height:56px;background:var(--paper);transform:rotate(45deg);box-shadow:4px 4px 0 var(--p)}
+#cap{position:absolute;left:40px;right:40px;top:1418px;text-align:center;font:800 64px/1.25 Inter;z-index:10;letter-spacing:-1px}
+#cap b{display:inline-block;padding:2px 14px;margin:0 2px;border-radius:14px;text-shadow:0 0 12px var(--bg),0 2px 0 var(--bg)}
+#cap b.on{background:var(--gr);color:var(--paper);text-shadow:none}
+#prog{position:absolute;left:0;bottom:0;height:10px;background:var(--p);z-index:11}
+</style></head><body>
+<div id="glow"></div>
+<div class="sc" id="hook">
+ <div class="ht" style="top:285px;font-size:60px">İngiliscə söz öyrənəndə</div>
+ <div class="ht" id="h2" style="top:360px;font-size:60px">ən faydalı an — <span style="color:var(--red)">səhv etdiyin an.</span></div>
+ <div id="card"><div class="lab">Azərbaycan dili</div><div class="az">olduqca</div>
+  <div id="inp"><span id="tw"></span><i class="caret" id="c1"></i><span class="x" id="ix">✗</span></div>
+  <div id="ans">quite ✓<small>quite — olduqca &nbsp;·&nbsp; quiet — sakit</small></div></div>
+ <div id="flag">siqnal!</div>
+</div>
+<div class="sc" id="escS">
+ <div class="ht" style="top:330px">Səhvdən qaçırıq</div>
+ <div class="esc" id="e1" style="top:600px"><i>→</i>cavaba tez baxmaq</div>
+ <div class="esc" id="e2" style="top:790px"><i>→</i>çətin sözü ötürmək</div>
+</div>
+<div class="sc" id="sigS">
+ <div class="ht" style="top:330px">Səhv nə deyir?</div>
+ <div id="neq"><span class="s" id="neqS">“dil öyrənə bilmirəm”</span></div>
+ <div id="sig"><div class="t">SİQNAL</div><div class="m">bu söz hələ<br>möhkəm deyil</div><div class="q">quite</div></div>
+</div>
+<div class="sc" id="honS">
+ <div class="ht" style="top:330px">Səhvi gizlətmə</div>
+ <div class="btn" id="bW">✗ Yanıldım</div><div class="btn" id="bR">✓ Bildim</div>
+ <div id="tick">✓</div>
+ <div id="noFake">özünü aldatma</div>
+</div>
+<div class="sc" id="stair">
+ <div class="ht" id="stT" style="top:330px">Səhv etdiyin sözə <span style="color:var(--red)">tez qayıt</span></div>
+ <div id="days"><div id="gapline"></div><div class="dot" id="d0">bu gün</div><div class="dot" id="d1">sabah</div><div class="dot" id="d2">sonra</div><div class="dot" id="d3">daha sonra</div></div>
+ <div id="stA"></div><div id="floor"></div>
+ <div class="chip" id="sc">quite</div>
+ <div class="mk r" id="mMinus">−1 pillə</div><div class="mk g" id="mPlus">aranı uzat</div>
+</div>
+<div class="sc" id="prod">
+ <img class="shot" id="pB" src="__EB__">
+ <div class="hi" id="hiB"></div>
+ <img class="shot" id="pG" src="__EG__">
+ <div class="hi g" id="hiG"></div>
+ <div id="loupe" style="position:absolute;left:205px;top:1180px;width:670px;height:107px;border-radius:20px;box-shadow:0 0 0 6px var(--yd),0 16px 36px rgba(23,47,41,.2);background:var(--paper) url(__EG__) no-repeat;background-size:1216.8px auto;background-position:-273px -1799.2px;display:none"></div>
+</div>
+<div class="sc" id="cls">
+ <div class="ht" style="top:330px">Səhv itki deyil.</div>
+ <div class="ht" id="clB" style="top:410px;color:var(--p)">Başlanğıcdır.</div>
+ <div id="stB"></div><div id="floor2" style="position:absolute;left:90px;right:90px;top:1290px;height:6px;border-radius:3px;background:var(--p)"></div>
+ <div class="chip" id="sc2">quite</div>
+</div>
+<div class="sc" id="cta">
+ <div id="logoBox">__LOGO__</div>
+ <div id="word">Vocabox</div>
+ <div id="bubble"><span id="typed"></span><i class="caret" id="caret2" style="height:80px;width:7px;vertical-align:-10px"></i></div>
+</div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+const WORDS=__WORDS__,OFF=0.4,LEAD=2/30;
+const TT=Math.ceil((WORDS.at(-1).end+OFF+2)*30)/30;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-(1-x)**3,eio=x=>x<.5?4*x**3:1-(-2*x+2)**3/2;
+const norm=s=>s.toLowerCase().replace(/[.,?!:;“”"«»]/g,'');
+function Wd(w,n=1){let c=0;for(const x of WORDS)if(norm(x.text)===w&&++c===n)return x;throw Error('söz yoxdur: '+w+' '+n)}
+const W=(w,n)=>Wd(w,n).start+OFF-LEAD, WE=(w,n)=>Wd(w,n).end+OFF;
+const E={fay:W('faydalı'),s1:W('səhv',1),and1:W('andır',1),cox:W('çoxumuz'),cav:W('cavaba'),cet:W('çətin'),amma:W('amma'),gost:W('göstərmir'),dey:W('deyir'),mohk:W('möhkəm'),
+ ona:W('ona'),giz:W('gizlətmə'),yan:W('yanılanda'),qeyd:W('qeyd',1),ald:W('aldatma'),s3:W('səhv',3),tez:W('tez',2),bug:W('bu',2),sab:W('sabah'),duz:W('düz'),bild:W('bildikcə'),uzat:W('uzat'),
+ vb:W('vocabox-da'),s4:W('səhv',4),qeyd2:W('qeyd',2),kart:W('kart'),geri:W('geri'),zeif:W('zəif'),s5:W('səhv',5),itki:W('itki'),mohk2:W('möhkəmləndirməyə'),cta:W('ətraflı'),vx:W('vocabox'),vxe:WE('vocabox')};
+const $=id=>document.getElementById(id);
+const vis=(id,on,op)=>{const e=$(id);e.style.display=on?'block':'none';if(on&&op!==undefined)e.style.opacity=op;return on};
+const pop=(t,a)=>t<a?0:(t<a+.14?lerp(1.3,1,(t-a)/.14):1);
+const fade=(t,a,b,fi=.3,fo=.3)=>eo(seg(t,a,a+fi))*(1-seg(t,b-fo,b));
+const CH=[];{let c=[];const L=a=>a.reduce((s,i)=>s+WORDS[i].text.length+1,0);
+ WORDS.forEach((w,i)=>{if(c.length&&L(c)+w.text.length>24){CH.push(c);c=[]}c.push(i);if(c.length===3||/[.,?!:]$/.test(w.text)||i===WORDS.length-1){CH.push(c);c=[]}})}
+function caption(t){const el=$('cap');let k=-1;CH.forEach((c,j)=>{if(t>=WORDS[c[0]].start+OFF-.02)k=j});
+ if(k<0)return el.innerHTML='';const last=WORDS[CH[k].at(-1)],nx=CH[k+1];
+ if(t>last.end+OFF+.6&&(!nx||t<WORDS[nx[0]].start+OFF-.02))return el.innerHTML='';
+ const h=CH[k].map(i=>{const w=WORDS[i];return `<b${t>=w.start+OFF&&t<w.end+OFF?' class="on"':''}>${w.text}</b>`}).join('');if(el.innerHTML!==h)el.innerHTML=h}
+// pilləkən: 6 pillə, soldan sağa yuxarı
+const SX=i=>110+(i-1)*145, SH=i=>110+i*85, STOP=i=>1290-SH(i);
+function buildSteps(id){let h='';for(let i=1;i<=6;i++)h+=`<div class="st" id="${id}${i}" style="left:${SX(i)}px;top:${STOP(i)}px;height:${SH(i)}px">${i}</div>`;$(id).innerHTML=h}
+buildSteps('stA');buildSteps('stB');
+function chipAt(id,lv,lift){const c=$(id);c.style.left=(SX(1)+(lv-1)*145+70-80)+'px';c.style.top=(lerp(STOP(Math.floor(lv)),STOP(Math.ceil(lv)),lv%1)-84-6-lift)+'px'}
+// pillə hərəkəti: a anında from->to, tullanma qövsü
+const hop=(t,a,from,to,d=.4)=>{const x=eio(seg(t,a,a+d));return {lv:lerp(from,to,x),lift:Math.sin(Math.PI*x)*70}};
+function render(t){caption(t);$('prog').style.width=(1080*(1-4**-cl(t/TT))/(1-1/4))+'px';
+ const blink=(Math.floor(t*2.4)%2)?1:.2;
+ // ---------- hook: "quiet" yazılır -> səhv -> "quite"
+ const hOn=t<E.cox;vis('hook',hOn,1-seg(t,E.cox-.3,E.cox));
+ if(hOn){const tw='quiet'.slice(0,Math.round(5*seg(t,.05,.9)));$('tw').textContent=tw;$('c1').style.opacity=t<E.s1?blink:0;
+  const bad=t>=E.s1;$('inp').className=bad?'bad':'';vis('ix',bad);$('inp').style.transform=bad&&t<E.s1+.35?`translateX(${Math.sin((t-E.s1)*60)*14*(1-seg(t,E.s1,E.s1+.35))}px)`:'none';
+  vis('ans',t>=E.and1-.15,eo(seg(t,E.and1-.15,E.and1+.15)));$('ans').style.transform=`translateY(${(1-eo(seg(t,E.and1-.15,E.and1+.2)))*30}px)`;
+  vis('flag',t>=E.s1);$('flag').style.transform=`scale(${pop(t,E.s1)}) rotate(6deg)`;
+  $('card').style.transform=`translateY(${(1-eo(seg(t,0,.35)))*50}px)`;$('h2').style.transform=`scale(${t>=E.fay&&t<E.fay+.12?1.06:1})`}
+ // ---------- qaçış
+ const eOn=t>=E.cox-.05&&t<E.amma;vis('escS',eOn,fade(t,E.cox-.05,E.amma,.3,.2));
+ if(eOn){[['e1',E.cav-.1],['e2',E.cet-.1]].forEach(([id,a])=>{vis(id,t>=a,eo(seg(t,a,a+.25)));const out=eio(seg(t,E.amma-.55,E.amma-.1));$(id).style.transform=`translateX(${(1-eo(seg(t,a,a+.3)))*-80+out*900}px)`})}
+ // ---------- siqnal
+ const gOn=t>=E.amma-.05&&t<E.ona;vis('sigS',gOn,fade(t,E.amma-.05,E.ona,.3,.25));
+ if(gOn){$('neqS').style.setProperty('--k',eo(seg(t,E.gost,E.gost+.35)));vis('sig',t>=E.dey,eo(seg(t,E.dey,E.dey+.3)));$('sig').style.transform=`translateY(${(1-eo(seg(t,E.dey,E.dey+.35)))*60}px)`}
+ // ---------- dürüst qeyd
+ const oOn=t>=E.ona-.05&&t<E.s3;vis('honS',oOn,fade(t,E.ona-.05,E.s3,.3,.25));
+ if(oOn){const pr=t>=E.qeyd&&t<E.qeyd+.25;$('bW').style.transform=`scale(${pr?.94:1})`;vis('tick',t>=E.qeyd+.1);$('tick').style.transform=`scale(${pop(t,E.qeyd+.1)})`;
+  vis('noFake',t>=E.ald-.1,eo(seg(t,E.ald-.1,E.ald+.2)));$('bR').style.opacity=t>=E.ald?.45:1}
+ // ---------- pilləkən (ümumi üsul)
+ const sOn=t>=E.s3-.05&&t<E.vb;vis('stair',sOn,fade(t,E.s3-.05,E.vb,.3,.25));
+ if(sOn){let p={lv:3,lift:0};
+  if(t>=E.s3+.25)p=hop(t,E.s3+.25,3,2);if(t>=E.duz)p=hop(t,E.duz,2,3,.35);const bA=Math.max(E.bild,E.duz+.45);if(t>=bA)p=hop(t,bA,3,4,.35);if(t>=E.uzat-.1)p=hop(t,E.uzat-.1,4,5,.35);
+  chipAt('sc',p.lv,p.lift);const bad=t>=E.s3+.25&&t<E.duz;$('sc').className='chip'+(bad?' bad':'');
+  for(let i=1;i<=6;i++)$('stA'+i).className='st'+(i===2&&bad?' w':'');
+  vis('mMinus',t>=E.s3+.6&&t<E.duz);const m=$('mMinus');m.style.left=(SX(2)-10)+'px';m.style.top=(STOP(2)-200)+'px';m.style.transform=`scale(${pop(t,E.s3+.6)})`;
+  vis('mPlus',t>=E.uzat);const q=$('mPlus');q.style.left='130px';q.style.top='820px';q.style.transform=`scale(${pop(t,E.uzat)})`;
+  // günlər: aralar böyüyür
+  const xs=[0,270,470,840],ts=[E.bug,E.sab,E.bild,E.uzat];vis('days',t>=E.bug-.1);
+  xs.forEach((x,i)=>{vis('d'+i,t>=ts[i]-.1);$('d'+i).style.left=x+'px';$('d'+i).style.transform=`translateX(${i===0?0:i===3?-100:-50}%) scale(${pop(t,ts[i]-.1)})`});
+  $('gapline').style.width=lerp(0,840,eo(seg(t,E.bug,E.uzat+.3)))+'px'}
+ // ---------- məhsul (real ekranlar)
+ const prOn=t>=E.vb&&t<E.s5;vis('prod',prOn,fade(t,E.vb,E.s5,.3,.25));
+ if(prOn){const s=560/936,box=(id,x,y,w,h,on,a)=>{const e=$(id);vis(id,on);e.style.left=(260+x*s)+'px';e.style.top=(270+y*s)+'px';e.style.width=(w*s)+'px';e.style.height=(h*s)+'px';e.style.transform=`scale(${pop(t,a)})`};
+  vis('pB',t<E.kart+.2,1-seg(t,E.kart-.1,E.kart+.2));$('pB').style.transform=`translateY(${(1-eo(seg(t,E.vb,E.vb+.45)))*80}px)`;
+  box('hiB',36,1198,438,176,t>=E.s4&&t<E.kart,E.s4);
+  vis('pG',t>=E.kart-.1,eo(seg(t,E.kart-.1,E.kart+.2)));
+  box('hiG',210,1384,516,82,t>=E.geri-.1,E.geri-.1);vis('loupe',t>=E.geri,eo(seg(t,E.geri,E.geri+.25)));$('loupe').style.transform=`translateY(${(1-eo(seg(t,E.geri,E.geri+.3)))*30}px)`}
+ // ---------- bağlanış: kart pillələrlə yenə qalxır
+ const cOn=t>=E.s5&&t<E.cta;vis('cls',cOn,fade(t,E.s5,E.cta,.3,.25));
+ if(cOn){vis('clB',t>=E.mohk2-.1,eo(seg(t,E.mohk2-.1,E.mohk2+.2)));let p={lv:2,lift:0};
+  if(t>=E.mohk2)p=hop(t,E.mohk2,2,3,.35);if(t>=E.mohk2+.5)p=hop(t,E.mohk2+.5,3,4,.35);if(t>=E.mohk2+1)p=hop(t,E.mohk2+1,4,5,.35);if(t>=E.mohk2+1.5)p=hop(t,E.mohk2+1.5,5,6,.35);
+  chipAt('sc2',p.lv,p.lift);$('stB2').className='st'+(t<E.mohk2?' w':'')}
+ // ---------- CTA
+ const inC=t>=E.cta;vis('cta',inC,eo(seg(t,E.cta,E.cta+.45)));
+ if(inC){$('typed').textContent='Vocabox'.slice(0,Math.round(7*seg(t,E.vx,E.vxe-.05)));$('caret2').style.opacity=blink;
+  $('logoBox').style.transform=`scale(${lerp(.8,1,eo(seg(t,E.cta,E.cta+.5)))})`}
+}
+window.render=render;window.E=E;window.TT=TT;
+</script></body></html>

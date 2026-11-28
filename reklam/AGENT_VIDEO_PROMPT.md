@@ -174,6 +174,7 @@ Hər `Video.tsx`-də `useFontlar()` çağır (render şriftlər yüklənənə q�
 | 7 | Dəyər seriyası Gün 05 · EN · F2 (fləşkart) | `reklam/gun05/vocabox_gun05.mp4` | 672 (1 variant) | Brend palitrası, kart + laym "əvvəl de!" qeydi + 1 s taymer, Inter, "Mystery by the Night". İmza: qeydin qopması. |
 | 8 | Dəyər seriyası Gün 06 · EN · F2 (yaddaş səviyyəsi) | `reklam/gun06/vocabox_gun06.mp4` | 636 (1 variant) | Brend palitrası, vaxt zolağı + jetonlar + iki səbət, Inter, "Key to the City". İmza: jetonların çətinlərə uçması. |
 | 9 | Dəyər seriyası Gün 07 · EN · F2 (Zəiflər) | `reklam/gun07/vocabox_gun07.mp4` | 702 (1 variant) | Problem-yönümlü (danışanda ilişmək), danışıq balonlarında boşluqlar + dəftər, nəqli hook, Inter, "Matter of Time". İmza: üç söhbətdə eyni boşluq + "yenə". |
+| 10 | Dəyər seriyası Gün 08 · EN · F2 (bir qutu geri) | `reklam/gun08/vocabox_gun08.mp4` | 627 (1 variant) | Problem-yönümlü (P1 "bacarmıram" + P4), "quiet/quite" səhvi + SİQNAL kartı + diaqonal pilləkən, nəqli kontrast hook, Inter, "Backwards Walk". İmza: "quite" çipinin bir pillə enib yenə yuxarı tullanması. |
 
 **Növbəti video:** yuxarıdakılardan ən azı 3 oxda fərqlən (şrift, palitra, kadraj, imza öğə, zaman). Eyni şrift və imza öğə ardıcıl iki videoda təkrar olunmasın.
 
