@@ -1,0 +1,7 @@
+Səsləndirmə: ElevenLabs, model eleven_v4, səs "Abbas - Engaging Delivery" (voice_id IVMbfLv3KqUc4qDj6Yif), tək take (generation OAwDRdF0G6BoSygXUwOF, 749 kredit). Flow: 6hkKJJWx8s3hvNRtbnqr
+Söz vaxtları: ElevenLabs eleven_scribe_v1
+Fon musiqisi: Epidemic Sound — "Walk Around", Water Mirrors
+Effektlər (Epidemic Sound): "Objects, Misc, Plastic Beads, Pour Onto Metal Tray 01"; "Cartoon, Pop, Small Lid"; "Paper, Friction, Envelope, Slide"
+Şriftlər: Space Grotesk, Caveat (SIL OFL, @fontsource; fonts/ qovluğunda)
+Şəkillər: Vocabox loqosu; tətbiqin real ekranları — "Yaddaş qutuları", məşq seçimi "Zəiflər · 1–2" (video04 çəkilişləri)
+Epidemic Sound materialları hesabın lisenziyası ilə işlənir; paylaşmadan əvvəl kanalın hesaba bağlı olduğunu yoxlayın. dl/ repoya əlavə edilmir.

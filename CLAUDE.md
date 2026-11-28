@@ -22,6 +22,8 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 - Səs: "Abbas - Engaging Delivery", `voice_id IVMbfLv3KqUc4qDj6Yif`, model `eleven_v4`. Flow: `6hkKJJWx8s3hvNRtbnqr` (yenisini də yaratmaq olar).
 - **Səs mətni formatı (video01–06-da işləyən, Gün 01-dən sonra məcburi):** bütün mətn **tək abzas** (sətir sonu yox); başda iki ayrı tək-sözlük teq `[curious] [engaging]` (və ya mövzuya uyğun `[concerned] [engaging]`); məhsul cümləsinin önündə `[confident]`; CTA-nın önündə `[warmly]`. Başqa teq yox: `[pause]`, vergüllü çox-sözlü teq (`[warm, conversational, unhurried]`), `[friendly]`/`[warm]` işlətmə. Mətndə "..." (ellipsis) və dırnaq işlətmə — dayanma üçün nöqtə/vergül. Gün 01 bu qaydaya uymurdu (DEYER skript bloku olduğu kimi göndərilmişdi).
 - **Dəyər seriyasında ekranda "Gün N / 26" və "Sabah: ..." yoxdur** (2026-11-28 qərarı, Gün 02-dən).
+- **Hook 3 kanalda** (Gün 03-dən): mətn hook-u (ilk kadrdan ekranda) + səs hook-u (ilk cümlə, aydın) + vizual hook (ilk saniyədə hərəkət). Ətraflı: DEYER_SERIYASI.md başlığı.
+- **CTA rəy balonunda "Vocabox" ortalanır.**
 - Musiqi/effekt: Epidemic Sound MCP. Musiqi danışıqdan ≥10 dB aşağı. Hər videoda **fərqli trek** və fərqli vizual üslub (3+ oxda əvvəlkilərdən fərqlən).
 - Tətbiq ekranları **yalnız real** (lokal veb versiya: `npx vite --port 5173`, Playwright 390×844 @3x). Tətbiqdə ispan dili seçimdə görünür — açıq dil siyahısını kadra salma (Q5). Alman dəstinin adı "Əsas — Goethe A1–B1"dir — kadra salma (Q6).
 - **Rus dili videoları (5, 12-ci günlər) gözləmədədir** — istifadəçi əvvəl rus auditoriyasının əsas problemini anlamaq istəyir (təklif: story sorğusu, DM-lərdən qeyd, rəqib şərhləri).
@@ -43,9 +45,10 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 |---|---|---|---|
 | 01 | gun01 | Söz əzbərləyirsən, bir həftə sonra unudursan? (F2) | divar təqvimi + qrafit qövslər; Fraunces/Plex; soyuq kağız + təqvim qırmızısı; "Gentle Steps" |
 | 02 | gun02 | Leitner qutuları nədir? (F2, ~1 dəq.) | kraft masa + 5 karton qutu + indeks kartları, "journey" kartı; Barlow Condensed + Newsreader italik; "Tilling Soil" |
+| 03 | gun03 | Bir gündə 100 söz niyə işləmir (F2) | gecə-mavi fon, huni + banka, sarı söz çipləri, 3 kanallı hook; Space Grotesk + Caveat; "Walk Around" |
 
 ## 5. Açıq məsələlər / növbəti addımlar
-- **Növbəti video:** DEYER_SERIYASI.md Gün 03 (Bir gündə 100 söz niyə işləmir). Diqqət: Gün 02 də "100 kart" hook-u işlətdi — hook-u fərqli qur. (Köhnə plandakı 7/8-ci gün sualı artıq aktual deyil.)
+- **Növbəti video:** DEYER_SERIYASI.md Gün 04 (Tanımaq və xatırlamaq fərqlidir, F2 yazaraq xatırla). Hook 3 kanalda; real "yazaraq xatırla" ekranı lazım ola bilər (lokal veb versiyadan çək). (Köhnə plandakı 7/8-ci gün sualı artıq aktual deyil.)
 - **video03:** ingiliscə ifadələri Azərbaycan səsi oxuyur — aksent riski. Təklif: ingiliscə hissələri ingilisdilli səslə yaradıb calamaq. Cavab gözlənilir.
 - video02: pleyer saatı saniyədə ~10 s irəliləyir (kiçik qüsur, istəsə düzəldilə bilər, səs krediti tələb etmir).
 - Rus dili üçün story sorğusu mətni hazırlamaq təklif olunub.

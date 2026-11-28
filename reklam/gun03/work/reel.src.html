@@ -1,0 +1,166 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+/*__FONTS__*/
+:root{--bg:#15223b;--bg2:#1c2c4b;--chip:#ffd36e;--ink:#15223b;--coral:#ff6b57;--mint:#7fe0b5;--glass:#8fb3ff;--txt:#f4efe3;--p:#204e40;--y:#d8ed9b;--gr:#16A34A}
+html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:var(--bg);color:var(--txt);font-family:'Grot',sans-serif}
+#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(143,179,255,.13) 2px,transparent 2.5px);background-size:36px 36px}
+.L{position:absolute;inset:0}
+#fun{position:absolute;left:0;top:0}
+.chip{position:absolute;width:120px;height:44px;margin:-22px 0 0 -60px;border-radius:12px;background:var(--chip);color:var(--ink);font:500 21px/44px 'Grot';text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.25);display:none;box-sizing:border-box;white-space:nowrap}
+.chip.hard{border:4px solid var(--coral);line-height:36px}
+.chip.easy{border:4px solid var(--mint);line-height:36px}
+.chip i{position:absolute;right:-12px;top:-14px;width:30px;height:30px;border-radius:50%;background:var(--txt);color:var(--ink);font:700 18px/30px 'Grot';font-style:normal;display:none}
+.top{z-index:5;text-shadow:0 0 18px var(--bg),0 0 8px var(--bg),0 0 4px var(--bg);position:absolute;left:60px;right:60px;top:290px;font:700 96px/1.05 'Grot';letter-spacing:-2px;display:none}
+.hand{z-index:5;text-shadow:0 0 16px var(--bg),0 0 6px var(--bg);position:absolute;font:700 92px/1 'Hand';color:var(--chip);display:none;white-space:nowrap}
+.note{position:absolute;font:700 54px/1 'Hand';display:none;white-space:nowrap}
+#prod{display:none}
+#pBox{position:absolute;left:250px;top:280px;width:580px;border-radius:26px;box-shadow:0 0 0 4px var(--y),0 20px 60px rgba(0,0,0,.4)}
+#r3{position:absolute;left:256px;width:568px;height:88px;border-radius:18px;border:6px solid #9bc53d;box-sizing:border-box;display:none}
+#mv{position:absolute;left:600px;padding:8px 18px;border-radius:999px;background:var(--coral);color:#fff;font:700 34px/1 'Grot';display:none}
+#mvArrow{position:absolute;left:840px;width:8px;background:var(--coral);border-radius:4px;display:none}
+#pWeak{position:absolute;left:200px;top:840px;width:680px;border-radius:26px;box-shadow:0 0 0 4px var(--y),0 24px 60px rgba(0,0,0,.45);display:none}
+#wk{position:absolute;border:6px solid #9bc53d;border-radius:22px;box-sizing:border-box;display:none}
+#cta{display:none}
+#logoBox{position:absolute;left:440px;top:330px;width:200px;height:200px}
+#word{position:absolute;left:0;right:0;top:560px;text-align:center;font:700 120px/1 'Grot';color:var(--txt);letter-spacing:-2px}
+#bubble{position:absolute;left:150px;top:760px;width:780px;height:220px;background:#fff;border-radius:40px;box-sizing:border-box;font:700 96px/220px 'Grot';color:var(--ink);text-align:center;letter-spacing:-1px}
+#bubble:after{content:'';position:absolute;left:96px;bottom:-30px;width:56px;height:56px;background:#fff;transform:rotate(45deg)}
+#caret{display:inline-block;width:7px;height:84px;background:var(--p);vertical-align:-8px;margin-left:6px}
+#cap{position:absolute;left:40px;right:40px;top:1418px;text-align:center;font:700 64px/1.25 'Grot';z-index:10;letter-spacing:-1px}
+#cap b{display:inline-block;padding:2px 14px;margin:0 2px;border-radius:14px;text-shadow:0 0 14px var(--bg),0 2px 0 var(--bg)}
+#cap b.on{background:var(--gr);color:#fff;text-shadow:none}
+#prog{position:absolute;left:0;bottom:0;height:10px;background:var(--mint);z-index:11}
+</style></head><body>
+<div id="dots"></div>
+<div class="L" id="scene">
+ <svg id="fun" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <path id="loopA" d="M760 1180 C 990 1180, 990 560, 640 590" fill="none" stroke="#7fe0b5" stroke-width="8" stroke-linecap="round" stroke-dasharray="20 18" opacity="0"/>
+  <path id="loopH" d="M770 1180 C 900 1180, 900 600, 700 600" fill="none" stroke="#ff6b57" stroke-width="0" opacity="0"/>
+  <path d="M240 620 L 500 905 L 500 990 L 580 990 L 580 905 L 840 620" fill="rgba(143,179,255,.07)" stroke="#8fb3ff" stroke-width="7" stroke-linejoin="round"/>
+  <ellipse id="rim" cx="540" cy="620" rx="300" ry="38" fill="rgba(21,34,59,.6)" stroke="#8fb3ff" stroke-width="7"/>
+  <path d="M330 1030 L 330 1300 Q 330 1338 368 1338 L 712 1338 Q 750 1338 750 1300 L 750 1030" fill="rgba(143,179,255,.08)" stroke="#8fb3ff" stroke-width="7" stroke-linecap="round"/>
+ </svg>
+ <div id="chips"></div>
+ <div class="top" id="t1">Bir gündə <span style="color:var(--coral)">100</span> söz?</div>
+ <div class="top" id="t2" style="top:400px;color:var(--mint)">yoxsa hər gün 10?</div>
+ <div class="hand" id="hA" style="left:70px;top:330px">hamısı bir anda</div>
+ <div class="hand" id="hB" style="left:70px;top:330px">bir dəfə görürsən</div>
+ <div class="hand" id="hC" style="left:70px;top:330px">dünənkilər kənarda</div>
+ <div class="hand" id="hD" style="left:70px;top:330px;color:var(--coral)">yük bir günə yığılır</div>
+ <div class="hand" id="hE" style="left:70px;top:330px;color:var(--mint)">az götür: 10–15</div>
+ <div class="hand" id="hF" style="left:70px;top:330px;color:var(--mint)">əvvəl dünənkilər</div>
+ <div class="hand" id="hG" style="left:70px;top:330px"><span style="color:var(--coral)">tez-tez</span> / <span style="color:var(--mint)">seyrək</span></div>
+ <div class="hand" id="hH" style="left:70px;top:330px">bir neçə dəfə</div>
+ <div class="top" id="tX" style="font-size:140px"><span style="color:var(--coral);position:relative;display:inline-block">100<i style="position:absolute;left:-10px;right:-10px;top:52%;height:14px;background:var(--txt);border-radius:7px;transform:rotate(-14deg)"></i></span> <span style="font-size:80px">bir gündə</span></div>
+ <div class="top" id="tY" style="top:450px;color:var(--mint);font-size:92px">hər gün 10 + təkrar</div>
+ <div class="note" id="day" style="left:60px;top:1070px;color:var(--txt)"></div>
+ <div class="note" id="side" style="left:56px;top:1150px;color:rgba(244,239,227,.6);font-size:44px">kənarda</div>
+</div>
+<div class="L" id="prod">
+ <img id="pBox" src="__BOXES__">
+ <div id="r3"></div><div id="mv">−1</div>
+ <img id="pWeak" src="__WEAK__"><div id="wk"></div>
+</div>
+<div class="L" id="cta">
+ <div id="logoBox">__LOGO__</div>
+ <div id="word">Vocabox</div>
+ <div id="bubble"><span id="typed"></span><i id="caret"></i></div>
+</div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+const WORDS=__WORDS__,OFF=0.4,LEAD=2/30;
+const TT=Math.ceil((WORDS.at(-1).end+OFF+2)*30)/30;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-(1-x)**3,eio=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,back=x=>1+2.70158*(x-1)**3+1.70158*(x-1)**2;
+const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
+const norm=s=>s.toLowerCase().replace(/[.,?!:;“”"«»]/g,'');
+function Wd(w,n=1){let c=0;for(const x of WORDS)if(norm(x.text)===w&&++c===n)return x;throw Error('söz yoxdur: '+w+' '+n)}
+const W=(w,n)=>Wd(w,n).start+OFF-LEAD, WE=(w,n)=>Wd(w,n).end+OFF;
+const E={yoxsa:W('yoxsa'),bir2:W('bir',2),ham:W('hamısı'),anda:W('anda'),hb:W('birini'),qay:W('qayıtmırsan'),ert:W('ertəsi'),dun:W('dünənkilər'),ken:W('kənarda'),
+ prob:W('problem'),yig:W('yığılmasındadır'),az:W('az'),soz10:WE('söz',5),amma:W('amma'),dun2:W('dünənkiləri'),bilm:W('bilmədiklərinə'),tez:W('tez-tez'),bild:W('bildiklərini'),sey:W('seyrək'),
+ bel:W('beləcə'),nec:W('neçə'),vb:W('vocabox-da'),ucu:W('üçüncü'),sehv:W('səhv'),geri:W('geri'),mesq:W('məşqdə'),zeif:W('zəif'),
+ cl:W('gündə',4),yox3:W('yox',3),her5:W('hər',5),tek:W('təkrarla'),cta:W('ətraflı'),vx:W('vocabox'),vxe:WE('vocabox')};
+const $=id=>document.getElementById(id);
+const vis=(id,on,op)=>{const e=$(id);e.style.display=on?'block':'none';if(on&&op!==undefined)e.style.opacity=op;return on};
+const stampS=(t,a)=>t<a?0:(t<a+.12?lerp(1.3,1,(t-a)/.12):1);
+// ---------- chip system
+const WL=['borrow','eager','island','notice','wander','recent','figure','honest','quiet','gather','deliver','measure','simple','careful','raise','enough','appear','purpose','mention','though','journey','reach','bright','steady'];
+const R=rng(41),C=[];
+const slot=i=>[410+(i%3)*130,1296-Math.floor(i/3)*50];
+const FLOOR=k=>[150+(k%2)*40,1300-k*26];
+function wave(t0,n,dur,pass,startSlot,extra={}){const pi=new Set();for(let k=0;k<pass;k++)pi.add(Math.round((k+.5)*n/pass));let s=startSlot;
+ for(let k=0;k<n;k++){const p=pi.has(k);C.push(Object.assign({w:WL[Math.floor(R()*WL.length)],t0:t0+k*dur/n,x0:300+R()*480,pass:p,slot:p?slot(s++):null,side:R()<.5?-1:1,spin:(R()-.5)*2,loops:[]},extra))}return s}
+// hook: dump then trickle
+wave(0.03,34,1.1,4,0,{out:E.yoxsa,outK:'fade'});
+wave(E.yoxsa+.1,10,1.7,10,0,{out:E.bir2,outK:'fade'});
+// value: dump, 4 pass
+const d1=C.length;wave(E.ham-.35,34,1.0,4,0,{badgeFrom:E.hb,dimAt:E.qay,out:E.ken,outK:'side'});for(let k=0;k<C.length-d1;k++)C[d1+k].fl=k;
+wave(E.ert-.1,28,0.9,3,4,{out:E.az,outK:'fade'});
+{let fk=0;for(const c of C)if(c.outK==='side'&&c.pass)c.fk=fk++}
+// daily 10: day1
+const day1=C.length;wave(E.az+.25,10,E.soz10-E.az-.2,10,0,{badgeFrom:E.az+.3,out:E.cl-.1,outK:'fade'});
+const HARD=[1,4,7],D1=C.slice(day1,day1+10);
+D1.forEach((c,k)=>{c.loops.push(E.dun2+k*.09);if(HARD.includes(k)){c.hardAt=E.bilm;c.loops.push(E.tez,E.tez+1.05)}else{c.easyAt=E.bild;if(k===0||k===5)c.loops.push(E.sey+.1)}});
+wave(E.dun2+1.25,5,.55,5,10,{badgeFrom:E.dun2+1.3,out:E.cl-.1,outK:'fade'});
+// closing: dump spill + trickle
+wave(E.cl+.05,20,.7,0,0,{});
+wave(E.her5+.1,6,1.2,6,0,{});
+{let h='';C.forEach((c,i)=>h+=`<div class="chip" id="c${i}">${c.w}<i id="b${i}"></i></div>`);$('chips').innerHTML=h}
+const LD=1.1;
+function loopPos(c,p){const[sx,sy]=c.slot;if(p<.55){const q=eio(p/.55);const P=[[sx,sy],[990,sy-60],[990,600],[600,600]];const m=1-q;return[m*m*m*P[0][0]+3*m*m*q*P[1][0]+3*m*q*q*P[2][0]+q*q*q*P[3][0],m*m*m*P[0][1]+3*m*m*q*P[1][1]+3*m*q*q*P[2][1]+q*q*q*P[3][1]]}
+ const q=(p-.55)/.45;if(q<.5){const u=q/.5;return[lerp(600,540,u),lerp(600,900,u*u)]}const u=(q-.5)/.5;return[lerp(540,sx,u),lerp(900,sy,u*u)]}
+function chipState(c,t){if(t<c.t0)return null;const mx=cl(c.x0,320,760);let x,y,r=0,o=1;
+ const u1=seg(t,c.t0,c.t0+.45);x=lerp(c.x0,mx,u1);y=lerp(-80,615,u1*u1);r=c.spin*20*(1-u1);
+ if(t>=c.t0+.45){if(!c.pass){const v=seg(t,c.t0+.45,c.t0+1.4);if(v>=1)return null;x=mx+c.side*(380*v+60);y=600-260*v+1500*v*v;r=c.side*420*v;}
+  else{const u2=seg(t,c.t0+.45,c.t0+.75),u3=seg(t,c.t0+.75,c.t0+1.1);[x,y]=[lerp(mx,540,u2),lerp(615,900,u2)];if(t>=c.t0+.75){x=lerp(540,c.slot[0],u3);y=lerp(900,c.slot[1],u3*u3)}r=0;
+   for(const L of c.loops)if(t>=L&&t<L+LD){[x,y]=loopPos(c,seg(t,L,L+LD))}
+   if(c.out!==undefined&&t>=c.out){const v=eo(seg(t,c.out,c.out+.6));if(c.outK==='fade'){o=1-v;if(v>=1)return null}else{const[fx,fy]=FLOOR(c.fk||0);x=lerp(x,fx,v);y=lerp(y,fy,v)-120*v*(1-v);r=lerp(0,(c.fk%2?8:-8),v);if(t>=E.az){const z=seg(t,E.az,E.az+.4);o=1-z;if(z>=1)return null}}}}}
+ return {x,y,r,o}}
+// captions
+const CH=[];{let c=[];const L=a=>a.reduce((s,i)=>s+WORDS[i].text.length+1,0);
+ WORDS.forEach((w,i)=>{if(c.length&&L(c)+w.text.length>24){CH.push(c);c=[]}c.push(i);if(c.length===3||/[.,?!:]$/.test(w.text)||i===WORDS.length-1){CH.push(c);c=[]}})}
+function caption(t){const el=$('cap');let k=-1;CH.forEach((c,j)=>{if(t>=WORDS[c[0]].start+OFF-.02)k=j});
+ if(k<0)return el.innerHTML='';const last=WORDS[CH[k].at(-1)],nx=CH[k+1];
+ if(t>last.end+OFF+.6&&(!nx||t<WORDS[nx[0]].start+OFF-.02))return el.innerHTML='';
+ const h=CH[k].map(i=>{const w=WORDS[i];return `<b${t>=w.start+OFF&&t<w.end+OFF?' class="on"':''}>${w.text}</b>`}).join('');if(el.innerHTML!==h)el.innerHTML=h}
+const HANDS=[['hA',E.anda,E.hb],['hB',E.hb,E.ert],['hC',E.dun,E.prob],['hD',E.yig,E.az],['hE',E.az,E.amma],['hF',E.amma,E.bilm],['hG',E.bilm,E.bel],['hH',E.nec,E.vb+.4]];
+function render(t){caption(t);$('prog').style.width=(1080*(1-4**-cl(t/TT))/(1-1/4))+'px';
+ const inP=t>=E.vb+.1&&t<E.cl+.1,inC=t>=E.cta;
+ const sOn=t<E.vb+.5||(t>=E.cl-.15&&t<E.cta+.3);vis('scene',sOn);
+ if(sOn){const a=t<E.vb+.5?1-seg(t,E.vb,E.vb+.45):seg(t,E.cl-.15,E.cl+.3)*(1-seg(t,E.cta-.15,E.cta+.25));$('scene').style.opacity=a;$('scene').style.transform=`scale(${lerp(.94,1,a)})`;$('scene').style.transformOrigin='540px 900px'}
+ // hook text: visible from the first frame
+ vis('t1',t<E.bir2,1-seg(t,E.bir2-.25,E.bir2));$('t1').style.transform=`scale(${t<.12?lerp(1.12,1,t/.12):1})`;$('t1').style.transformOrigin='0 50%';
+ vis('t2',t>=E.yoxsa&&t<E.bir2,eo(seg(t,E.yoxsa,E.yoxsa+.25))*(1-seg(t,E.bir2-.25,E.bir2)));
+ for(const[id,a,b]of HANDS)vis(id,t>=a&&t<b,eo(seg(t,a,a+.25))*(1-seg(t,b-.2,b)));
+ // rim glow during dumps / problem
+ const over=C.some(c=>!c.pass&&t>=c.t0+.3&&t<c.t0+.8)||(t>=E.prob&&t<E.az);$('rim').setAttribute('stroke',over?'#ff6b57':'#8fb3ff');
+ // loop arrows
+ const loopOn=(t>=E.dun2-.2&&t<E.bel+1)||(t>=E.her5&&t<E.cta);$('loopA').setAttribute('opacity',loopOn?.9*eo(seg(t,t>=E.her5?E.her5:E.dun2-.2,(t>=E.her5?E.her5:E.dun2-.2)+.4)):0);$('loopA').setAttribute('stroke-dashoffset',-t*60);
+ // day labels
+ const dl=t>=E.az&&t<E.amma?'1-ci gün':(t>=E.amma&&t<E.bel+.6?'2-ci gün':'');$('day').textContent=dl;vis('day',!!dl);
+ vis('side',t>=E.ken+.4&&t<E.az,eo(seg(t,E.ken+.4,E.ken+.8)));
+ // chips
+ C.forEach((c,i)=>{const e=$('c'+i),s=chipState(c,t);if(!s){e.style.display='none';return}e.style.display='block';
+  e.style.left=s.x+'px';e.style.top=s.y+'px';e.style.transform=`rotate(${s.r}deg)`;
+  let o=s.o;if(c.dimAt!==undefined&&t>=c.dimAt)o*=1-.55*seg(t,c.dimAt,c.dimAt+.5);e.style.opacity=o;
+  e.className='chip'+(c.hardAt!==undefined&&t>=c.hardAt?' hard':(c.easyAt!==undefined&&t>=c.easyAt?' easy':''));
+  const b=$('b'+i);if(c.badgeFrom!==undefined&&t>=c.badgeFrom&&c.pass&&t>=c.t0+1.1){const n=1+c.loops.filter(L=>t>=L+LD*.9).length;b.style.display='block';b.textContent=n;
+   const pulse=c.loops.some(L=>t>=L+LD*.9&&t<L+LD*.9+.25)||(t>=E.bel&&t<E.bel+.35);b.style.transform=`scale(${pulse?1.35:1})`}else b.style.display='none'});
+ // closing texts
+ vis('tX',t>=E.cl&&t<E.cta,eo(seg(t,E.cl,E.cl+.25)));
+ vis('tY',t>=E.her5&&t<E.cta,eo(seg(t,E.her5,E.her5+.3)));
+ // ---------- product
+ vis('prod',inP,eo(seg(t,E.vb+.1,E.vb+.5))*(1-seg(t,E.cl-.25,E.cl+.1)));
+ if(inP){$('pBox').style.transform=`translateY(${(1-eo(seg(t,E.vb+.1,E.vb+.6)))*90}px)`;
+  const RY3=280+640*580/1062-6;
+  vis('r3',t>=E.ucu);$('r3').style.top=(RY3-40)+'px';$('r3').style.transform=`scale(${stampS(t,E.ucu)})`;
+  vis('mv',t>=E.geri,1);const RY2=280+465*580/1062-6;$('mv').style.top=lerp(RY3-26,RY2-26,eo(seg(t,E.geri,E.geri+.45)))+'px';$('mv').style.transform=`scale(${stampS(t,E.geri)})`;
+  const w=eo(seg(t,E.mesq,E.mesq+.45));vis('pWeak',t>=E.mesq,w);$('pWeak').style.transform=`translateY(${(1-w)*260}px)`;
+  const sc=680/1062;vis('wk',t>=E.zeif);const wk=$('wk');wk.style.left=(200+548*sc)+'px';wk.style.top=(840+112*sc)+'px';wk.style.width=(456*sc)+'px';wk.style.height=(142*sc)+'px';wk.style.transform=`scale(${stampS(t,E.zeif)})`}
+ // ---------- CTA (Vocabox centred in the bubble)
+ vis('cta',inC,eo(seg(t,E.cta,E.cta+.45)));
+ if(inC){const n=Math.round(7*seg(t,E.vx,E.vxe-.05));$('typed').textContent='Vocabox'.slice(0,n);$('caret').style.opacity=(Math.floor(t*2.5)%2)?1:.15;
+  $('logoBox').style.transform=`scale(${lerp(.8,1,eo(seg(t,E.cta,E.cta+.5)))})`}
+}
+window.render=render;window.E=E;window.TT=TT;
+</script></body></html>
