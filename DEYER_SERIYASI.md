@@ -113,7 +113,7 @@ F1 = hazır söz bazaları, F2 = Leitner qutuları, F3 = mətn → lüğət. "M�
 | 04 | Tanımaq və xatırlamaq fərqlidir | Sözü görəndə tanımaq hələ onu deyə bilmək deyil, özünü yazaraq yoxla. | F2 (yazaraq xatırla) | ✅ **hazırdır (reklam/gun04/vocabox_gun04.mp4, 46,4 s)** |
 | 05 | "Bilirəm" hissi aldada bilər | Cavaba baxmadan əvvəl özün de, sonra yoxla. | F2 (fləşkart) | ✅ **hazırdır (reklam/gun05/vocabox_gun05.mp4, 42,9 s)** |
 | 06 | Bildiyin sözü təkrarlamaq vaxt itkisidir | Vaxtını bildiklərinə yox, çətinlərə ver. | F2 (Mənimsənilmiş 6) | ✅ **hazırdır (reklam/gun06/vocabox_gun06.mp4, 40,1 s)** |
-| 07 | Çətin sözlərə daha çox vaxt ayır | Zəif sözləri ayrıca məşq et. | F2 (Zəiflər 1–2) | — |
+| 07 | Çətin sözlərə daha çox vaxt ayır | Zəif sözləri ayrıca məşq et. | F2 (Zəiflər 1–2) | ✅ **hazırdır (reklam/gun07/vocabox_gun07.mp4, 45,2 s; problem: danışanda ilişmək)** |
 | 08 | Səhv etmək niyə faydalıdır | Səhv, sözü yenidən qarşına gətirən siqnaldır. | F2 (bir qutu geri) | — |
 | 09 | Söz dəftəri niyə yarımçıq qalır | Siyahı yığmaq öyrənmək deyil, təkrar sistemi lazımdır. | F1 | — |
 | 10 | Söz siyahısı yığmağa vaxt itirmə | Ən çox işlənən sözlərdən başla. | F1 (tezlik sırası) | — |

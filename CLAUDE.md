@@ -10,6 +10,7 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 
 ## 2. Əvvəlcə oxu (bu sırayla)
 0. `DEYER_SERIYASI.md` — **cari iş:** 26 günlük dəyər seriyası (mövzu, skript, status).
+0a. `AUDITORIYA_PROBLEMLERI.md` — auditoriyanın 4 real problemi (kurs nəticəsizliyi, üsul çoxluğu, internet texnikaları, danışanda söz tapmamaq) + hook tipləri (müşahidə / kontrast / səhvin adı, nəqli cümlə). **Skriptlər buradan başlayır, fləşkartdan yox.**
 1. `REKLAM_QAYDALARI.md` — **məcburi**, hər şeydən üstündür (Q1–Q6 qadağalar, CTA qaydası).
 2. `SATIS_MARKETINQ_STRATEGIYASI.md` — strategiya, seqmentlər, satış skripti (DM).
 3. `MEZMUN_PLANI.md` — 26 günlük məzmun planı (✅ = hazır video).
@@ -51,9 +52,10 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 | 04 | gun04 | Tanımaq və xatırlamaq fərqlidir (F2 yazaraq xatırla) | **ilk brend-palitralı video**; tətbiqin UI dili (kart + yazı xanası), "suitable/uyğun"; Inter; "sockervadd"; real ekranlar lokal vebdən |
 | 05 | gun05 | "Bilirəm" hissi aldada bilər (F2 fləşkart) | brend palitrası; kart + laym "əvvəl de!" qeydi + 1 s taymer, "circumstance/şərait"; Inter; "Mystery by the Night"; "İngilis dili" nişanı yoxdur |
 | 06 | gun06 | Bildiyin sözü təkrarlamaq vaxt itkisidir (F2 yaddaş səviyyəsi) | brend palitrası; vaxt zolağı + "1′" jetonlar + ÇƏTİNLƏR/TANIŞLAR səbətləri; Inter; "Key to the City" |
+| 07 | gun07 | Çətin sözlərə daha çox vaxt ayır (F2 Zəiflər) — **ilk problem-yönümlü video** (P4 danışanda ilişmək + P1/P3) | brend palitrası; danışıq balonlarında boşluqlar + "İlişdiyim sözlər" dəftəri; nəqli hook (müşahidə) + kontrast; Inter; "Matter of Time" |
 
 ## 5. Açıq məsələlər / növbəti addımlar
-- **Növbəti video:** DEYER_SERIYASI.md Gün 07 (Çətin sözlərə daha çox vaxt ayır, F2 "Zəiflər (1–2)"). Diqqət: Gün 06 ilə mövzu yaxındır (vaxt/çətin sözlər) və eyni "Zəiflər" ekranı işləndi — fərqli bucaq və fərqli real ekran (məs. Zəiflər seçilib başlanmış məşq kartı) seç. Hook 3 kanalda + dil konteksti (nişansız); rənglər brend.css.
+- **Növbəti video:** DEYER_SERIYASI.md Gün 08 (Səhv etmək niyə faydalıdır, F2 bir qutu geri). Skript AUDITORIYA_PROBLEMLERI.md-dən başlayır (P4/P1), hook nəqli (tip 1/2/5), 3 kanal + dil konteksti (nişansız); rənglər brend.css.
 - **Gün 01–03 brend palitrasından kənardır** — istifadəçi istəsə səs krediti xərcləmədən yenidən rənglənə bilər. (Köhnə plandakı 7/8-ci gün sualı artıq aktual deyil.)
 - **video03:** ingiliscə ifadələri Azərbaycan səsi oxuyur — aksent riski. Təklif: ingiliscə hissələri ingilisdilli səslə yaradıb calamaq. Cavab gözlənilir.
 - video02: pleyer saatı saniyədə ~10 s irəliləyir (kiçik qüsur, istəsə düzəldilə bilər, səs krediti tələb etmir).
