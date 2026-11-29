@@ -1,7 +1,7 @@
 # Vocabox — Claude üçün davam təlimatı
 
 > Bu fayl hər yeni sessiyada avtomatik oxunur. İstifadəçi Azərbaycan dilində yazır — **Azərbaycan dilində cavab ver.**
-> Son yenilənmə: 2026-11-29 (Gün 18–20). İş branch-ı: `ccr-af0c972d-epacv7`.
+> Son yenilənmə: 2026-11-29 (Gün 18–23). İş branch-ı: `ccr-af0c972d-epacv7`.
 
 **Növbəti iş: DEYER_SERIYASI.md-dəki 26 videoluq seriya. Statusu 'hazırdır' olmayan ilk gündən davam et.** Məzmun/skript həmin sənəddən, texniki və vizual istehsal bu fayldan (bölmə 6) və `reklam/video-sablon/LAYIHE_VIDEO_TELIMATI.md`-dən. Qovluq: `reklam/gunNN/`, mp4: `reklam/gunNN/vocabox_gunNN.mp4`.
 
@@ -69,9 +69,12 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 | 18 | gun18 | Hobbin üçün lüğət düzəlt (F3 ayrıca hobbi dəsti) — P3/P2; 61,7 s | resept kartı + ədviyyat rəfi (düşən söz bankaları), "simmer/zəif odda qaynatmaq"; Inter; "To Sebastian" (klassik caz) |
 | 19 | gun19 | Sahənə aid lüğət: IT, tibb, hüquq (F3 təkrar sözləri yenilə) — P4/P1; 59,9 s | kartoteka şkafı (IT/Tibb/Hüquq siyirmələri) + "case" iki məna; Inter; "Be Mine" (sakit pop) |
 | 20 | gun20 | Tələbələr üçün: dərslikdəki mətn kartlara (F3 dərs-dərs dəstlər) — P1; 57,1 s | lövhə + dərslik səhifəsi + bölmə ayırıcıları, "evidence/sübut"; Inter; "The King of Thieves" (orkestr pizzikato) |
+| 21 | gun21 | Metroda 5 dəqiqə (F2 Zəiflər + fləşkart; oflayn 1 cümlə) — P1/P3; 58,1 s | metro xətti + sürüşən laym qatar + telefonda "although/baxmayaraq"; Inter; "Table For Two" (elektron bit) |
+| 22 | gun22 | Yatmazdan əvvəl 5 dəqiqəlik rutin (F2 yazaraq xatırla + Yeni kartlar; bir qutu geri) — P1; 59,7 s | gündüz səması → gecə paneli + qalxan ay, 1′/3′/1′ pillələri, "receipt/qəbz"; Inter; "Längtan" (solo piano) |
+| 23 | gun23 | Motivasiyanı itirməmək üçün 3 kiçik vərdiş (F2 qutular paneli: ara versən də kart qutusunda qalır) — P1/P3; 57,9 s | motivasiya dalğası ↔ pilləkən xətti + həftə zənciri, "habit/vərdiş"; Inter; "Tick Tick Tok" (indie folk) |
 
 ## 5. Açıq məsələlər / növbəti addımlar
-- **Növbəti video:** DEYER_SERIYASI.md Gün 21 (Metroda 5 dəqiqə, F2; "oflayn işləyir" yalnız bir köməkçi cümlə). Gün 18-dən ElevenLabs flow: `KussYhanRtD6aMMYctzY` (köhnə flow bu hesabda əlçatan deyil); real ekran skripti `reklam/video-sablon/deyer/cap/gun18_26.cjs`, sənəd generatoru `reklam/video-sablon/deyer/sened.py`. 55–65 s, praktik dil (nəticə vədi yox). Skript AUDITORIYA_PROBLEMLERI.md-dən başlayır, hook nəqli (tip 1/2/5), 3 kanal + dil konteksti (nişansız); rənglər brend.css. Gün 09-dan istehsal aləti: `reklam/video-sablon/deyer/ortaq.py` (parts.html → reel.src.html → reel.html) + `render.sh` (kadrlar + effekt siyahısı + qarışıq + yoxlama). Qeyd: ingilis dəstində nümunə cümlə yoxdur (0/2970), izah isə hamısında var; tezlik sırası yalnız rus dəstindədir.
+- **Növbəti video:** DEYER_SERIYASI.md Gün 24 (Valideynlər, F1; uşaq üçün nəticə vədi yox, real uşaq görüntüsü yox). Gün 18-dən ElevenLabs flow: `KussYhanRtD6aMMYctzY` (köhnə flow bu hesabda əlçatan deyil); real ekran skripti `reklam/video-sablon/deyer/cap/gun18_26.cjs`, sənəd generatoru `reklam/video-sablon/deyer/sened.py`. 55–65 s, praktik dil (nəticə vədi yox). Skript AUDITORIYA_PROBLEMLERI.md-dən başlayır, hook nəqli (tip 1/2/5), 3 kanal + dil konteksti (nişansız); rənglər brend.css. Gün 09-dan istehsal aləti: `reklam/video-sablon/deyer/ortaq.py` (parts.html → reel.src.html → reel.html) + `render.sh` (kadrlar + effekt siyahısı + qarışıq + yoxlama). Qeyd: ingilis dəstində nümunə cümlə yoxdur (0/2970), izah isə hamısında var; tezlik sırası yalnız rus dəstindədir.
 - **Gün 01–03 brend palitrasından kənardır** — istifadəçi istəsə səs krediti xərcləmədən yenidən rənglənə bilər. (Köhnə plandakı 7/8-ci gün sualı artıq aktual deyil.)
 - **video03:** ingiliscə ifadələri Azərbaycan səsi oxuyur — aksent riski. Təklif: ingiliscə hissələri ingilisdilli səslə yaradıb calamaq. Cavab gözlənilir.
 - video02: pleyer saatı saniyədə ~10 s irəliləyir (kiçik qüsur, istəsə düzəldilə bilər, səs krediti tələb etmir).

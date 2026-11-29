@@ -128,9 +128,9 @@ F1 = hazır söz bazaları, F2 = Leitner qutuları, F3 = mətn → lüğət. "M�
 | 18 | Hobbin üçün lüğət düzəlt | Sevdiyin mövzunun sözləri daha tez lazım olur. | F3 | ✅ **hazırdır (reklam/gun18/vocabox_gun18.mp4, 61,7 s; praktik: 3 addım, həftədə 1 mətn + 15 dəq; yeni dəst dialoqu)** |
 | 19 | Sahənə aid lüğət: IT, tibb, hüquq | Ümumi siyahı yox, işində işlədəcəyin sözlər. | F3 | ✅ **hazırdır (reklam/gun19/vocabox_gun19.mp4, 59,9 s; praktik: gündə 5 söz, 10 dəq; "Mövcud kartların mətnini də yenilə")** |
 | 20 | Tələbələr üçün: dərslikdəki mətn kartlara | Dərsin mətnini əvvəlcədən karta çevir. | F3 | ✅ **hazırdır (reklam/gun20/vocabox_gun20.mp4, 57,1 s; praktik: dərsdən 1 gün əvvəl 10 söz, axşam 10 dəq; hər dərsə ayrıca dəst)** |
-| 21 | Metroda 5 dəqiqə | Qısa boşluqlar təkrar üçün kifayətdir. | F2 (oflayn) | — |
-| 22 | Yatmazdan əvvəl 5 dəqiqəlik rutin | Günü bir qısa təkrarla bağla. | F2 | — |
-| 23 | Motivasiyanı itirməmək üçün 3 kiçik vərdiş | Kiçik və hər gün, böyük və bəzən olandan yaxşıdır. | F2 | — |
+| 21 | Metroda 5 dəqiqə | Qısa boşluqlar təkrar üçün kifayətdir. | F2 (oflayn) | ✅ **hazırdır (reklam/gun21/vocabox_gun21.mp4, 58,1 s; praktik: 2 dayanacaq = 5 kart, səhər 5 + axşam 5 = 10 dəq)** |
+| 22 | Yatmazdan əvvəl 5 dəqiqəlik rutin | Günü bir qısa təkrarla bağla. | F2 | ✅ **hazırdır (reklam/gun22/vocabox_gun22.mp4, 59,7 s; praktik: 1′ bax + 3′ yaz + 1′ çətin söz; hər axşam eyni vaxt)** |
+| 23 | Motivasiyanı itirməmək üçün 3 kiçik vərdiş | Kiçik və hər gün, böyük və bəzən olandan yaxşıdır. | F2 | ✅ **hazırdır (reklam/gun23/vocabox_gun23.mp4, 57,9 s; praktik: işə bağla, minimum 1 kart, kağız təqvimdə işarələ; 5–10 dəq)** |
 | 24 | Valideynlər üçün: sözləri birlikdə təkrarlayın | Uşaqla 5 dəqiqə kart oyunu. | F1 | — |
 | 25 | Müəllimlər üçün: dərs mətnindən söz dəsti | Dərsin sözlərini bir dəfə hazırla, şagird təkrar etsin. | F3 | — |
 | 26 | Dil öyrənməyə 5-ci dəfə başlayırsan? | Bu dəfə başqa cür et: hazır söz + qutularla təkrar. (seriyanın xülasəsi) | F1 + F2 | — |

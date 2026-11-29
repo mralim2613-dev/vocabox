@@ -50,8 +50,8 @@ const D={
  21:async b=>{const p=await page(b,21),o=R+'/gun21/img/';
   await p.selectOption('#mode','flip');await p.selectOption('#direction','term');await p.click('#start');await p.waitForTimeout(500);
   for(let i=0;i<6;i++){await p.click('#reveal');await p.waitForTimeout(150);await p.click('#wrong');await p.waitForTimeout(150);await p.click('#nextCard').catch(()=>{});await p.waitForTimeout(250)}
-  await p.click('#endSession').catch(()=>{});await p.waitForTimeout(500);
-  await p.selectOption('#mode','flip');await p.selectOption('#box','weak');await p.waitForTimeout(400);
+  await p.reload();await p.waitForTimeout(2500);
+  await p.selectOption('#mode','flip');await p.selectOption('#direction','term');await p.selectOption('#box','weak');await p.waitForTimeout(400);
   console.log('pool',await p.$eval('#poolInfo',e=>e.innerText),await p.$eval('#size',e=>[...e.options].map(o=>o.value).join(',')));
   await p.selectOption('#size','5').catch(()=>{});await p.waitForTimeout(300);
   const s=await p.$('#setup');await s.screenshot({path:o+'setup.png'});

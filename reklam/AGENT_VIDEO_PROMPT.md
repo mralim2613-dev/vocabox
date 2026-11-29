@@ -187,6 +187,9 @@ Hər `Video.tsx`-də `useFontlar()` çağır (render şriftlər yüklənənə q�
 | 20 | Dəyər seriyası Gün 18 · EN | `reklam/gun18/vocabox_gun18.mp4` | 995 (1 variant) | Hobbin üçün lüğət düzəlt (F3 ayrıca hobbi dəsti) — P3/P2; 61,7 s; resept kartı + ədviyyat rəfi (düşən söz bankaları), "simmer/zəif odda qaynatmaq"; Inter; "To Sebastian" (klassik caz) |
 | 21 | Dəyər seriyası Gün 19 · EN | `reklam/gun19/vocabox_gun19.mp4` | 951 (1 variant) | Sahənə aid lüğət: IT, tibb, hüquq (F3 təkrar sözləri yenilə) — P4/P1; 59,9 s; kartoteka şkafı (IT/Tibb/Hüquq siyirmələri) + "case" iki məna; Inter; "Be Mine" (sakit pop) |
 | 22 | Dəyər seriyası Gün 20 · EN | `reklam/gun20/vocabox_gun20.mp4` | 914 (1 variant) | Tələbələr üçün: dərslikdəki mətn kartlara (F3 dərs-dərs dəstlər) — P1; 57,1 s; lövhə + dərslik səhifəsi + bölmə ayırıcıları, "evidence/sübut"; Inter; "The King of Thieves" (orkestr pizzikato) |
+| 23 | Dəyər seriyası Gün 21 · EN | `reklam/gun21/vocabox_gun21.mp4` | 925 (1 variant) | Metroda 5 dəqiqə (F2 Zəiflər + fləşkart; oflayn 1 cümlə) — P1/P3; 58,1 s; metro xətti + sürüşən laym qatar + telefonda "although/baxmayaraq"; Inter; "Table For Two" (elektron bit) |
+| 24 | Dəyər seriyası Gün 22 · EN | `reklam/gun22/vocabox_gun22.mp4` | 922 (1 variant) | Yatmazdan əvvəl 5 dəqiqəlik rutin (F2 yazaraq xatırla + Yeni kartlar; bir qutu geri) — P1; 59,7 s; gündüz səması → gecə paneli + qalxan ay, 1′/3′/1′ pillələri, "receipt/qəbz"; Inter; "Längtan" (solo piano) |
+| 25 | Dəyər seriyası Gün 23 · EN | `reklam/gun23/vocabox_gun23.mp4` | 903 (1 variant) | Motivasiyanı itirməmək üçün 3 kiçik vərdiş (F2 qutular paneli: ara versən də kart qutusunda qalır) — P1/P3; 57,9 s; motivasiya dalğası ↔ pilləkən xətti + həftə zənciri, "habit/vərdiş"; Inter; "Tick Tick Tok" (indie folk) |
 
 **Növbəti video:** yuxarıdakılardan ən azı 3 oxda fərqlən (şrift, palitra, kadraj, imza öğə, zaman). Eyni şrift və imza öğə ardıcıl iki videoda təkrar olunmasın.
 

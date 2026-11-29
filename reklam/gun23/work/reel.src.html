@@ -1,0 +1,131 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+/*__BREND__*/
+html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif}
+.sc{position:absolute;inset:0;display:none}
+.ht{position:absolute;left:50px;right:50px;text-align:center;font:800 66px/1.1 Inter;letter-spacing:-2px}
+.shot{position:absolute;border-radius:28px;box-shadow:0 0 0 4px var(--p),0 22px 54px rgba(23,47,41,.22);display:none}
+.hi{position:absolute;border:7px solid var(--yd);border-radius:22px;box-sizing:border-box;display:none}
+#cta{display:none}
+#logoBox{position:absolute;left:440px;top:330px;width:200px;height:200px}
+#word{position:absolute;left:0;right:0;top:560px;text-align:center;font:800 120px/1 Inter;color:var(--p);letter-spacing:-3px}
+#bubble{position:absolute;left:150px;top:760px;width:780px;height:220px;background:var(--paper);border-radius:40px;box-sizing:border-box;font:800 96px/220px Inter;color:var(--ink);text-align:center;letter-spacing:-2px;box-shadow:0 0 0 4px var(--p)}
+#bubble:after{content:'';position:absolute;left:96px;bottom:-30px;width:56px;height:56px;background:var(--paper);transform:rotate(45deg);box-shadow:4px 4px 0 var(--p)}
+#caret2{display:inline-block;width:7px;height:80px;background:var(--p);vertical-align:-10px;margin-left:6px}
+#cap{position:absolute;left:40px;right:40px;top:1418px;text-align:center;font:800 64px/1.25 Inter;z-index:10;letter-spacing:-1px}
+#cap b{display:inline-block;padding:2px 14px;margin:0 2px;border-radius:14px;text-shadow:0 0 12px var(--bg),0 2px 0 var(--bg)}
+#cap b.on{background:var(--gr);color:var(--paper);text-shadow:none}
+#prog{position:absolute;left:0;bottom:0;height:10px;background:var(--p);z-index:11}
+.gph{position:absolute;left:90px;top:500px;width:900px;height:560px;border-radius:30px;background:var(--paper);box-shadow:0 0 0 4px var(--line)}
+.gph svg{position:absolute;inset:0}
+.lg{position:absolute;padding:12px 22px;border-radius:14px;font:800 32px/1 Inter;white-space:nowrap}
+.wc{position:absolute;padding:20px 28px;border-radius:22px;background:var(--paper);box-shadow:0 0 0 4px var(--p);white-space:nowrap}
+.wc b{display:block;font:800 46px/1 Inter;color:var(--p)}.wc span{display:block;margin-top:10px;font:700 32px/1 Inter;color:var(--ink)}
+.hb{position:absolute;left:110px;width:820px;height:300px;border-radius:30px;background:var(--paper);box-shadow:0 0 0 4px var(--p);box-sizing:border-box;padding:30px 36px}
+.hb em{display:block;font:800 28px/1 Inter;font-style:normal;letter-spacing:2px;color:var(--muted)}
+.hb strong{display:block;margin-top:16px;padding-right:110px;font:800 46px/1.15 Inter;color:var(--ink)}
+.hb .n{position:absolute;right:30px;top:24px;width:90px;height:90px;border-radius:50%;background:var(--p);color:var(--paper);font:800 50px/90px Inter;text-align:center}
+.pl{position:absolute;padding:14px 26px;border-radius:999px;background:var(--y);box-shadow:0 0 0 3px var(--yd);font:800 36px/1 Inter;color:var(--p);white-space:nowrap}
+.stk{position:absolute;width:150px;height:96px;border-radius:14px;background:var(--pl);box-shadow:0 0 0 3px var(--muted)}
+.lk{position:absolute;width:96px;height:96px;border-radius:50%;box-sizing:border-box;border:14px solid var(--line)}
+.lk.on{border-color:var(--p)}
+.dl{position:absolute;top:0;width:96px;text-align:center;font:800 26px/1 Inter;color:var(--muted)}
+.bar{position:absolute;bottom:0;width:80px;border-radius:12px 12px 0 0}
+</style></head><body>
+<div class="sc" id="s1">
+ <div class="ht" style="top:270px;font-size:60px">İngiliscədə motivasiya gəlib-gedir,</div>
+ <div class="ht" style="top:345px;font-size:60px;color:var(--p)">kiçik vərdiş qalır.</div>
+ <div class="gph"><svg viewBox="0 0 900 560"><path id="pw" d="M30 420 C120 60 200 60 260 420 S380 520 450 300 S560 40 620 460 S760 480 870 250" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
+  <path id="ps" d="M30 470 L150 470 L150 420 L270 420 L270 370 L390 370 L390 320 L510 320 L510 270 L630 270 L630 220 L750 220 L750 170 L870 170" fill="none" stroke="var(--p)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/></svg>
+  <div class="lg" style="left:40px;top:30px;background:var(--pl);color:var(--muted)">motivasiya</div><div class="lg" id="lgS" style="left:600px;top:470px;background:var(--p);color:var(--paper)">kiçik vərdiş</div></div>
+ <div class="wc" id="w1" style="left:110px;top:1100px"><b>habit</b><span>vərdiş</span></div>
+</div>
+<div class="sc" id="s2">
+ <div class="ht" style="top:330px">Böyük həvəs → uzun ara</div>
+ <div style="position:absolute;left:110px;top:560px;width:820px;height:460px;border-bottom:6px solid var(--line)" id="bars"></div>
+ <div class="ht" id="h2b" style="top:1100px;font-size:50px;color:var(--red)">yenidən başlamaq çətinləşir</div>
+</div>
+<div class="sc" id="s3">
+ <div class="ht" id="h3" style="top:330px">3 kiçik vərdiş</div>
+ <div class="hb" id="v0" style="top:480px"><em>VƏRDİŞ 1 · BAĞLA</em><strong>çay dəmlənəndə → 3 kart</strong><div class="n">1</div></div>
+ <div class="pl" id="a0" style="left:150px;top:700px">çay dəmləyəndə</div><div class="pl" id="a1" style="left:470px;top:700px">avtobus gözləyəndə</div>
+ <div class="hb" id="v1" style="top:480px"><em>VƏRDİŞ 2 · MİNİMUM</em><strong>yorğun gün: bir neçə kart</strong><div class="n">2</div></div>
+ <div class="stk" id="k0" style="left:160px;top:880px"></div><div class="stk" id="k1" style="left:176px;top:864px"></div><div class="stk" id="k2" style="left:192px;top:848px"></div>
+ <div class="wc" id="one" style="left:470px;top:840px"><b>1 kart da sayılır</b><span>sıfır olmasın</span></div>
+ <div class="hb" id="v2" style="top:480px"><em>VƏRDİŞ 3 · İŞARƏLƏ</em><strong>kağız təqvimdə günü işarələ</strong><div class="n">3</div></div>
+ <div id="chain" style="position:absolute;left:110px;top:880px;width:820px;height:200px"></div>
+</div>
+<div class="sc" id="s4">
+ <div class="ht" id="h4" style="top:330px">Gündə 5–10 dəqiqə</div>
+ <div style="position:absolute;left:110px;top:520px;width:380px;height:440px;border-bottom:6px solid var(--line)"><div class="bar" style="left:150px;height:400px;background:var(--line)"></div></div>
+ <div style="position:absolute;left:550px;top:520px;width:380px;height:440px;border-bottom:6px solid var(--p)" id="sm"></div>
+ <div class="lg" style="left:110px;top:990px;background:var(--pl);color:var(--muted)">böyük və bəzən</div><div class="lg" id="lgK" style="left:550px;top:990px;background:var(--p);color:var(--paper)">kiçik və hər gün</div>
+ <div class="pl" id="bas" style="left:110px;top:1120px">Bu gün ən kiçik addım</div>
+</div>
+<div class="sc" id="prod">
+ <img class="shot" id="q1" src="__IMG:boxes__" style="left:190px;top:330px;width:700px">
+ <div class="hi" id="hi1"></div>
+ <div class="pl" id="kq" style="left:190px;top:1270px;background:var(--p);color:var(--paper);box-shadow:none">ara versən də — olduğu qutudan</div>
+</div>
+<div class="sc" id="cls">
+ <div class="ht" style="top:330px">Kiçik başla,</div>
+ <div class="ht" style="top:410px;color:var(--p)">hər gün et.</div>
+ <div id="chain2" style="position:absolute;left:110px;top:640px;width:820px;height:200px"></div>
+</div>
+<div class="sc" id="cta"><div id="logoBox">__LOGO__</div><div id="word">Vocabox</div><div id="bubble"><span id="typed"></span><i id="caret2"></i></div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+const WORDS=__WORDS__,OFF=0.4,LEAD=2/30;
+const TT=Math.ceil((WORDS.at(-1).end+OFF+2)*30)/30;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-(1-x)**3,eio=x=>x<.5?4*x**3:1-(-2*x+2)**3/2;
+const norm=s=>s.toLowerCase().replace(/[.,?!:;“”"«»]/g,'');
+function Wd(w,n=1){let c=0;for(const x of WORDS)if(norm(x.text)===w&&++c===n)return x;throw Error('söz yoxdur: '+w+' '+n)}
+const W=(w,n)=>Wd(w,n).start+OFF-LEAD, WE=(w,n)=>Wd(w,n).end+OFF;
+const $=id=>document.getElementById(id);
+const vis=(id,on,op)=>{const e=$(id);e.style.display=on?'block':'none';if(on&&op!==undefined)e.style.opacity=op;return on};
+const pop=(t,a)=>t<a?0:(t<a+.14?lerp(1.3,1,(t-a)/.14):1);
+const fade=(t,a,b,fi=.3,fo=.3)=>eo(seg(t,a,a+fi))*(1-seg(t,b-fo,b));
+const up=(id,t,a,d=60)=>{$(id).style.transform=`translateY(${(1-eo(seg(t,a,a+.35)))*d}px)`};
+const pin=(id,t,a)=>{const on=t>=a;vis(id,on,eo(seg(t,a,a+.25)));if(on)$(id).style.transform=`scale(${pop(t,a)})`;return on};
+const typed=(s,t,a,b)=>s.slice(0,Math.round(s.length*seg(t,a,b)));
+// real ekran üzərində çərçivə: img sol/üst/en (px), şəklin eni (px), çərçivə şəkil pikselində
+const box=(id,ix,iy,iw,nat,x,y,w,h,on,a)=>{const e=$(id),s=iw/nat;vis(id,on);e.style.left=(ix+x*s)+'px';e.style.top=(iy+y*s)+'px';e.style.width=(w*s)+'px';e.style.height=(h*s)+'px';e.style.transform=`scale(${pop(t0,a)})`};
+let t0=0;
+const CH=[];{let c=[];const L=a=>a.reduce((s,i)=>s+WORDS[i].text.length+1,0);
+ WORDS.forEach((w,i)=>{if(c.length&&L(c)+w.text.length>24){CH.push(c);c=[]}c.push(i);if(c.length===3||/[.,?!:]$/.test(w.text)||i===WORDS.length-1){CH.push(c);c=[]}})}
+function caption(t){const el=$('cap');let k=-1;CH.forEach((c,j)=>{if(t>=WORDS[c[0]].start+OFF-.02)k=j});
+ if(k<0)return el.innerHTML='';const last=WORDS[CH[k].at(-1)],nx=CH[k+1];
+ if(t>last.end+OFF+.6&&(!nx||t<WORDS[nx[0]].start+OFF-.02))return el.innerHTML='';
+ const h=CH[k].map(i=>{const w=WORDS[i];return `<b${t>=w.start+OFF&&t<w.end+OFF?' class="on"':''}>${w.text}</b>`}).join('');if(el.innerHTML!==h)el.innerHTML=h}
+const E={hev:W('həvəsli'),sonra:W('sonra'),yen:W('yenidən'),bunun:W('bunun'),bir1:W('birinci'),cay:W('çay'),avt:W('avtobus'),ik:W('minimumu')-.9,yor:W('yorğun'),say:W('sayılır')-.6,sif:W('sıfır'),uc:W('üçüncü'),kag:W('kağız'),ard:W('ardıcıl'),teq:W('təqvim'),bunlar:W('bunlar'),boyuk:W('böyük',2),kic:W('kiçik',4),bu:W('addımla')-.8,vb:W('vocabox-da'),ara:W('ara'),kb:W('kiçik',6)};
+const DAYS=['B.E.','Ç.A.','Ç.','C.A.','C.','Ş.','B.'];
+const mkChain=id=>{$(id).innerHTML=DAYS.map((d,i)=>`<div class="dl" style="left:${i*118}px">${d}</div><div class="lk" id="${id}l${i}" style="left:${i*118}px;top:50px"></div>`).join('')};mkChain('chain');mkChain('chain2');
+$('bars').innerHTML=[0,1,2,3,4,5,6,7,8,9].map(i=>`<div class="bar" id="br${i}" style="left:${i*82}px;height:${i===1?420:i===7?380:0}px;background:var(--line)"></div>`).join('');
+$('sm').innerHTML=[0,1,2,3,4,5,6].map(i=>`<div class="bar" id="sb${i}" style="left:${i*54}px;width:40px;height:80px;background:var(--p)"></div>`).join('');
+const dash=(id,k)=>{const e=$(id),L=e.getTotalLength();e.style.strokeDasharray=L;e.style.strokeDashoffset=L*(1-k)};
+function scenes(t){
+ const a=t<E.hev;vis('s1',a,1-seg(t,E.hev-.3,E.hev));
+ if(a){dash('pw',eo(seg(t,0,1.6)));dash('ps',eo(seg(t,.6,3.2)));pin('w1',t,1.2)}
+ const b=t>=E.hev-.1&&t<E.bunun;vis('s2',b,fade(t,E.hev-.1,E.bunun,.3,.25));
+ if(b){$('br1').style.height=420*eo(seg(t,E.hev,E.hev+.5))+'px';$('br7').style.height=380*eo(seg(t,E.yen,E.yen+.5))+'px';
+  for(let i=2;i<7;i++)$('br'+i).style.height='0px';vis('h2b',t>=E.yen,eo(seg(t,E.yen,E.yen+.3)))}
+ const c=t>=E.bunun-.05&&t<E.bunlar;vis('s3',c,fade(t,E.bunun-.05,E.bunlar,.3,.25));
+ if(c){const ph=t<E.ik?0:t<E.uc?1:2;$('h3').textContent=['3 kiçik vərdiş','3 kiçik vərdiş','3 kiçik vərdiş'][ph];
+  vis('v0',ph===0&&t>=E.bir1-.1,eo(seg(t,E.bir1-.1,E.bir1+.2)));vis('a0',ph===0&&t>=E.cay);vis('a1',ph===0&&t>=E.avt);if(ph===0){pin('a0',t,E.cay);pin('a1',t,E.avt)}
+  vis('v1',ph===1,eo(seg(t,E.ik,E.ik+.3)));['k0','k1','k2'].forEach((k,i)=>{vis(k,ph===1&&t>=E.yor);$(k).style.opacity=t>=E.say?.3:1});vis('one',ph===1&&t>=E.say);if(ph===1)pin('one',t,E.say);
+  vis('v2',ph===2,eo(seg(t,E.uc,E.uc+.3)));vis('chain',ph===2);for(let i=0;i<7;i++)$('chainl'+i).classList.toggle('on',t>=E.kag+.4+i*.3)}
+ const d=t>=E.bunlar-.05&&t<E.vb;vis('s4',d,fade(t,E.bunlar-.05,E.vb,.3,.25));
+ if(d){for(let i=0;i<7;i++)$('sb'+i).style.height=80*eo(seg(t,E.bunlar+i*.15,E.bunlar+i*.15+.3))+'px';$('lgK').style.boxShadow=t>=E.kic?'0 0 0 6px var(--yd)':'';pin('bas',t,E.bu)}
+ const p=t>=E.vb&&t<E.kb;vis('prod',p,fade(t,E.vb,E.kb,.3,.25));
+ if(p){vis('q1',1,eo(seg(t,E.vb,E.vb+.3)));up('q1',t,E.vb,60);box('hi1',190,330,700,1062,60,385,960,450,t>=E.ara-.1,E.ara-.1);pin('kq',t,E.ara)}
+ const f=t>=E.kb&&t<CTA0;vis('cls',f,fade(t,E.kb,CTA0,.3,.25));if(f)for(let i=0;i<7;i++)$('chain2l'+i).classList.toggle('on',t>=E.kb+i*.12);
+}
+const SFX=()=>[[.05,'dl/pencil.mp3',.18],[1.2,'dl/pop.mp3',.16],[E.hev,'dl/step.mp3',.18],[E.yen,'dl/step.mp3',.18],[E.bir1,'dl/whoosh.mp3',.14],[E.cay,'dl/pop.mp3',.14],[E.avt,'dl/pop.mp3',.14],[E.ik,'dl/whoosh.mp3',.14],[E.yor,'dl/step.mp3',.16],[E.say,'dl/pop.mp3',.18],[E.uc,'dl/whoosh.mp3',.14],[E.kag+.4,'dl/pencil.mp3',.18],[E.bunlar,'dl/tick.mp3',.16],[E.kic,'dl/pop.mp3',.16],[E.bu,'dl/pop.mp3',.16],[E.vb,'dl/whoosh.mp3',.16],[E.ara-.1,'dl/click.mp3',.2],[E.kb,'dl/step.mp3',.18]];
+const CTA0=W('ətraflı'),VX=W('vocabox',Math.max(1,WORDS.filter(w=>norm(w.text)==='vocabox').length)),VXE=VX+LEAD+(WORDS.filter(w=>norm(w.text)==='vocabox').at(-1).end-WORDS.filter(w=>norm(w.text)==='vocabox').at(-1).start);
+function render(t){t0=t;caption(t);$('prog').style.width=(1080*(1-4**-cl(t/TT))/(1-1/4))+'px';scenes(t);
+ const inC=t>=CTA0;vis('cta',inC,eo(seg(t,CTA0,CTA0+.45)));
+ if(inC){$('typed').textContent='Vocabox'.slice(0,Math.round(7*seg(t,VX,VXE)));$('caret2').style.opacity=(Math.floor(t*2.4)%2)?1:.2;
+  $('logoBox').style.transform=`scale(${lerp(.8,1,eo(seg(t,CTA0,CTA0+.5)))})`}}
+window.render=render;window.E=E;window.TT=TT;window.SFXL=SFX().concat([[VX,'dl/type.mp3',.14]]);
+</script></body></html>

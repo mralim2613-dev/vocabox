@@ -1,0 +1,81 @@
+<!--CSS-->
+.line{position:absolute;left:110px;width:820px;height:16px;border-radius:8px;background:var(--p)}
+.st{position:absolute;top:-22px;width:60px;height:60px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 8px var(--p);margin-left:-30px}
+.st.on{background:var(--y)}
+.sn{position:absolute;top:56px;font:800 32px/1.1 Inter;color:var(--p);white-space:nowrap;transform:translateX(-50%)}
+.tr{position:absolute;top:-58px;width:150px;height:80px;border-radius:24px 24px 14px 14px;background:var(--y);box-shadow:0 0 0 5px var(--p);margin-left:-75px}
+.tr:before,.tr:after{content:'';position:absolute;top:16px;width:36px;height:28px;border-radius:6px;background:var(--p)}
+.tr:before{left:22px}.tr:after{right:22px}
+.ph{position:absolute;left:290px;width:500px;height:640px;border-radius:56px;background:var(--pd);box-sizing:border-box;padding:26px}
+.ph .scr{position:absolute;inset:26px;border-radius:34px;background:var(--paper);overflow:hidden}
+.ph .tp{position:absolute;left:0;right:0;top:40px;text-align:center;font:700 28px/1 Inter;color:var(--muted)}
+.ph .w{position:absolute;left:0;right:0;top:200px;text-align:center;font:800 76px/1 Inter;color:var(--ink);letter-spacing:-2px}
+.ph .t{position:absolute;left:0;right:0;top:310px;text-align:center;font:700 42px/1 Inter;color:var(--p)}
+.ph .bt{position:absolute;left:60px;right:60px;bottom:50px;height:90px;border-radius:24px;background:var(--p);color:var(--paper);font:800 34px/90px Inter;text-align:center}
+#ring{position:absolute;left:340px;top:520px;width:400px;height:400px;border-radius:50%}
+#ring .in{position:absolute;inset:30px;border-radius:50%;background:var(--bg);text-align:center;font:800 130px/340px Inter;color:var(--p);letter-spacing:-4px}
+.chip{position:absolute;padding:18px 30px;border-radius:999px;background:var(--pl);box-shadow:0 0 0 4px var(--p);font:800 40px/1 Inter;color:var(--p);white-space:nowrap}
+.stp{position:absolute;left:110px;width:820px;font:800 46px/1.15 Inter;color:var(--ink)}
+.stp i{font-style:normal;display:inline-block;width:64px;height:64px;border-radius:50%;background:var(--p);color:var(--paper);font:800 36px/64px Inter;text-align:center;margin-right:18px;vertical-align:middle}
+.dt{position:absolute;top:-14px;width:44px;height:44px;border-radius:10px;background:var(--paper);box-shadow:0 0 0 4px var(--p);margin-left:-22px}
+.mk{position:absolute;padding:14px 24px;border-radius:16px;font:800 36px/1 Inter;white-space:nowrap}
+.bar{position:absolute;left:110px;height:110px;border-radius:24px;font:800 44px/110px Inter;padding-left:30px;box-sizing:border-box;white-space:nowrap}
+<!--HTML-->
+<div class="sc" id="s1">
+ <div class="ht" style="top:270px;font-size:58px">İngiliscəyə vaxt yoxdur, deyirik —</div>
+ <div class="ht" style="top:345px;font-size:58px;color:var(--p)">metroda 5′ telefona baxırıq.</div>
+ <div class="line" style="top:520px"><div class="st" style="left:0"></div><div class="st" style="left:820px"></div><div class="sn" style="left:0">Dayanacaq A</div><div class="sn" style="left:820px">B</div><div class="tr" id="tr1"></div></div>
+ <div class="ph" style="top:680px"><div class="scr"><div class="tp">5′ · metroda</div><div class="w">although</div><div class="t" id="t1">baxmayaraq</div><div class="bt">Cavabı göstər</div></div></div>
+</div>
+<div class="sc" id="s2">
+ <div class="ht" id="h2" style="top:330px">Problem vaxtda deyil</div>
+ <div id="ring"><div class="in">5′</div></div>
+ <div class="chip" id="c0" style="left:110px;top:1040px">növbədə</div><div class="chip" id="c1" style="left:400px;top:1040px">avtobusda</div><div class="chip" id="c2" style="left:720px;top:1040px">liftdə</div>
+</div>
+<div class="sc" id="s3">
+ <div class="ht" id="h3" style="top:300px">Plan: metroda 5 kart</div>
+ <div class="line" id="ln3" style="top:560px"><div class="st on" style="left:0"></div><div class="st" style="left:410px"></div><div class="st" style="left:820px"></div><div class="sn" style="left:0">Ev</div><div class="sn" style="left:410px">1-ci</div><div class="sn" style="left:820px">2-ci</div>
+  <div class="dt" id="d0" style="left:500px"></div><div class="dt" id="d1" style="left:570px"></div><div class="dt" id="d2" style="left:640px"></div><div class="dt" id="d3" style="left:710px"></div><div class="dt" id="d4" style="left:780px"></div><div class="tr" id="tr3"></div></div>
+ <div class="stp" id="p0" style="top:720px"><i>1</i>evdə: çətin sözləri seç</div>
+ <div class="stp" id="p1" style="top:820px"><i>2</i>üzünə bax → özün de → yoxla</div>
+ <div class="stp" id="p2" style="top:920px"><i>3</i>bilmədiyini qeyd et → axşam</div>
+ <div class="mk" id="fl" style="left:110px;top:1040px;background:var(--paper);box-shadow:0 0 0 4px var(--p);color:var(--ink)">hunt</div>
+ <div class="mk" id="fl2" style="left:300px;top:1040px;background:var(--y);box-shadow:0 0 0 3px var(--yd);color:var(--p)">ovlamaq ✓</div>
+ <div class="bar" id="b0" style="top:1060px;width:400px;background:var(--y);color:var(--p)">səhər · 5 kart</div>
+ <div class="bar" id="b1" style="top:1060px;left:530px;width:400px;background:var(--p);color:var(--paper)">axşam · 5 kart</div>
+ <div class="ht" id="tot" style="top:1210px;font-size:56px;color:var(--p)">= 10′, ayrıca vaxt olmadan</div>
+</div>
+<div class="sc" id="prod">
+ <img class="shot" id="q1" src="__IMG:setup_c__" style="left:190px;top:330px;width:700px">
+ <img class="shot" id="q2" src="__IMG:front__" style="left:250px;top:290px;width:580px">
+ <img class="shot" id="q3" src="__IMG:back__" style="left:250px;top:290px;width:580px">
+ <div class="hi" id="hi1"></div>
+ <div class="mk" id="off" style="left:250px;top:1220px;background:var(--p);color:var(--paper)">internet olmadan da işləyir</div>
+</div>
+<div class="sc" id="cls">
+ <div class="ht" style="top:330px">Beş dəqiqə də</div>
+ <div class="ht" style="top:410px;color:var(--p)">vaxtdır.</div>
+ <div class="line" style="top:700px"><div class="st on" style="left:0"></div><div class="st on" style="left:273px"></div><div class="st on" style="left:546px"></div><div class="st on" style="left:820px"></div><div class="sn" style="left:0">5′</div><div class="sn" style="left:273px">5′</div><div class="sn" style="left:546px">5′</div><div class="sn" style="left:820px">5′</div><div class="tr" id="tr4"></div></div>
+</div>
+<!--JS-->
+const E={met:W('metroda',1),prob:W('problem'),soz:W('təkrarı'),qisa:W('qısa'),nov:W('növbədə'),avt:W('avtobusda'),lift:W('liftdə'),plan:W('plan'),ev:W('evdən'),met2:W('metroda',2),kartin:W('kartın'),ozun:W('özün'),bil:W('bilmədiyin'),seh:W('səhər'),ax2:W('axşam',2),gun:W('gündə'),vb:W('vocabox-da'),tet:W('tətbiq'),son:W('beş',6)};
+const tr=(id,t,a,b,x0,x1)=>{$(id).style.left=lerp(x0,x1,eio(seg(t,a,b)))+'px'};
+function scenes(t){
+ const a=t<E.prob;vis('s1',a,1-seg(t,E.prob-.3,E.prob));
+ if(a){tr('tr1',t,0,E.prob,40,780);vis('t1',t>=1.6,eo(seg(t,1.6,1.9)))}
+ const b=t>=E.prob-.1&&t<E.plan;vis('s2',b,fade(t,E.prob-.1,E.plan,.3,.25));
+ if(b){const k=seg(t,E.prob,E.qisa);$('ring').style.background=`conic-gradient(var(--y) ${k*360}deg, var(--pl) 0)`;
+  $('h2').textContent=t>=E.qisa?'Qısa boşluq kifayətdir':t>=E.soz?'Uzun oturmaq lazım deyil':'Problem vaxtda deyil';
+  pin('c0',t,E.nov);pin('c1',t,E.avt);pin('c2',t,E.lift)}
+ const c=t>=E.plan-.05&&t<E.vb;vis('s3',c,fade(t,E.plan-.05,E.vb,.3,.25));
+ if(c){tr('tr3',t,E.met2,E.met2+1.6,0,820);for(let i=0;i<5;i++){const s=E.met2+.9+i*.18;$('d'+i).style.background=t>=s?'var(--y)':''}
+  pin('p0',t,E.ev);pin('p1',t,E.kartin);pin('p2',t,E.bil);
+  const fOn=t>=E.kartin&&t<E.seh;vis('fl',fOn);vis('fl2',fOn&&t>=E.ozun+.8,eo(seg(t,E.ozun+.8,E.ozun+1.1)));
+  pin('b0',t,E.seh);pin('b1',t,E.ax2);pin('tot',t,E.gun);
+  $('h3').textContent=t>=E.seh?'Gündə iki gediş':'Plan: metroda 5 kart'}
+ const p=t>=E.vb&&t<E.son;vis('prod',p,fade(t,E.vb,E.son,.3,.25));
+ if(p){const m=E.vb+1.6,n=E.tet-.2;vis('q1',t<m,eo(seg(t,E.vb,E.vb+.3))*(1-seg(t,m-.25,m-.05)));vis('q2',t>=m&&t<n,eo(seg(t,m,m+.25))*(1-seg(t,n-.25,n-.05)));up('q2',t,m,60);
+  vis('q3',t>=n,eo(seg(t,n,n+.25)));up('q3',t,n,60);box('hi1',190,330,700,936,478,488,456,150,t>=E.vb+.4&&t<m-.25,E.vb+.4);pin('off',t,E.tet)}
+ const f=t>=E.son&&t<CTA0;vis('cls',f,fade(t,E.son,CTA0,.3,.25));if(f)tr('tr4',t,E.son,E.son+1.2,0,820);
+}
+const SFX=()=>[[.05,'dl/whoosh.mp3',.16],[1.6,'dl/pop.mp3',.16],[E.prob,'dl/tick.mp3',.16],[E.nov,'dl/pop.mp3',.14],[E.avt,'dl/pop.mp3',.14],[E.lift,'dl/pop.mp3',.14],[E.plan,'dl/whoosh.mp3',.14],[E.ev,'dl/step.mp3',.2],[E.met2,'dl/whoosh.mp3',.18],[E.kartin,'dl/step.mp3',.2],[E.ozun+.8,'dl/pop.mp3',.16],[E.bil,'dl/pencil.mp3',.18],[E.seh,'dl/step.mp3',.18],[E.ax2,'dl/step.mp3',.18],[E.gun,'dl/tick.mp3',.18],[E.vb,'dl/whoosh.mp3',.16],[E.vb+.4,'dl/click.mp3',.2],[E.vb+1.6,'dl/click.mp3',.2],[E.tet-.2,'dl/click.mp3',.2],[E.son,'dl/whoosh.mp3',.16]];
