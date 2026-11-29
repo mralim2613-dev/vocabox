@@ -7,6 +7,8 @@
 
 ## 1. Yeni agentə veriləcək prompt (olduğu kimi kopyala)
 
+> **Gün 18–26 üçün yenilənmiş prompt:** `AGENT_PROMPT_GUN18_26.md` (55–65 s, praktik dil, ortaq.py/render.sh axını). Aşağıdakı qısa prompt köhnədir.
+
 ```text
 Vocabox repo-sunda işləyirsən. Branch: ccr-af0c972d-epacv7 (yoxdursa ondan yeni branch aç).
 Əvvəlcə bunları tam oxu: CLAUDE.md, DEYER_DAVAM_TELIMATI.md, AUDITORIYA_PROBLEMLERI.md,

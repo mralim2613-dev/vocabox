@@ -9,6 +9,7 @@
 Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, məzmun planı, qısa şaquli reklam/kontent videoları (Reels/TikTok/Shorts).
 
 ## 2. Əvvəlcə oxu (bu sırayla)
+000. `AGENT_PROMPT_GUN18_26.md` — **Gün 18–26 üçün hazır prompt** (2026-11-29).
 00. `DEYER_DAVAM_TELIMATI.md` — **yeni agent buradan başlayır:** hazır prompt, dəyişməz qaydalar, addım-addım istehsal, yoxlama siyahısı (etalon video: `reklam/gun07/`).
 0. `DEYER_SERIYASI.md` — **cari iş:** 26 günlük dəyər seriyası (mövzu, skript, status).
 0a. `AUDITORIYA_PROBLEMLERI.md` — auditoriyanın 4 real problemi (kurs nəticəsizliyi, üsul çoxluğu, internet texnikaları, danışanda söz tapmamaq) + hook tipləri (müşahidə / kontrast / səhvin adı, nəqli cümlə). **Skriptlər buradan başlayır, fləşkartdan yox.**
