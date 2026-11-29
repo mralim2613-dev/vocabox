@@ -47,5 +47,39 @@ const D={
   const cards=await p.$$('#deckGrid article');console.log('decks',cards.length);
   const a=await cards[1].boundingBox(),z=await cards[cards.length-1].boundingBox();
   await p.screenshot({path:o+'decks.png',clip:{x:a.x-6,y:a.y-6,width:a.width+12,height:z.y+z.height-a.y+12},fullPage:true})},
+ 21:async b=>{const p=await page(b,21),o=R+'/gun21/img/';
+  await p.selectOption('#mode','flip');await p.selectOption('#direction','term');await p.click('#start');await p.waitForTimeout(500);
+  for(let i=0;i<6;i++){await p.click('#reveal');await p.waitForTimeout(150);await p.click('#wrong');await p.waitForTimeout(150);await p.click('#nextCard').catch(()=>{});await p.waitForTimeout(250)}
+  await p.click('#endSession').catch(()=>{});await p.waitForTimeout(500);
+  await p.selectOption('#mode','flip');await p.selectOption('#box','weak');await p.waitForTimeout(400);
+  console.log('pool',await p.$eval('#poolInfo',e=>e.innerText),await p.$eval('#size',e=>[...e.options].map(o=>o.value).join(',')));
+  await p.selectOption('#size','5').catch(()=>{});await p.waitForTimeout(300);
+  const s=await p.$('#setup');await s.screenshot({path:o+'setup.png'});
+  await p.click('#start');await p.waitForTimeout(500);let r=await (await p.$('#session')).boundingBox();
+  await p.screenshot({path:o+'front.png',clip:{x:r.x,y:r.y,width:r.width,height:r.height}});
+  await p.click('#reveal');await p.waitForTimeout(300);r=await (await p.$('#session')).boundingBox();
+  await p.screenshot({path:o+'back.png',clip:{x:r.x,y:r.y,width:r.width,height:r.height}});
+  console.log('card',await p.$eval('#card',e=>e.innerText.replace(/\n+/g,' | ')))},
+ 22:async b=>{const p=await page(b,22),o=R+'/gun22/img/';
+  await p.selectOption('#mode','type');await p.selectOption('#direction','translation');await p.selectOption('#box','new');await p.waitForTimeout(400);
+  console.log('pool',await p.$eval('#poolInfo',e=>e.innerText));
+  await (await p.$('#setup')).screenshot({path:o+'setup.png'});
+  await p.click('#start');await p.waitForTimeout(500);const panel=await p.$('#session');
+  await p.fill('#typed','sabah');await p.waitForTimeout(200);await panel.screenshot({path:o+'typed.png'});
+  await p.click('#reveal');await p.waitForTimeout(300);await p.click('#wrong');await p.waitForTimeout(300);await panel.screenshot({path:o+'graded.png'});
+  console.log('fb',await p.$eval('#feedback',e=>e.textContent),await p.$eval('#card',e=>e.innerText.replace(/\n+/g,' | ')))},
+ 23:async b=>{const p=await page(b,23),o=R+'/gun23/img/';
+  await newDeck(p,'Mənim sözlərim');
+  await imp(p,J([W('borrow','borc almaq','to take something and give it back later','Can I borrow your pen?','A2'),W('although','baxmayaraq','despite the fact that','Although it was late, we went out.'),W('enough','kifayət qədər','as much as needed','We have enough time.','A2'),
+   W('require','tələb etmək','to need something','The job requires patience.'),W('appear','görünmək','to start to be seen','A message appeared on the screen.'),W('improve','yaxşılaşdırmaq','to make better','Practice improves your writing.'),
+   W('avoid','qaçmaq (bir şeydən)','to stay away from','Avoid long breaks.'),W('remind','xatırlatmaq','to make someone remember','Remind me tomorrow.'),W('suggest','təklif etmək','to give an idea','I suggest a short walk.'),W('likely','ehtimal ki','probably','It is likely to rain.')]));
+  await p.click('[data-tab="study"]');await p.waitForTimeout(400);
+  const opts=await p.$eval('#deck',e=>[...e.options].map(o=>o.value+':'+o.text));console.log(opts);
+  const v=opts.find(x=>x.includes('Mənim')).split(':')[0];await p.selectOption('#deck',v);await p.waitForTimeout(400);
+  await p.selectOption('#mode','flip');await p.selectOption('#box','all');await p.click('#start');await p.waitForTimeout(500);
+  const pat=[1,1,0,1,1,0,1,1,1,0];for(const ok of pat){await p.click('#reveal');await p.waitForTimeout(120);await p.click(ok?'#right':'#wrong');await p.waitForTimeout(120);await p.click('#nextCard').catch(()=>{});await p.waitForTimeout(220)}
+  await p.click('#endSession').catch(()=>{});await p.waitForTimeout(600);
+  const bx=await p.$('#boxes');const pr=await bx.evaluateHandle(e=>e.closest('.panel')||e);await pr.asElement().screenshot({path:o+'boxes.png'});
+  console.log('boxes',await p.$eval('#boxes',e=>e.innerText.replace(/\n+/g,' | ')))},
 };
 (async()=>{const b=await chromium.launch();await D[G](b);await b.close()})();
