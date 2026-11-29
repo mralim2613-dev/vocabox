@@ -1,0 +1,72 @@
+<!--CSS-->
+.tk{position:absolute;left:170px;width:740px;height:150px;border-radius:20px;background:var(--paper);box-shadow:0 0 0 4px var(--line);box-sizing:border-box;padding:0 40px;font:800 50px/150px Inter;color:var(--muted);white-space:nowrap}
+.tk i{font-style:normal;position:absolute;right:40px;top:0;font:800 34px/150px Inter}
+.tk:after{content:'';position:absolute;left:30px;top:72px;height:8px;width:calc(var(--x,0)*(100% - 60px));background:var(--red);border-radius:4px}
+.tk.on{background:var(--y);box-shadow:0 0 0 5px var(--yd);color:var(--p)}
+.wc{position:absolute;padding:20px 28px;border-radius:22px;background:var(--paper);box-shadow:0 0 0 4px var(--p);white-space:nowrap}
+.wc b{display:block;font:800 44px/1 Inter;color:var(--p)}.wc span{display:block;margin-top:10px;font:700 32px/1 Inter;color:var(--ink)}
+.path{position:absolute;left:170px;top:520px;width:14px;height:640px;border-radius:7px;background:var(--line)}
+.path i{position:absolute;left:0;top:0;width:14px;border-radius:7px;background:var(--p)}
+.ml{position:absolute;left:140px;width:800px;min-height:150px}
+.ml .dot{position:absolute;left:0;top:10px;width:74px;height:74px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 6px var(--line);font:800 38px/74px Inter;text-align:center;color:var(--muted)}
+.ml.on .dot{background:var(--p);box-shadow:0 0 0 6px var(--p);color:var(--paper)}
+.ml strong{display:block;margin-left:110px;font:800 46px/1.1 Inter;color:var(--muted)}
+.ml.on strong{color:var(--ink)}
+.ml small{display:block;margin-left:110px;margin-top:10px;font:700 34px/1.2 Inter;color:var(--p)}
+.chip{position:absolute;padding:16px 26px;border-radius:999px;background:var(--pl);box-shadow:0 0 0 4px var(--p);font:800 36px/1 Inter;color:var(--p);white-space:nowrap}
+.day{position:absolute;top:900px;width:108px;height:120px;border-radius:18px;background:var(--paper);box-shadow:0 0 0 3px var(--line);text-align:center;font:800 28px/120px Inter;color:var(--muted)}
+.day.on{background:var(--p);color:var(--paper);box-shadow:0 0 0 5px var(--yd)}
+<!--HTML-->
+<div class="sc" id="s1">
+ <div class="ht" style="top:270px;font-size:60px">İngiliscəyə 5-ci dəfə başlamaq</div>
+ <div class="ht" style="top:345px;font-size:60px;color:var(--p)">adi haldır.</div>
+ <div class="tk" id="k0" style="top:480px">1 · başla<i>kurs</i></div>
+ <div class="tk" id="k1" style="top:650px">2 · başla<i>tətbiq</i></div>
+ <div class="tk" id="k2" style="top:820px">3 · başla<i>dəftər</i></div>
+ <div class="tk" id="k3" style="top:990px">4 · başla<i>…</i></div>
+ <div class="wc" id="w5" style="left:170px;top:1180px"><b>start over</b><span>yenidən başlamaq</span></div>
+</div>
+<div class="sc" id="s2">
+ <div class="ht" id="h2" style="top:330px">Bu dəfə: 3 sadə qayda</div>
+ <div class="path"><i id="pf"></i></div>
+ <div class="ml" id="m0" style="top:500px"><div class="dot">1</div><strong>hazır sözlər, öz səviyyən</strong><small>sıfırdan yığma</small></div>
+ <div class="ml" id="m1" style="top:720px"><div class="dot">2</div><strong>hər gün 15′ təkrar</strong><small>əvvəl özün de → sonra yoxla</small></div>
+ <div class="ml" id="m2" style="top:940px"><div class="dot">3</div><strong>çətinə çox, bildiyinə az</strong><small id="m2s">bildiyini seyrək təkrarla</small></div>
+</div>
+<div class="sc" id="s3">
+ <div class="ht" style="top:330px">Qaydalar sadədir —</div>
+ <div class="ht" style="top:410px;color:var(--p)">çətini hər gün etməkdir.</div>
+ <div class="chip" id="c0" style="left:170px;top:600px">kağız kart</div><div class="chip" id="c1" style="left:470px;top:600px">tətbiq</div>
+ <div class="day" style="left:110px">B.E.</div><div class="day" style="left:228px">Ç.A.</div><div class="day" style="left:346px">Ç.</div><div class="day" id="dn" style="left:464px">bu gün</div><div class="day" style="left:582px">C.</div><div class="day" style="left:700px">Ş.</div><div class="day" style="left:818px">B.</div>
+ <div class="ht" id="h3c" style="top:1080px;font-size:50px;color:var(--p)">bazar ertəsini gözləmə · bu gün 15′</div>
+</div>
+<div class="sc" id="prod">
+ <img class="shot" id="q1" src="__IMG:setup_c__" style="left:190px;top:400px;width:700px">
+ <img class="shot" id="q2" src="__IMG:right__" style="left:270px;top:260px;width:540px">
+ <img class="shot" id="q3" src="__IMG:wrong__" style="left:270px;top:260px;width:540px">
+ <div class="hi" id="hi1"></div><div class="hi" id="hi2"></div><div class="hi" id="hi3"></div>
+</div>
+<div class="sc" id="cls">
+ <div class="ht" style="top:330px">Beşinci başlanğıc</div>
+ <div class="ht" style="top:410px;color:var(--p)">bu dəfə sadə olsun.</div>
+ <div class="tk" style="top:600px;opacity:.5;--x:1">1–4 · başla</div>
+ <div class="tk on" style="top:790px">5 · hazır sözlər + qutular</div>
+</div>
+<!--JS-->
+const E={hal:W('haldır'),kurs:W('kurs'),tet:W('tətbiq',1),def:W('dəftər'),day:W('dayanırsan'),bu1:W('bu',1),bir:W('birinci'),ik:W('qısa')-1.2,uc:W('üçüncü'),sey:W('seyrək'),sehv:W('səhv'),qay:W('qaydalar'),kag:W('kağız'),baz:W('bazar'),bu2:W('bu',2),vb:W('vocabox-da'),qut:W('qutular'),cet3:W('çətin',3),son:W('beşinci',2)};
+function scenes(t){
+ const a=t<E.bu1;vis('s1',a,1-seg(t,E.bu1-.3,E.bu1));
+ if(a){const S=[0,E.kurs,E.tet,E.def];for(let i=0;i<4;i++){const s=i*.3;vis('k'+i,t>=s,eo(seg(t,s,s+.3)));$('k'+i).style.transform=`translateX(${(1-eo(seg(t,s,s+.35)))*-260}px)`;$('k'+i).style.setProperty('--x',eo(seg(t,Math.max(1.2+i*.35,S[i]),Math.max(1.2+i*.35,S[i])+.4)))}
+  pin('w5',t,1.6)}
+ const b=t>=E.bu1-.05&&t<E.qay;vis('s2',b,fade(t,E.bu1-.05,E.qay,.3,.25));
+ if(b){const S=[E.bir,E.ik,E.uc];$('pf').style.height=(eo(seg(t,E.bir,E.uc+1))*640)+'px';for(let i=0;i<3;i++){$('m'+i).classList.toggle('on',t>=S[i]);vis('m'+i,t>=S[i]-.3||i===0,1)}
+  $('m2s').textContent=t>=E.sehv?'səhv → söz yenə qarşına çıxır':'bildiyini seyrək təkrarla'}
+ const c=t>=E.qay-.05&&t<E.vb;vis('s3',c,fade(t,E.qay-.05,E.vb,.3,.25));
+ if(c){pin('c0',t,E.kag);pin('c1',t,E.kag+.8);$('dn').classList.toggle('on',t>=E.baz);pin('h3c',t,E.baz)}
+ const p=t>=E.vb&&t<E.son;vis('prod',p,fade(t,E.vb,E.son,.3,.25));
+ if(p){const m=E.qut-.1,n=E.cet3-.1;vis('q1',t<m,eo(seg(t,E.vb,E.vb+.3))*(1-seg(t,m-.25,m-.05)));vis('q2',t>=m&&t<n,eo(seg(t,m,m+.25))*(1-seg(t,n-.25,n-.05)));up('q2',t,m,60);
+  vis('q3',t>=n,eo(seg(t,n,n+.25)));up('q3',t,n,60);box('hi1',190,400,700,936,0,440,936,210,t>=E.vb+.4&&t<m-.25,E.vb+.4);
+  box('hi2',270,260,540,936,200,1590,540,90,t>=m+.4&&t<n-.25,m+.4);box('hi3',270,260,540,936,200,1670,540,90,t>=n+.4,n+.4)}
+ const f=t>=E.son&&t<CTA0;vis('cls',f,fade(t,E.son,CTA0,.3,.25));
+}
+const SFX=()=>[[.05,'dl/whoosh.mp3',.14],[1.2,'dl/pencil.mp3',.16],[1.55,'dl/pencil.mp3',.16],[1.9,'dl/pencil.mp3',.16],[2.25,'dl/pencil.mp3',.16],[1.6,'dl/pop.mp3',.16],[E.bu1,'dl/whoosh.mp3',.14],[E.bir,'dl/step.mp3',.2],[E.ik,'dl/step.mp3',.2],[E.uc,'dl/step.mp3',.2],[E.sehv,'dl/tick.mp3',.16],[E.qay,'dl/whoosh.mp3',.14],[E.kag,'dl/pop.mp3',.14],[E.baz,'dl/pop.mp3',.18],[E.vb,'dl/whoosh.mp3',.16],[E.vb+.4,'dl/click.mp3',.2],[E.qut,'dl/click.mp3',.2],[E.cet3,'dl/click.mp3',.2],[E.son,'dl/pop.mp3',.18]];

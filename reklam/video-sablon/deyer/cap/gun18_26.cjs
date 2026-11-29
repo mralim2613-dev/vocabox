@@ -81,5 +81,32 @@ const D={
   await p.click('#endSession').catch(()=>{});await p.waitForTimeout(600);
   const bx=await p.$('#boxes');const pr=await bx.evaluateHandle(e=>e.closest('.panel')||e);await pr.asElement().screenshot({path:o+'boxes.png'});
   console.log('boxes',await p.$eval('#boxes',e=>e.innerText.replace(/\n+/g,' | ')))},
+ 24:async b=>{const p=await page(b,24),o=R+'/gun24/img/';
+  await p.selectOption('#mode','flip');await p.selectOption('#direction','translation');await p.selectOption('#cefr','A1');await p.selectOption('#box','all');await p.waitForTimeout(400);
+  console.log('pool',await p.$eval('#poolInfo',e=>e.innerText));await (await p.$('#setup')).screenshot({path:o+'setup.png'});
+  await p.click('#start');await p.waitForTimeout(500);let r=await (await p.$('#session')).boundingBox();
+  await p.screenshot({path:o+'front.png',clip:{x:r.x,y:r.y,width:r.width,height:r.height}});
+  await p.click('#reveal');await p.waitForTimeout(300);r=await (await p.$('#session')).boundingBox();
+  await p.screenshot({path:o+'back.png',clip:{x:r.x,y:r.y,width:r.width,height:r.height}});
+  console.log('card',await p.$eval('#card',e=>e.innerText.replace(/\n+/g,' | ')))},
+ 25:async b=>{const p=await page(b,25),o=R+'/gun25/img/',fs=require('fs'),f=R+'/gun25/work/unit3.csv';
+  fs.writeFileSync(f,['type,term,translation,definition,example',
+   'word,environment,ətraf mühit,the natural world around us,We must protect the environment.',
+   'word,recycle,təkrar emal etmək,to use something again,We recycle paper at school.',
+   'word,waste,tullantı,things that people throw away,There is too much plastic waste.',
+   'word,reduce,azaltmaq,to make something smaller or less,Reduce the use of plastic bags.',
+   'word,resource,ehtiyat; resurs,something useful that a country has,Water is a natural resource.'].join('\n'));
+  await newDeck(p,'8-ci sinif: Unit 3');await p.click('[data-tab="import"]');await p.waitForTimeout(400);
+  await p.setInputFiles('#importFile',f);await p.waitForTimeout(800);
+  console.log('preview',await p.$eval('#previewInfo',e=>e.innerText));
+  const pan=(await p.$$('#tab-import .panel'))[1];await pan.screenshot({path:o+'file_preview.png'})},
+ 26:async b=>{const p=await page(b,26),o=R+'/gun26/img/';
+  await p.selectOption('#mode','type');await p.selectOption('#direction','translation');await p.selectOption('#cefr','A2');await p.waitForTimeout(400);
+  await (await p.$('#setup')).screenshot({path:o+'setup.png'});
+  await p.click('#start');await p.waitForTimeout(500);const panel=await p.$('#session');
+  await p.fill('#typed','fit');await p.click('#reveal');await p.waitForTimeout(300);console.log('ans',await p.$eval('#card',e=>e.innerText.replace(/\n+/g,' | ')));
+  await p.click('#right');await p.waitForTimeout(300);await panel.screenshot({path:o+'right.png'});console.log('fb1',await p.$eval('#feedback',e=>e.textContent));
+  await p.click('#nextCard').catch(()=>{});await p.waitForTimeout(300);await p.fill('#typed','bilmirəm');await p.click('#reveal');await p.waitForTimeout(300);
+  await p.click('#wrong');await p.waitForTimeout(300);await panel.screenshot({path:o+'wrong.png'});console.log('fb2',await p.$eval('#feedback',e=>e.textContent))},
 };
 (async()=>{const b=await chromium.launch();await D[G](b);await b.close()})();

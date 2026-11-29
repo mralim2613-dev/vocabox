@@ -1,0 +1,80 @@
+<!--CSS-->
+.yr{position:absolute;left:150px;width:780px;height:360px;border-radius:22px;background:var(--paper);box-shadow:0 0 0 4px var(--p),0 16px 34px rgba(23,47,41,.14);box-sizing:border-box;padding:30px 40px}
+.yr em{display:block;font:800 30px/1 Inter;font-style:normal;letter-spacing:3px;color:var(--muted)}
+.yr b{display:block;margin-top:40px;font:800 70px/1 Inter;color:var(--p);letter-spacing:-2px}
+.yr span{display:block;margin-top:18px;font:700 40px/1 Inter;color:var(--ink)}
+.grid{position:absolute;left:90px;top:460px;width:850px;border-radius:20px;overflow:hidden;box-shadow:0 0 0 4px var(--p);background:var(--paper)}
+.grid .r{display:flex;height:84px;border-bottom:3px solid var(--line)}
+.grid .r:last-child{border-bottom:0}
+.grid .c{box-sizing:border-box;padding:0 14px;font:700 26px/84px Inter;color:var(--ink);white-space:nowrap;overflow:hidden;border-right:3px solid var(--line)}
+.grid .c:last-child{border-right:0}
+.grid .h .c{background:var(--p);color:var(--paper);font:800 26px/84px Inter;letter-spacing:2px}
+.c0{width:215px}.c1{width:235px}.c2{width:270px}.c3{width:130px;text-align:center}
+.file{position:absolute;width:200px;height:240px;border-radius:16px 56px 16px 16px;background:var(--y);box-shadow:0 0 0 5px var(--yd);text-align:center;box-sizing:border-box;padding-top:150px;font:800 30px/1 Inter;color:var(--p)}
+.file:before{content:'CSV';position:absolute;left:0;right:0;top:56px;font:800 54px/1 Inter;color:var(--p)}
+.st{position:absolute;top:1120px;width:250px;height:150px;border-radius:24px;background:var(--pl);box-shadow:0 0 0 4px var(--p);text-align:center;box-sizing:border-box;padding-top:26px}
+.st b{display:block;font:800 30px/1 Inter;color:var(--p);letter-spacing:1px}.st span{display:block;margin-top:16px;font:700 30px/1 Inter;color:var(--ink)}
+.chip{position:absolute;padding:16px 26px;border-radius:999px;background:var(--y);box-shadow:0 0 0 3px var(--yd);font:800 34px/1 Inter;color:var(--p);white-space:nowrap}
+.nb{position:absolute;left:150px;top:560px;width:780px;height:420px;border-radius:20px;background:var(--paper);box-shadow:-16px 0 0 var(--line),0 0 0 3px var(--line);box-sizing:border-box;padding:40px 50px;font:600 44px/2 Inter;color:var(--muted)}
+<!--HTML-->
+<div class="sc" id="s1">
+ <div class="ht" style="top:270px;font-size:58px">İngiliscə dərsin sözlərini</div>
+ <div class="ht" style="top:345px;font-size:58px;color:var(--red)">hər il lövhəyə yenidən yazırıq.</div>
+ <div class="yr" id="y0" style="top:560px"><em>2024</em><b>environment</b><span>ətraf mühit</span></div>
+ <div class="yr" id="y1" style="top:600px"><em>2025</em><b>environment</b><span>ətraf mühit</span></div>
+ <div class="yr" id="y2" style="top:640px"><em>2026</em><b id="y2b"></b><span id="y2s"></span></div>
+</div>
+<div class="sc" id="s2">
+ <div class="ht" id="h2" style="top:330px">Dəftərə köçürülür…</div>
+ <div class="nb" id="nb">environment<br>recycle<br>waste<br>reduce</div>
+ <div class="ht" id="h2b" style="top:1060px;font-size:50px;color:var(--red)">dərsdən sonra təkrar yoxdur</div>
+</div>
+<div class="sc" id="s3">
+ <div class="ht" id="h3" style="top:330px">3 addım</div>
+ <div class="grid" id="gr"></div>
+ <div class="chip" id="ai" style="left:90px;top:1000px">öz süni intellekt köməkçin → sən yoxla</div>
+ <div class="file" id="fl" style="left:440px;top:880px">unit3.csv</div>
+ <div class="st" id="t0" style="left:90px"><b>ŞAGİRD 1</b><span id="t0s">fayl ✓</span></div><div class="st" id="t1" style="left:415px"><b>ŞAGİRD 2</b><span id="t1s">fayl ✓</span></div><div class="st" id="t2" style="left:740px;width:200px"><b>ŞAGİRD 3</b><span id="t2s">fayl ✓</span></div>
+ <div class="chip" id="or" style="left:90px;top:1300px;background:var(--p);color:var(--paper);box-shadow:none">növbəti dərs: 5 söz şifahi</div>
+</div>
+<div class="sc" id="s4">
+ <div class="ht" style="top:330px">Hazırlıq: 20′, bir dəfə</div>
+ <div class="file" style="left:440px;top:520px">unit3.csv</div>
+ <div class="yr" id="z0" style="top:840px;height:130px;padding-top:44px"><em>2026 · hazırdır ✓</em></div>
+ <div class="yr" id="z1" style="top:1000px;height:130px;padding-top:44px"><em>2027 · yenə işə yarayır ✓</em></div>
+</div>
+<div class="sc" id="prod">
+ <img class="shot" id="q1" src="__IMG:fp_mid__" style="left:190px;top:360px;width:700px">
+ <img class="shot" id="q2" src="__IMG:fp_list__" style="left:230px;top:330px;width:620px">
+ <div class="hi" id="hi1"></div>
+</div>
+<div class="sc" id="cls">
+ <div class="ht" style="top:330px">Bir dəfə hazırla,</div>
+ <div class="ht" style="top:410px;color:var(--p)">hər il işlət.</div>
+ <div class="grid" id="gr2" style="top:560px"></div>
+</div>
+<!--JS-->
+const E={lov:W('lövhəyə'),sag:W('şagird',1),kop:W('köçürüb'),prob:W('problem'),bunu:W('bunu',1),uc:W('üç'),bir1:W('birinci'),ik:W('tərcümə')-1.4,ai:W('köməkçindən'),ter:W('tərcümələri'),ucn:W('üçüncü'),ced:W('cədvəl'),pay:W('paylaş'),s2:W('şagird',2),sif:W('şifahi'),haz:W('hazırlıq'),gel:W('gələn'),vb:W('vocabox-da'),onb:W('önbaxışa'),son:W('hazırla')-.5};
+const ROWS=[['environment','ətraf mühit','the natural world around us'],['recycle','təkrar emal etmək','to use something again'],['waste','tullantı','things people throw away'],['reduce','azaltmaq','to make something less'],['resource','ehtiyat; resurs','something useful a country has']];
+const mkGrid=(id,full)=>{$(id).innerHTML='<div class="r h"><div class="c c0">SÖZ</div><div class="c c1">TƏRCÜMƏ</div><div class="c c2">İZAH</div><div class="c c3">CÜMLƏ</div></div>'+ROWS.map((r,i)=>`<div class="r"><div class="c c0" id="${id}a${i}">${full?r[0]:''}</div><div class="c c1" id="${id}b${i}">${full?r[1]:''}</div><div class="c c2" id="${id}c${i}">${full?r[2]:''}</div><div class="c c3" id="${id}d${i}">${full?'✓':''}</div></div>`).join('')};
+mkGrid('gr',false);mkGrid('gr2',true);
+function scenes(t){
+ const a=t<E.prob;vis('s1',a,1-seg(t,E.prob-.3,E.prob));
+ if(a){['y0','y1','y2'].forEach((y,i)=>{const s=i*.35;vis(y,t>=s,eo(seg(t,s,s+.3)));$(y).style.transform=`translateY(${(1-eo(seg(t,s,s+.4)))*-200}px) rotate(${(i-1)*1.5}deg)`});
+  $('y2b').textContent=typed('environment',t,1.1,E.lov+.6);$('y2s').textContent=t>=E.lov+.8?'ətraf mühit':''}
+ const b=t>=E.prob-.1&&t<E.uc;vis('s2',b,fade(t,E.prob-.1,E.uc,.3,.25));
+ if(b){$('nb').style.opacity=t>=E.prob+.6?.45:1;pin('h2b',t,E.prob+.6);$('h2').textContent=t>=E.bunu?'Bir dəfə hazırla → hər il işlət':'Dəftərə köçürülür…';$('h2b').textContent=t>=E.bunu?'':'dərsdən sonra təkrar yoxdur'}
+ const c=t>=E.uc-.05&&t<E.haz;vis('s3',c,fade(t,E.uc-.05,E.haz,.3,.25));
+ if(c){for(let i=0;i<5;i++){$('gra'+i).textContent=t>=E.bir1+.3+i*.3?ROWS[i][0]:'';$('grb'+i).textContent=t>=E.ik+.4+i*.35?ROWS[i][1]:'';$('grc'+i).textContent=t>=E.ik+1+i*.35?ROWS[i][2]:'';$('grd'+i).textContent=t>=E.ik+3+i*.2?'✓':''}
+  const ph=t>=E.ucn;$('gr').style.transform=`scale(${ph?.72:1})`;$('gr').style.transformOrigin='50% 0';
+  vis('ai',t>=E.ai&&t<E.ucn,eo(seg(t,E.ai,E.ai+.3)));
+  vis('fl',t>=E.ced-.2,eo(seg(t,E.ced-.2,E.ced+.1)));if(t>=E.ced-.2)$('fl').style.transform=`scale(${pop(t,E.ced-.2)})`;
+  for(let i=0;i<3;i++){const s=E.pay+i*.2;vis('t'+i,t>=s,eo(seg(t,s,s+.3)));up('t'+i,t,s,80);$('t'+i+'s').textContent=t>=E.s2?'evdə təkrar':'fayl ✓'}
+  pin('or',t,E.sif-.6);$('h3').textContent=t>=E.ucn?'Faylı şagirdlərlə paylaş':'3 addım'}
+ const d=t>=E.haz-.05&&t<E.vb;vis('s4',d,fade(t,E.haz-.05,E.vb,.3,.25));if(d){vis('s3',false);pin('z0',t,E.haz+.6);pin('z1',t,E.gel)}
+ const p=t>=E.vb&&t<E.son;vis('prod',p,fade(t,E.vb,E.son,.3,.25));
+ if(p){const m=E.onb-.2;vis('q1',t<m,eo(seg(t,E.vb,E.vb+.3))*(1-seg(t,m-.25,m-.05)));up('q1',t,E.vb,60);vis('q2',t>=m,eo(seg(t,m,m+.25)));up('q2',t,m,60);
+  box('hi1',190,360,700,1062,20,20,1022,240,t>=E.vb+.5&&t<m-.25,E.vb+.5)}
+ const f=t>=E.son&&t<CTA0;vis('cls',f,fade(t,E.son,CTA0,.3,.25));
+}
+const SFX=()=>[[.05,'dl/whoosh.mp3',.14],[.35,'dl/step.mp3',.16],[.7,'dl/step.mp3',.16],[1.1,'dl/pencil.mp3',.2],[E.prob,'dl/tick.mp3',.16],[E.bunu,'dl/whoosh.mp3',.14],[E.bir1+.3,'dl/type.mp3',.14],[E.ik+.4,'dl/type.mp3',.14],[E.ai,'dl/pop.mp3',.16],[E.ced-.2,'dl/pop.mp3',.18],[E.pay,'dl/whoosh.mp3',.16],[E.sif-.6,'dl/pop.mp3',.14],[E.haz,'dl/whoosh.mp3',.14],[E.gel,'dl/pop.mp3',.16],[E.vb,'dl/whoosh.mp3',.16],[E.vb+.5,'dl/click.mp3',.2],[E.onb-.2,'dl/click.mp3',.2],[E.son,'dl/pop.mp3',.18]];

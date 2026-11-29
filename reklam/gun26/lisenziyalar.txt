@@ -1,0 +1,8 @@
+Səsləndirmə: ElevenLabs, model eleven_v4, səs "Abbas - Engaging Storyteller" (voice_id IVMbfLv3KqUc4qDj6Yif), tək take (generation HGMlW9Ej3g4B8xEdYRYE, 892 kredit). Flow: KussYhanRtD6aMMYctzY
+Söz vaxtları: ElevenLabs eleven_scribe_v1
+Fon musiqisi: Epidemic Sound — "Special about You (Instrumental Version)", Craig Reever (indie pop)
+Effektlər (Epidemic Sound): "Designed, Whoosh, Soft Airy"; "Objects, Writing, Pencil On Paper, Letter V"; "Cartoon, Pop, Small Lid"; "Wood, Impact, Wooden Block, Small, Place Down On Others"; "User Interface, Click, UI Buttons, Confirm, Option"
+Şrift: Inter (SIL OFL, sistem)
+Şəkillər: Vocabox loqosu; tətbiqin real ekranları (lokal veb, 2026-11-29): img/setup_c.png (img/setup.png-dən kəsilib), img/right.png, img/wrong.png
+Araşdırma mənbələri: AUDITORIYA_PROBLEMLERI.md (videoda statistika işlədilməyib)
+Epidemic Sound materialları hesabın lisenziyası ilə işlənir; paylaşmadan əvvəl kanalın hesaba bağlı olduğunu yoxlayın. dl/ repoya əlavə edilmir.

@@ -131,9 +131,9 @@ F1 = hazır söz bazaları, F2 = Leitner qutuları, F3 = mətn → lüğət. "M�
 | 21 | Metroda 5 dəqiqə | Qısa boşluqlar təkrar üçün kifayətdir. | F2 (oflayn) | ✅ **hazırdır (reklam/gun21/vocabox_gun21.mp4, 58,1 s; praktik: 2 dayanacaq = 5 kart, səhər 5 + axşam 5 = 10 dəq)** |
 | 22 | Yatmazdan əvvəl 5 dəqiqəlik rutin | Günü bir qısa təkrarla bağla. | F2 | ✅ **hazırdır (reklam/gun22/vocabox_gun22.mp4, 59,7 s; praktik: 1′ bax + 3′ yaz + 1′ çətin söz; hər axşam eyni vaxt)** |
 | 23 | Motivasiyanı itirməmək üçün 3 kiçik vərdiş | Kiçik və hər gün, böyük və bəzən olandan yaxşıdır. | F2 | ✅ **hazırdır (reklam/gun23/vocabox_gun23.mp4, 57,9 s; praktik: işə bağla, minimum 1 kart, kağız təqvimdə işarələ; 5–10 dəq)** |
-| 24 | Valideynlər üçün: sözləri birlikdə təkrarlayın | Uşaqla 5 dəqiqə kart oyunu. | F1 | — |
-| 25 | Müəllimlər üçün: dərs mətnindən söz dəsti | Dərsin sözlərini bir dəfə hazırla, şagird təkrar etsin. | F3 | — |
-| 26 | Dil öyrənməyə 5-ci dəfə başlayırsan? | Bu dəfə başqa cür et: hazır söz + qutularla təkrar. (seriyanın xülasəsi) | F1 + F2 | — |
+| 24 | Valideynlər üçün: sözləri birlikdə təkrarlayın | Uşaqla 5 dəqiqə kart oyunu. | F1 | ✅ **hazırdır (reklam/gun24/vocabox_gun24.mp4, 56,5 s; praktik: gündə 5 kart, 5 dəq, rollar dəyişir; uşaq üçün nəticə vədi yox)** |
+| 25 | Müəllimlər üçün: dərs mətnindən söz dəsti | Dərsin sözlərini bir dəfə hazırla, şagird təkrar etsin. | F3 | ✅ **hazırdır (reklam/gun25/vocabox_gun25.mp4, 58,1 s; praktik: 3 addım, 10–15 söz, CSV faylı paylaş, hazırlıq ~20 dəq)** |
+| 26 | Dil öyrənməyə 5-ci dəfə başlayırsan? | Bu dəfə başqa cür et: hazır söz + qutularla təkrar. (seriyanın xülasəsi) | F1 + F2 | ✅ **hazırdır (reklam/gun26/vocabox_gun26.mp4, 57,5 s; xülasə: hazır sözlər + hər gün 15 dəq + çətinə çox vaxt; nəqli hook)** |
 
 **Statusu yenilə:** hər addımdan sonra bu cədvəldə statusu dəyiş (`plan təsdiqə gözləyir` → `səs hazırdır` → `çizim dili təsdiqlənib` → `hazırdır (cikti/gunNN.mp4)`). Hazır videonu `reklam/AGENT_VIDEO_PROMPT.md`-dəki "Videolar" cədvəlinə də yaz (stil kartı xülasəsi ilə, ki növbəti video ondan fərqlənsin).
 
