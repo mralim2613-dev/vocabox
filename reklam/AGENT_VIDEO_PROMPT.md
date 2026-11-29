@@ -181,6 +181,9 @@ Hər `Video.tsx`-də `useFontlar()` çağır (render şriftlər yüklənənə q�
 | 14 | Dəyər seriyası Gün 12 · EN | `reklam/gun12/vocabox_gun12.mp4` | 627 (1 variant) | Sözü cümlə içində öyrən (F1 kartın nümunə cümlə xanası) — P4; cümlə relsi + boşluğa oturan "afford" kafeli; Inter; "Luxe" (solo piano) |
 | 15 | Dəyər seriyası Gün 13 · EN | `reklam/gun13/vocabox_gun13.mp4` | 628 (1 variant) | Kartın ön/arxa tərəfi (F1 kart: tərcümə + ingiliscə izah) — P4/P1; böyük 3D çevrilən kart "reliable/etibarlı"; Inter; "Up to Us" (funk) |
 | 16 | Dəyər seriyası Gün 14 · EN | `reklam/gun14/vocabox_gun14.mp4` | 615 (1 variant) | "Gündə neçə söz?" sualı səhvdir (F2 "Bu gün məşq edilən") — P3; odometr sayğacları yeni ↔ təkrar + həftə dairələri; Inter; "Happy 4 U" (şən akustik) |
+| 17 | Dəyər seriyası Gün 15 · EN | `reklam/gun15/vocabox_gun15.mp4` | 924 (1 variant) | Variant seçmək, yoxsa yazmaq? (F2 3 rejim) — P3; 58,9 s; iki panel (variant ↔ yaz) + sözün yaşı + 15 dəqiqəlik halqa (5+10); Inter; "Forgotten" (synthwave) |
+| 18 | Dəyər seriyası Gün 16 · EN | `reklam/gun16/vocabox_gun16.mp4` | 931 (1 variant) | Oxuduğun məqalədən lüğət (F3 mətn → lüğət) — P2/P3; 57,7 s; məqalə vərəqi + laym marker + cümləli mini kartlar + 10′ saat; Inter; "Kind Particles" (ambient) |
+| 19 | Dəyər seriyası Gün 17 · EN | `reklam/gun17/vocabox_gun17.mp4` | 1004 (1 variant) | AI köməkçindən lüğəti necə istəmək (F3 hazır prompt) — P3; 64,2 s; çat + yuxarıdan düşən 4 sorğu bloku + səliqəli cavab; Inter; "Thousand Arrows" (alt hip-hop) |
 
 **Növbəti video:** yuxarıdakılardan ən azı 3 oxda fərqlən (şrift, palitra, kadraj, imza öğə, zaman). Eyni şrift və imza öğə ardıcıl iki videoda təkrar olunmasın.
 

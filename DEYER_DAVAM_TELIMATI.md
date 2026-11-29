@@ -55,7 +55,7 @@ Qovluq: `reklam/gunNN/` (NN = iki rəqəm). Fayl adları Gün 07 ilə eynidir.
    - `yaddas_seviyyesi.cjs` — "Yaddaş səviyyəsi" seçimləri,
    - `zeif_kartlar_sessiya.cjs` — tətbiqdə real zəif kartlar yaradıb "Zəiflər" sessiyası,
    - `sehv_bir_qutu_geri.cjs` — yazaraq xatırla rejimində səhv cavab yazıb "Səhv cavab · Qutu 3 → 2" rəyini çəkmək (Gün 08).
-   - `gun09_14.cjs` — Sözlər siyahısı, A1 filtri, Dil səviyyəsi B1, öz dəstində nümunə cümləli kart, fləşkart ön/arxa, 10 kartlıq məşq → "Bu gün məşq edilən" (Gün 09–14); `b1_kart.cjs` — yalnız B1 olan kartı tapmaq.
+   - `gun09_14.cjs` — Sözlər siyahısı, A1 filtri, Dil səviyyəsi B1, öz dəstində nümunə cümləli kart, fləşkart ön/arxa, 10 kartlıq məşq → "Bu gün məşq edilən" (Gün 09–14); `b1_kart.cjs` — yalnız B1 olan kartı tapmaq. `gun15_17.cjs` — məşq rejimi seçimi, variant/yazı kartları, "Mətn → lüğət" (prompt paneli, JSON yapışdırma, önbaxış, ayrıca dəstə əlavə, nümunə cümləli kart).
 
    **Gün 09-dan qısa yol:** səhnələri `work/parts.html`-ə yaz (`<!--CSS-->…<!--HTML-->…<!--JS-->`, JS-də `E={...}`, `function scenes(t){...}`, `const SFX=()=>[[t,'dl/x.mp3',v],...]`), sonra `python3 -I ../video-sablon/deyer/ortaq.py gen .` və `... build .` (altyazı, CTA, brend yoxlaması, `__IMG:ad__` şəkilləri avtomatik). Tam render + effekt siyahısı + qarışıq + yoxlama kadrları: `bash ../video-sablon/deyer/render.sh gunNN` (reklam/ qovluğundan). Diqqət: CSS id-lərində hex kimi oxunan adlar (`#feed`, `#fadeB`) brend yoxlamasını dayandırır.
    İstifadə: `node <skript> reklam/gunNN/img`. `build.py`-də `[('__X__','fayl_adı'), ...]` siyahısını yeni şəkillərə uyğunlaşdır.

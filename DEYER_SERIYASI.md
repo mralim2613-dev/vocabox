@@ -10,6 +10,7 @@
 > - **Ekranda "Gün N / 26" nişanı və "Sabah: ..." yazısı yoxdur** (Gün 02-dən).
 > - **Hook 3 kanalda (Gün 03-dən, 2026-11-28 qərarı):** 0–3 s ərzində eyni fikri üç yolla ver: (1) **mətn hook-u** — ilk kadrdan ekranda böyük, qısa yazı; (2) **səs hook-u** — ilk cümlə, aydın və konkret (ziddiyyət/sual), izahsız; (3) **vizual hook** — ilk saniyədə fikri göstərən hərəkət. Üçü eyni anda başlayır və bir-birini təkrar yox, tamamlayır. Skriptdə və stil kartında üçü ayrıca yazılır.
 > - **Hook dil öyrənmə kontekstini ilk saniyədə verir (Gün 04-dən):** videonu ilk dəfə görən adam 1 saniyədə bunun **xarici dil / söz öyrənmək** barədə olduğunu anlamalıdır. Mətn hook-unda "ingilis dili" (və ya hədəf dil) və ya "söz öyrən…" ifadəsi + real xarici söz (tərcüməsi ilə) olur; səs hook-unun ilk cümləsində dil və ya "söz öyrənmək" adı çəkilir; vizual hook-da ingiliscə söz/kart görünür. Ümumi "100 söz?" kimi kontekstsiz hook yazılmır. Ayrıca "İNGİLİS DİLİ" nişanı/etiketi **qoyulmur** (2026-11-28 qərarı) — kontekst mətn hook-unun özündə və kartdakı sözdə verilir. **Hook sual cümləsi deyil, nəqli cümlədir** (2026-11-28 qərarı, Gün 07-dən) — həm mətn, həm səs hook-u; hook tipi istifadəçinin seçiminə görə.
+> - **Gün 15-dən (2026-11-29 qərarı):** videolar **55–65 s** (~130–140 söz); dildə **praktik, konkret ifadələr** işlənir ("gündə 15 dəqiqə ayır", "3 addım", "bu gün başla", "10 dəqiqə çəkir") — **nəticə vədi yoxdur** (Q3 qüvvədədir: "X ilə Y nəticə", "ayda N söz", "tez danışacaqsan" yazılmır).
 > - **CTA balonu:** rəy balonundakı "Vocabox" yazısı balonun **ortasında** (mətn mərkəzdən böyüyür).
 
 > **(Orijinal qeyd)** Bu sənəd başqa bir söhbətdə hazırlanıb.
@@ -121,9 +122,9 @@ F1 = hazır söz bazaları, F2 = Leitner qutuları, F3 = mətn → lüğət. "M�
 | 12 | Sözü tək yox, cümlə içində öyrən | Söz cümlədə daha aydın olur, öz cümləni qur. | F1 (nümunə cümləli kart) | ✅ **hazırdır (reklam/gun12/vocabox_gun12.mp4, 39,0 s; problem: danışanda işlədə bilməmək; öz nümunə cümlən)** |
 | 13 | Kartın ön tərəfinə nə, arxasına nə yazmalı | Önə söz, arxaya məna + izah. | F1 (kart) | ✅ **hazırdır (reklam/gun13/vocabox_gun13.mp4, 41,4 s; problem: yalnız tərcümə)** |
 | 14 | "Gündə neçə söz?" sualı səhvdir | Ölç: neçə yeni yox, neçə təkrar. | F2 (Bu gün məşq edilən) | ✅ **hazırdır (reklam/gun14/vocabox_gun14.mp4, 39,4 s; problem: yalnız yeni sözü saymaq)** |
-| 15 | Variant seçmək, yoxsa yazmaq? | Yeni sözdə variant, tanış sözdə yazmaq. | F2 (3 rejim) | — |
-| 16 | Oxuduğun məqalədən lüğət düzəlt | Bilmədiyin sözlər öz mətnindən gəlsə, yadda qalmağa səbəbi olur. | F3 | — |
-| 17 | AI köməkçindən lüğəti necə istəmək lazımdır | Dəqiq istə: söz, məna, izah, format. | F3 (hazır prompt) | — |
+| 15 | Variant seçmək, yoxsa yazmaq? | Yeni sözdə variant, tanış sözdə yazmaq. | F2 (3 rejim) | ✅ **hazırdır (reklam/gun15/vocabox_gun15.mp4, 58,9 s; praktik: gündə 15 dəq = 5 variant + 10 yazaraq)** |
+| 16 | Oxuduğun məqalədən lüğət düzəlt | Bilmədiyin sözlər öz mətnindən gəlsə, yadda qalmağa səbəbi olur. | F3 | ✅ **hazırdır (reklam/gun16/vocabox_gun16.mp4, 57,7 s; praktik: 10 dəq, gündə 1 məqalə)** |
+| 17 | AI köməkçindən lüğəti necə istəmək lazımdır | Dəqiq istə: söz, məna, izah, format. | F3 (hazır prompt) | ✅ **hazırdır (reklam/gun17/vocabox_gun17.mp4, 64,2 s; praktik: 4 hissəli sorğu, 5 dəq)** |
 | 18 | Hobbin üçün lüğət düzəlt | Sevdiyin mövzunun sözləri daha tez lazım olur. | F3 | — |
 | 19 | Sahənə aid lüğət: IT, tibb, hüquq | Ümumi siyahı yox, işində işlədəcəyin sözlər. | F3 | — |
 | 20 | Tələbələr üçün: dərslikdəki mətn kartlara | Dərsin mətnini əvvəlcədən karta çevir. | F3 | — |

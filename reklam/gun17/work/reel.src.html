@@ -1,0 +1,126 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+/*__BREND__*/
+html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif}
+.sc{position:absolute;inset:0;display:none}
+.ht{position:absolute;left:50px;right:50px;text-align:center;font:800 66px/1.1 Inter;letter-spacing:-2px}
+.shot{position:absolute;border-radius:28px;box-shadow:0 0 0 4px var(--p),0 22px 54px rgba(23,47,41,.22);display:none}
+.hi{position:absolute;border:7px solid var(--yd);border-radius:22px;box-sizing:border-box;display:none}
+#cta{display:none}
+#logoBox{position:absolute;left:440px;top:330px;width:200px;height:200px}
+#word{position:absolute;left:0;right:0;top:560px;text-align:center;font:800 120px/1 Inter;color:var(--p);letter-spacing:-3px}
+#bubble{position:absolute;left:150px;top:760px;width:780px;height:220px;background:var(--paper);border-radius:40px;box-sizing:border-box;font:800 96px/220px Inter;color:var(--ink);text-align:center;letter-spacing:-2px;box-shadow:0 0 0 4px var(--p)}
+#bubble:after{content:'';position:absolute;left:96px;bottom:-30px;width:56px;height:56px;background:var(--paper);transform:rotate(45deg);box-shadow:4px 4px 0 var(--p)}
+#caret2{display:inline-block;width:7px;height:80px;background:var(--p);vertical-align:-10px;margin-left:6px}
+#cap{position:absolute;left:40px;right:40px;top:1418px;text-align:center;font:800 64px/1.25 Inter;z-index:10;letter-spacing:-1px}
+#cap b{display:inline-block;padding:2px 14px;margin:0 2px;border-radius:14px;text-shadow:0 0 12px var(--bg),0 2px 0 var(--bg)}
+#cap b.on{background:var(--gr);color:var(--paper);text-shadow:none}
+#prog{position:absolute;left:0;bottom:0;height:10px;background:var(--p);z-index:11}
+.bub{position:absolute;padding:26px 32px;border-radius:36px;box-sizing:border-box;font:700 40px/1.3 Inter}
+#uB{right:90px;top:540px;max-width:640px;background:var(--p);color:var(--paper);border-bottom-right-radius:10px}
+#aB{left:90px;top:720px;width:820px;background:var(--paper);box-shadow:0 0 0 3px var(--line);border-bottom-left-radius:10px;color:var(--muted);font:500 32px/1.45 Inter}
+#aB b{color:var(--ink)}
+.who{display:block;font:800 26px/1 Inter;letter-spacing:2px;margin-bottom:12px;opacity:.7}
+.tg{position:absolute;padding:12px 22px;border-radius:999px;font:800 32px/1 Inter;white-space:nowrap}
+.tg.g{background:var(--y);color:var(--p);box-shadow:0 0 0 3px var(--yd)}.tg.d{background:var(--p);color:var(--paper)}.tg.r{background:var(--bad);color:var(--red);box-shadow:0 0 0 3px var(--badb)}
+#qcard{position:absolute;left:700px;top:1160px;width:260px;height:180px;border-radius:24px;border:5px dashed var(--muted);font:800 90px/170px Inter;text-align:center;color:var(--muted);box-sizing:border-box}
+.blk{position:absolute;left:110px;width:860px;height:170px;border-radius:30px;background:var(--paper);box-shadow:0 0 0 4px var(--p),0 12px 28px rgba(32,78,64,.12);box-sizing:border-box;padding:24px 34px 0 150px}
+.blk i{position:absolute;left:30px;top:30px;width:96px;height:96px;border-radius:50%;background:var(--p);color:var(--paper);font:800 54px/96px Inter;text-align:center;font-style:normal}
+.blk b{display:block;font:800 30px/1 Inter;letter-spacing:2px;color:var(--muted)}.blk span{display:block;margin-top:16px;font:800 42px/1.15 Inter;color:var(--ink)}
+.row{position:absolute;left:110px;width:860px;height:120px;border-radius:24px;background:var(--paper);box-shadow:0 0 0 3px var(--okb);box-sizing:border-box;padding:0 30px;font:800 42px/120px Inter;color:var(--p);white-space:nowrap}
+.row span{color:var(--muted);font-weight:600}.row s{color:var(--red);text-decoration-thickness:5px}
+.row .ck{position:absolute;right:24px;top:28px;width:64px;height:64px;border-radius:50%;background:var(--okb);color:var(--paper);font:800 40px/64px Inter;text-align:center}
+#save{position:absolute;left:150px;top:1010px;width:780px;height:150px;border-radius:30px;background:var(--y);box-shadow:0 0 0 4px var(--yd);font:800 46px/150px Inter;color:var(--p);text-align:center;white-space:nowrap}
+#five{position:absolute;left:150px;top:1200px;width:780px;text-align:center;font:800 46px/1 Inter;color:var(--p)}
+.mini{position:absolute;top:640px;width:180px;height:110px;border-radius:22px;background:var(--paper);box-shadow:0 0 0 4px var(--p);font:800 58px/110px Inter;text-align:center;color:var(--p)}
+</style></head><body>
+<div class="sc" id="chat">
+ <div class="ht" id="tA" style="top:285px;font-size:60px">İngiliscə üçün AI-a qısa sorğu</div>
+ <div class="ht" id="tB" style="top:360px;font-size:60px;color:var(--red)">dağınıq cavab gətirir.</div>
+ <div class="ht" id="tC" style="top:330px;display:none"></div>
+ <div class="bub" id="uB"><span class="who">SƏN</span><span id="uT"></span></div>
+ <div class="bub" id="aB"><span class="who">AI KÖMƏKÇİ</span><b>flexibility</b> — çeviklik, elastiklik, uyğunlaşma qabiliyyəti; (n.) the quality of bending easily without breaking; also the willingness to change or compromise; in business it may refer to working hours, contracts, …</div>
+ <div class="tg g" id="g0" style="left:110px;top:1070px">söz</div><div class="tg g" id="g1" style="left:230px;top:1070px">tərcümə</div><div class="tg r" id="g2" style="left:420px;top:1070px">uzun izah</div>
+ <div id="qcard">?</div><div class="tg r" id="gK" style="left:110px;top:1230px">kartlara çevirmək — əlavə iş</div>
+</div>
+<div class="sc" id="build">
+ <div class="ht" style="top:330px">Yaxşı sorğu = 4 hissə</div>
+ <div class="blk" id="b0" style="top:500px"><i>1</i><b>KİM ÜÇÜN</b><span>Azərbaycandilli, ingilis dili öyrənən</span></div>
+ <div class="blk" id="b1" style="top:690px"><i>2</i><b>NƏ İSTƏYİRSƏN</b><span>söz · tərcümə · ingiliscə izah · nümunə</span></div>
+ <div class="blk" id="b2" style="top:880px"><i>3</i><b>SƏVİYYƏ</b><span>başlanğıc (A1–A2)</span></div>
+ <div class="blk" id="b3" style="top:1070px"><i>4</i><b>FORMAT</b><span>hər söz ayrıca, eyni qaydada</span></div>
+</div>
+<div class="sc" id="tidy">
+ <div class="ht" id="tT" style="top:330px">Cavaba bir dəfə göz at</div>
+ <div class="row" id="r0" style="top:520px">flexibility <span>— çeviklik</span><div class="ck">✓</div></div>
+ <div class="row" id="r1" style="top:660px">boundary <span>— <s id="old">hüdud</s> <b id="new" style="color:var(--p)">sərhəd</b></span><div class="ck" id="ck1">✓</div></div>
+ <div class="row" id="r2" style="top:800px">commute <span>— işə gediş-gəliş</span><div class="ck">✓</div></div>
+ <div id="save">sorğunu saxla → hər mətndə işlət</div>
+ <div id="five">5 dəqiqə · bir dəfə</div>
+</div>
+<div class="sc" id="prod">
+ <img class="shot" id="p1" src="__IMG:prompt_text__" style="left:200px;top:320px;width:680px">
+ <img class="shot" id="p2" src="__IMG:prompt_panel__" style="left:190px;top:330px;width:700px">
+ <img class="shot" id="p3" src="__IMG:pv_list__" style="left:250px;top:310px;width:580px">
+ <div class="hi" id="hi2"></div><div class="hi" id="hi3"></div>
+</div>
+<div class="sc" id="cls">
+ <div class="ht" style="top:330px">Dəqiq soruş —</div>
+ <div class="ht" id="clB" style="top:410px;color:var(--p)">səliqəli kart al.</div>
+ <div class="mini" style="left:100px">1</div><div class="mini" style="left:300px">2</div><div class="mini" style="left:500px">3</div><div class="mini" style="left:700px">4</div>
+ <div style="position:absolute;left:0;right:0;top:800px;text-align:center;font:800 80px/1 Inter;color:var(--p)">↓</div>
+ <div class="row" id="fin" style="top:930px;height:200px;line-height:200px;font-size:56px;box-shadow:0 0 0 5px var(--p)">flexibility <span>— çeviklik</span><div class="ck" style="top:68px">✓</div></div>
+</div>
+<div class="sc" id="cta"><div id="logoBox">__LOGO__</div><div id="word">Vocabox</div><div id="bubble"><span id="typed"></span><i id="caret2"></i></div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+const WORDS=__WORDS__,OFF=0.4,LEAD=2/30;
+const TT=Math.ceil((WORDS.at(-1).end+OFF+2)*30)/30;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-(1-x)**3,eio=x=>x<.5?4*x**3:1-(-2*x+2)**3/2;
+const norm=s=>s.toLowerCase().replace(/[.,?!:;“”"«»]/g,'');
+function Wd(w,n=1){let c=0;for(const x of WORDS)if(norm(x.text)===w&&++c===n)return x;throw Error('söz yoxdur: '+w+' '+n)}
+const W=(w,n)=>Wd(w,n).start+OFF-LEAD, WE=(w,n)=>Wd(w,n).end+OFF;
+const $=id=>document.getElementById(id);
+const vis=(id,on,op)=>{const e=$(id);e.style.display=on?'block':'none';if(on&&op!==undefined)e.style.opacity=op;return on};
+const pop=(t,a)=>t<a?0:(t<a+.14?lerp(1.3,1,(t-a)/.14):1);
+const fade=(t,a,b,fi=.3,fo=.3)=>eo(seg(t,a,a+fi))*(1-seg(t,b-fo,b));
+const up=(id,t,a,d=60)=>{$(id).style.transform=`translateY(${(1-eo(seg(t,a,a+.35)))*d}px)`};
+const pin=(id,t,a)=>{const on=t>=a;vis(id,on,eo(seg(t,a,a+.25)));if(on)$(id).style.transform=`scale(${pop(t,a)})`;return on};
+const typed=(s,t,a,b)=>s.slice(0,Math.round(s.length*seg(t,a,b)));
+// real ekran üzərində çərçivə: img sol/üst/en (px), şəklin eni (px), çərçivə şəkil pikselində
+const box=(id,ix,iy,iw,nat,x,y,w,h,on,a)=>{const e=$(id),s=iw/nat;vis(id,on);e.style.left=(ix+x*s)+'px';e.style.top=(iy+y*s)+'px';e.style.width=(w*s)+'px';e.style.height=(h*s)+'px';e.style.transform=`scale(${pop(t0,a)})`};
+let t0=0;
+const CH=[];{let c=[];const L=a=>a.reduce((s,i)=>s+WORDS[i].text.length+1,0);
+ WORDS.forEach((w,i)=>{if(c.length&&L(c)+w.text.length>24){CH.push(c);c=[]}c.push(i);if(c.length===3||/[.,?!:]$/.test(w.text)||i===WORDS.length-1){CH.push(c);c=[]}})}
+function caption(t){const el=$('cap');let k=-1;CH.forEach((c,j)=>{if(t>=WORDS[c[0]].start+OFF-.02)k=j});
+ if(k<0)return el.innerHTML='';const last=WORDS[CH[k].at(-1)],nx=CH[k+1];
+ if(t>last.end+OFF+.6&&(!nx||t<WORDS[nx[0]].start+OFF-.02))return el.innerHTML='';
+ const h=CH[k].map(i=>{const w=WORDS[i];return `<b${t>=w.start+OFF&&t<w.end+OFF?' class="on"':''}>${w.text}</b>`}).join('');if(el.innerHTML!==h)el.innerHTML=h}
+const E={qisa:W('qısa',1),dag:W('dağınıq'),soz2:W('söz',2),ter:W('tərcümə',1),izah:W('izah',1),kart:W('kartlara',1),prob:W('problem'),sorg:W('sorğunun',1),yax:W('yaxşı'),bir1:W('birinci'),ist:W('istədiyini'),ucun:W('üçüncü'),dord:W('dördüncü'),cav2:W('cavab',2),goz:W('göz'),duz:W('düzəlt'),bele:W('belə'),saxla:W('saxla'),islet:W('işlət'),bes:W('beş'),
+ vb:W('vocabox-da'),haz:W('hazırdır'),kop:W('kopyalayırsan'),yap:W('yapışdırıb'),deq2:W('dəqiq',2),sel:W('səliqəli')};
+function scenes(t){
+ const cOn=t<E.yax;vis('chat',cOn,1-seg(t,E.yax-.3,E.yax));
+ if(cOn){const hk=t<E.soz2;vis('tA',hk);vis('tB',hk);vis('tC',!hk);$('tC').textContent=t<E.prob?'Söz, tərcümə, uzun izah — qarışıq':'Problem sorğudadır';
+  $('uT').textContent=typed('translate flexibility',t,.05,1.0);$('uB').style.boxShadow=t>=E.sorg-.1?'0 0 0 6px var(--red)':'';
+  vis('aB',t>=1.3,eo(seg(t,1.3,1.6)));up('aB',t,1.3,40);$('aB').style.filter=t>=E.dag&&t<E.soz2?'blur(1.5px)':'none';
+  pin('g0',t,E.soz2-.1);pin('g1',t,E.ter-.1);pin('g2',t,E.izah-.1);pin('qcard',t,E.kart-.1);pin('gK',t,E.kart)}
+ const bOn=t>=E.yax-.05&&t<E.cav2;vis('build',bOn,fade(t,E.yax-.05,E.cav2,.3,.25));
+ if(bOn){[E.bir1-.1,E.ist-.9,E.ucun-.1,E.dord-.1].forEach((a,i)=>{vis('b'+i,t>=a,eo(seg(t,a,a+.25)));$('b'+i).style.transform=`translateY(${(1-eo(seg(t,a,a+.35)))*-140}px)`})}
+ const tOn=t>=E.cav2-.05&&t<E.vb;vis('tidy',tOn,fade(t,E.cav2-.05,E.vb,.3,.25));
+ if(tOn){for(let i=0;i<3;i++)pin('r'+i,t,E.cav2+i*.2);const fx=t>=E.duz-.1;$('old').style.textDecoration=fx?'line-through':'none';$('new').style.display=fx?'inline':'none';$('ck1').style.background=fx?'':'var(--red)';$('ck1').textContent=fx?'✓':'!';
+  $('r1').style.boxShadow=t>=E.goz&&!fx?'0 0 0 5px var(--red)':'';pin('save',t,E.saxla-.2);pin('five',t,E.bes-.1);$('tT').textContent=t>=E.bele?'Bir dəfə hazırla, həmişə işlət':'Cavaba bir dəfə göz at'}
+ const prOn=t>=E.vb&&t<E.deq2;vis('prod',prOn,fade(t,E.vb,E.deq2,.3,.25));
+ if(prOn){const ph=[[E.vb,E.kop],[E.kop,E.yap],[E.yap,E.deq2]];ph.forEach(([a,b],i)=>{const id='p'+(i+1);vis(id,t>=a-.1&&t<b+.15,eo(seg(t,a-.1,a+.2))*(1-seg(t,b-.05,b+.15)));up(id,t,a-.1,60)});
+  box('hi2',190,330,700,1062,50,650,500,180,t>=E.kop&&t<E.yap,E.kop);box('hi3',250,310,580,1062,40,130,990,1400,t>=E.yap+.3,E.yap+.3)}
+ const clOn=t>=E.deq2&&t<CTA0;vis('cls',clOn,fade(t,E.deq2,CTA0,.3,.25));
+ if(clOn){vis('clB',t>=E.sel-.1,eo(seg(t,E.sel-.1,E.sel+.2)));pin('fin',t,E.sel-.1)}
+}
+const SFX=()=>[[.05,'dl/type.mp3',.16],[1.3,'dl/pop.mp3',.16],[E.soz2-.1,'dl/pop.mp3',.14],[E.ter-.1,'dl/pop.mp3',.14],[E.izah-.1,'dl/pop.mp3',.14],[E.kart-.1,'dl/step.mp3',.16],[E.sorg,'dl/tick.mp3',.18],[E.bir1-.1,'dl/step.mp3',.22],[E.ist-.9,'dl/step.mp3',.22],[E.ucun-.1,'dl/step.mp3',.22],[E.dord-.1,'dl/step.mp3',.22],[E.cav2,'dl/whoosh.mp3',.14],[E.duz-.1,'dl/tick.mp3',.2],[E.saxla-.2,'dl/pop.mp3',.18],[E.bes-.1,'dl/click.mp3',.16],[E.vb,'dl/whoosh.mp3',.16],[E.kop,'dl/click.mp3',.22],[E.yap,'dl/click.mp3',.2],[E.sel-.1,'dl/pop.mp3',.2]];
+const CTA0=W('ətraflı'),VX=W('vocabox',Math.max(1,WORDS.filter(w=>norm(w.text)==='vocabox').length)),VXE=VX+LEAD+(WORDS.filter(w=>norm(w.text)==='vocabox').at(-1).end-WORDS.filter(w=>norm(w.text)==='vocabox').at(-1).start);
+function render(t){t0=t;caption(t);$('prog').style.width=(1080*(1-4**-cl(t/TT))/(1-1/4))+'px';scenes(t);
+ const inC=t>=CTA0;vis('cta',inC,eo(seg(t,CTA0,CTA0+.45)));
+ if(inC){$('typed').textContent='Vocabox'.slice(0,Math.round(7*seg(t,VX,VXE)));$('caret2').style.opacity=(Math.floor(t*2.4)%2)?1:.2;
+  $('logoBox').style.transform=`scale(${lerp(.8,1,eo(seg(t,CTA0,CTA0+.5)))})`}}
+window.render=render;window.E=E;window.TT=TT;window.SFXL=SFX().concat([[VX,'dl/type.mp3',.14]]);
+</script></body></html>

@@ -1,0 +1,90 @@
+<!--CSS-->
+#art{position:absolute;left:90px;top:520px;width:900px;height:760px;border-radius:24px;background:var(--paper);box-shadow:0 0 0 3px var(--line),0 22px 50px rgba(32,78,64,.14);box-sizing:border-box;padding:46px 54px}
+#art h6{margin:0 0 26px;font:800 30px/1 Inter;letter-spacing:3px;color:var(--muted)}
+#art h2{margin:0 0 24px;font:800 52px/1.15 Inter;color:var(--ink);letter-spacing:-1px}
+#art p{margin:0;font:500 42px/1.6 Inter;color:var(--ink)}
+.hw{position:relative;white-space:nowrap}
+.hw:before{content:'';position:absolute;left:-4px;right:-4px;bottom:4px;height:16px;border-radius:6px;background:var(--y);z-index:-1;transform-origin:0 50%;transform:scaleX(var(--k,0))}
+#art p{position:relative;z-index:0}
+#pop{position:absolute;padding:16px 26px;border-radius:20px;background:var(--ink);color:var(--paper);font:700 38px/1 Inter;white-space:nowrap}
+#pop:after{content:'';position:absolute;left:40px;bottom:-14px;border:14px solid transparent;border-bottom:none;border-top-color:var(--ink)}
+.tg{position:absolute;padding:12px 24px;border-radius:999px;font:800 34px/1 Inter;white-space:nowrap}
+.tg.g{background:var(--y);color:var(--p);box-shadow:0 0 0 3px var(--yd)}.tg.d{background:var(--p);color:var(--paper)}.tg.r{background:var(--bad);color:var(--red);box-shadow:0 0 0 3px var(--badb)}
+.mc{position:absolute;left:150px;width:780px;height:120px;border-radius:24px;background:var(--paper);box-shadow:0 0 0 3px var(--okb);box-sizing:border-box;padding:16px 28px}
+.mc b{font:800 40px/1 Inter;color:var(--p)}.mc span{font:600 34px/1 Inter;color:var(--muted)}.mc i{display:block;margin-top:14px;font:500 30px/1 Inter;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#clk{position:absolute;left:150px;top:560px;width:300px;height:300px;border-radius:50%;box-shadow:inset 0 0 0 14px var(--line)}
+#clkA{position:absolute;inset:0;border-radius:50%}
+#clkT{position:absolute;left:150px;top:660px;width:300px;text-align:center;font:800 76px/1 Inter;color:var(--p)}
+#stack{position:absolute;left:560px;top:580px;width:370px;height:280px}
+.sk{position:absolute;left:0;width:340px;height:200px;border-radius:24px;background:var(--y);box-shadow:0 0 0 4px var(--yd);font:800 40px/200px Inter;text-align:center;color:var(--p)}
+.wd{position:absolute;top:1060px;width:112px;height:112px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px var(--line);font:800 28px/112px Inter;text-align:center;color:var(--muted)}
+.wd.on{background:var(--y);box-shadow:0 0 0 4px var(--yd);color:var(--p)}.wd.rep{background:var(--p);color:var(--paper);box-shadow:0 0 0 4px var(--p)}
+<!--HTML-->
+<div class="sc" id="artS">
+ <div class="ht" id="tA" style="top:285px;font-size:60px">İngiliscə məqalədə bilmədiyin sözü</div>
+ <div class="ht" id="tB" style="top:360px;font-size:60px;color:var(--red)">tərcümə edib keçirik.</div>
+ <div class="ht" id="tC" style="top:330px;display:none"></div>
+ <div id="art"><h6>MƏQALƏ · 3 DƏQ</h6><h2>The new office is at home</h2>
+  <p>Many employees <span class="hw" id="w1">appreciate</span> the <span class="hw" id="w0">flexibility</span> of remote work, but some <span class="hw" id="w2">struggle to</span> keep a <span class="hw" id="w3">boundary</span> between work and home. Without a daily <span class="hw" id="w4">commute</span>, people save time.</p></div>
+ <div id="pop">çeviklik</div>
+ <div class="tg r" id="gF" style="left:600px;top:1300px">bir dəqiqə sonra?</div>
+ <div class="tg g" id="gV" style="left:150px;top:1300px">sənin mətnindən — ən dəyərli</div>
+</div>
+<div class="sc" id="cardS">
+ <div class="ht" style="top:330px">Sözü cümləsi ilə köçür</div>
+ <div class="mc" id="m0" style="top:520px"><b>flexibility</b> <span>— çeviklik</span><i>Many employees appreciate the flexibility…</i></div>
+ <div class="mc" id="m1" style="top:660px"><b>appreciate</b> <span>— dəyərləndirmək</span><i>Many employees appreciate the flexibility…</i></div>
+ <div class="mc" id="m2" style="top:800px"><b>struggle to</b> <span>— çətinliklə bacarmaq</span><i>…some struggle to keep a boundary…</i></div>
+ <div class="mc" id="m3" style="top:940px"><b>boundary</b> <span>— sərhəd</span><i>…a boundary between work and home.</i></div>
+ <div class="mc" id="m4" style="top:1080px"><b>commute</b> <span>— işə gediş-gəliş</span><i>Without a daily commute, people save time.</i></div>
+</div>
+<div class="sc" id="timeS">
+ <div class="ht" id="tT" style="top:330px">10 dəqiqə → hazır kartlar</div>
+ <div id="clk"><div id="clkA"></div><div style="position:absolute;inset:34px;border-radius:50%;background:var(--bg)"></div></div><div id="clkT">10′</div>
+ <div id="stack"><div class="sk" id="k0" style="top:60px;transform:rotate(-6deg)">çeviklik</div><div class="sk" id="k1" style="top:30px;transform:rotate(3deg)">sərhəd</div><div class="sk" id="k2" style="top:0">flexibility</div></div>
+ <div id="week"></div>
+ <div class="tg d" id="gW" style="left:330px;top:1220px">gündə 1 qısa məqalə</div>
+</div>
+<div class="sc" id="prod">
+ <img class="shot" id="p1" src="__IMG:prompt_panel__" style="left:190px;top:330px;width:700px">
+ <img class="shot" id="p2" src="__IMG:json__" style="left:250px;top:310px;width:580px">
+ <img class="shot" id="p3" src="__IMG:pv_list__" style="left:250px;top:310px;width:580px">
+ <img class="shot" id="p4" src="__IMG:card_back__" style="left:270px;top:300px;width:540px">
+ <div class="hi" id="hi1"></div><div class="hi" id="hi2"></div><div class="hi" id="hi3"></div><div class="hi" id="hi4"></div>
+</div>
+<div class="sc" id="cls">
+ <div class="ht" style="top:330px">Oxuduğun mətn —</div>
+ <div class="ht" id="clB" style="top:410px;color:var(--p)">sənin lüğətin.</div>
+ <div id="art2" style="position:absolute;left:150px;top:600px;width:780px;height:620px;border-radius:24px;background:var(--paper);box-shadow:0 0 0 4px var(--p);padding:40px 46px;box-sizing:border-box;font:500 40px/1.6 Inter">Many employees <b style="background:var(--y);border-radius:8px;padding:0 6px">appreciate</b> the <b style="background:var(--y);border-radius:8px;padding:0 6px">flexibility</b> of remote work, but some <b style="background:var(--y);border-radius:8px;padding:0 6px">struggle to</b> keep a <b style="background:var(--y);border-radius:8px;padding:0 6px">boundary</b>…</div>
+</div>
+<!--JS-->
+const E={ter:W('tərcümə',1),kec:W('keçirsən'),bir:W('bir',1),yad:W('yaddan'),qay:W('qayıtmırsan'),hal:W('halbuki'),dey:W('dəyərli'),gor:W('görmüsən'),ona:W('ona',2),qay2:W('qayda'),der:W('dərhal'),xet:W('xətt'),metni:W('mətni'),bes:W('beş'),sec:W('seç'),her:W('hər'),cum:W('cümləsi'),koc:W('köçür'),
+ bu:W('bu',2),deq:W('dəqiqə',2),haz:W('hazır'),gun:W('gündə'),hef:W('həftənin'),tek:W('təkrar',2),vb:W('vocabox-da'),pr:W('promptu'),yap:W('yapışdırırsan'),onb:W('önbaxışa'),des:W('dəstinə'),oxd:W('oxuduğun',2),lug:W('lüğətin')};
+const DN=['B.e','Ç.a','Ç','C.a','C','Ş','B'];$('week').innerHTML=DN.map((d,i)=>`<div class="wd" id="wd${i}" style="left:${120+i*122}px">${d}</div>`).join('');
+const popAt=id=>{const r=$(id).getBoundingClientRect();return [r.left,r.top-80]};
+function scenes(t){
+ const artOn=t<E.cum;vis('artS',artOn,1-seg(t,E.cum-.3,E.cum));
+ if(artOn){const hk=t<E.bir;vis('tA',hk);vis('tB',hk);vis('tC',!hk);
+  $('tC').textContent=t<E.hal?'…və yaddan çıxır':t<E.ona?'Halbuki bu sözlər sənindir':t<E.metni?'Dərhal tərcümə etmə — xətt çək':'Ən lazım olan 5–10 sözü seç';
+  $('art').style.transform=`translateY(${(1-eo(seg(t,0,.35)))*50}px)`;
+  const [px,py]=popAt('w0');const pOn=t>=.5&&t<E.yad+.3;vis('pop',pOn);if(pOn){$('pop').style.left=px+'px';$('pop').style.top=py+'px';$('pop').style.opacity=t<E.kec?eo(seg(t,.5,.7)):1-seg(t,E.yad,E.yad+.3)}
+  $('w0').style.filter=t>=E.yad&&t<E.hal?`blur(${3*seg(t,E.yad,E.yad+.5)}px)`:'none';
+  pin('gF',t,E.bir);if(t>=E.hal)vis('gF',false);pin('gV',t,E.dey-.1);if(t>=E.ona)vis('gV',false);
+  for(let i=0;i<5;i++){const a=E.xet-.1+i*.18;$('w'+i).style.setProperty('--k',t>=E.hal&&t<E.ona?1:eo(seg(t,a,a+.3)));
+   const sel=t>=E.sec-.1;$('w'+i).style.fontWeight=sel?800:'';$('w'+i).style.color=sel?'var(--p)':''}
+  $('art').style.boxShadow=t>=E.hal&&t<E.ona?'0 0 0 5px var(--yd)':''}
+ const cOn=t>=E.cum-.05&&t<E.bu;vis('cardS',cOn,fade(t,E.cum-.05,E.bu,.3,.25));
+ if(cOn){for(let i=0;i<5;i++){const a=E.cum-.1+i*.22;vis('m'+i,t>=a,eo(seg(t,a,a+.25)));$('m'+i).style.transform=`translateX(${(1-eo(seg(t,a,a+.35)))*-120}px)`}}
+ const tOn=t>=E.bu-.05&&t<E.vb;vis('timeS',tOn,fade(t,E.bu-.05,E.vb,.3,.25));
+ if(tOn){const a=360*eo(seg(t,E.deq-.2,E.deq+1.2));$('clkA').style.background=`conic-gradient(var(--p) 0 ${a}deg, transparent ${a}deg)`;
+  ['k0','k1','k2'].forEach((k,i)=>pin(k,t,E.haz-.2+i*.15));$('k0').style.transform+=' rotate(-6deg)';$('k1').style.transform+=' rotate(3deg)';
+  vis('week',t>=E.gun-.1,eo(seg(t,E.gun-.1,E.gun+.2)));DN.forEach((d,i)=>$('wd'+i).className='wd'+(i===6&&t>=E.hef?' rep':(t>=E.gun+i*.1&&i<6?' on':'')));
+  pin('gW',t,E.gun);$('tT').textContent=t>=E.hef?'Həftə sonu: bir dəfə təkrar':'10 dəqiqə → hazır kartlar'}
+ const prOn=t>=E.vb&&t<E.oxd;vis('prod',prOn,fade(t,E.vb,E.oxd,.3,.25));
+ if(prOn){const ph=[[E.vb,E.yap],[E.yap,E.onb],[E.onb,E.des],[E.des,E.oxd]];ph.forEach(([a,b],i)=>{const id='p'+(i+1);vis(id,t>=a-.1&&t<b+.15,eo(seg(t,a-.1,a+.2))*(1-seg(t,b-.05,b+.15)));up(id,t,a-.1,60)});
+  box('hi1',190,330,700,1062,50,650,500,180,t>=E.pr-.1&&t<E.yap,E.pr-.1);box('hi2',250,310,580,1062,40,780,990,620,t>=E.yap&&t<E.onb,E.yap);
+  box('hi3',250,310,580,1062,40,130,990,280,t>=E.onb&&t<E.des,E.onb);box('hi4',270,300,540,936,30,1040,876,180,t>=E.des+.2,E.des+.2)}
+ const clOn=t>=E.oxd&&t<CTA0;vis('cls',clOn,fade(t,E.oxd,CTA0,.3,.25));
+ if(clOn)vis('clB',t>=E.lug-.2,eo(seg(t,E.lug-.2,E.lug+.1)));
+}
+const SFX=()=>[[0,'dl/page.mp3',.14],[.5,'dl/pop.mp3',.14],[E.yad,'dl/whoosh.mp3',.12],[E.hal,'dl/tick.mp3',.16],[E.xet-.1,'dl/tick.mp3',.2],[E.sec,'dl/click.mp3',.16],[E.cum,'dl/page.mp3',.18],[E.cum+.44,'dl/pop.mp3',.14],[E.deq,'dl/type.mp3',.12],[E.haz-.2,'dl/pop.mp3',.16],[E.gun,'dl/click.mp3',.16],[E.hef,'dl/pop.mp3',.18],[E.vb,'dl/whoosh.mp3',.16],[E.pr,'dl/click.mp3',.2],[E.yap,'dl/click.mp3',.18],[E.onb,'dl/click.mp3',.18],[E.des+.2,'dl/pop.mp3',.18],[E.lug,'dl/pop.mp3',.18]];
