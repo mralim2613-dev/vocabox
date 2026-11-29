@@ -1,0 +1,8 @@
+Səsləndirmə: ElevenLabs, model eleven_v4, səs "Abbas - Engaging Storyteller" (voice_id IVMbfLv3KqUc4qDj6Yif), tək take (generation Kl0qU7SLnrMd5Dyx56Vp, 914 kredit). Flow: KussYhanRtD6aMMYctzY
+Söz vaxtları: ElevenLabs eleven_scribe_v1
+Fon musiqisi: Epidemic Sound — "The King of Thieves", Christoffer Moe Ditlevsen (oynaq orkestr)
+Effektlər (Epidemic Sound): "Objects, Writing, Pencil On Paper, Letter V"; "Cartoon, Pop, Small Lid"; "Designed, Whoosh, Soft Airy"; "User Interface, Click, UI Buttons, Confirm, Option"; "Wood, Impact, Wooden Block, Small, Place Down On Others"; "Computers, Keyboard & Mouse, Keyboard, Dell, Typing, Short Phrases"
+Şrift: Inter (SIL OFL, sistem)
+Şəkillər: Vocabox loqosu; tətbiqin real ekranları (lokal veb, 2026-11-29): img/pv_top.png, img/pv_list.png (img/preview.png-dən kəsilib), img/decks.png
+Araşdırma mənbələri: AUDITORIYA_PROBLEMLERI.md (videoda statistika işlədilməyib)
+Epidemic Sound materialları hesabın lisenziyası ilə işlənir; paylaşmadan əvvəl kanalın hesaba bağlı olduğunu yoxlayın. dl/ repoya əlavə edilmir.

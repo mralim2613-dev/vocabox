@@ -1,0 +1,98 @@
+<!--CSS-->
+.board{position:absolute;left:90px;top:520px;width:830px;height:520px;border-radius:20px;background:var(--pd);box-shadow:0 0 0 14px var(--meter),0 24px 50px rgba(23,47,41,.25)}
+.board .ch{position:absolute;left:60px;top:70px;font:700 96px/1 Inter;color:var(--paper);letter-spacing:-1px;white-space:nowrap}
+.board .ch u{text-decoration-color:var(--y);text-decoration-thickness:8px;text-underline-offset:14px}
+.board .q{position:absolute;right:60px;top:40px;font:800 160px/1 Inter;color:var(--y)}
+.board .sm{position:absolute;left:60px;top:250px;right:60px;font:600 40px/1.4 Inter;color:var(--pl);opacity:.9}
+.lbl{position:absolute;padding:14px 26px;border-radius:16px;background:var(--y);box-shadow:0 0 0 3px var(--yd);font:800 40px/1 Inter;color:var(--p);white-space:nowrap}
+.pg{position:absolute;left:90px;top:500px;width:830px;height:560px;border-radius:12px 30px 30px 12px;background:var(--paper);box-shadow:-14px 0 0 var(--line),0 0 0 3px var(--line),0 20px 44px rgba(23,47,41,.14);box-sizing:border-box;padding:50px 54px}
+.pg em{display:block;font:800 28px/1 Inter;font-style:normal;letter-spacing:3px;color:var(--muted)}
+.pg h3{margin:16px 0 26px;font:800 54px/1 Inter;color:var(--ink);letter-spacing:-1px}
+.pg p{margin:0;font:500 40px/1.6 Inter;color:var(--ink)}
+.uw{position:relative;white-space:nowrap}
+.uw:after{content:'';position:absolute;left:0;bottom:2px;height:7px;width:calc(var(--u,0)*100%);background:var(--yd);border-radius:4px}
+.uw.bad{color:var(--red);font-weight:700}
+.tl{position:absolute;left:90px;width:830px;top:620px;height:12px;border-radius:6px;background:var(--line)}
+.tl i{position:absolute;top:-24px;width:60px;height:60px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 6px var(--p)}
+.tl b{position:absolute;top:70px;font:800 38px/1.1 Inter;color:var(--p);white-space:nowrap;transform:translateX(-50%)}
+.cnt{position:absolute;padding:16px 28px;border-radius:999px;background:var(--p);color:var(--paper);font:800 40px/1 Inter;white-space:nowrap}
+.mc{position:absolute;width:250px;height:150px;border-radius:18px;background:var(--paper);box-shadow:0 0 0 4px var(--p);text-align:center;box-sizing:border-box;padding-top:30px}
+.mc b{display:block;font:800 42px/1 Inter;color:var(--p)}.mc span{display:block;margin-top:12px;font:700 28px/1 Inter;color:var(--ink)}
+.dv{position:absolute;left:90px;width:830px;height:150px;border-radius:24px;background:var(--paper);box-shadow:0 0 0 4px var(--p);box-sizing:border-box;padding:0 40px;font:800 50px/150px Inter;color:var(--ink)}
+.dv i{position:absolute;right:-4px;top:-4px;bottom:-4px;width:170px;border-radius:0 24px 24px 0;background:var(--p);color:var(--paper);font:800 32px/158px Inter;font-style:normal;text-align:center}
+.tm{position:absolute;top:1180px;padding:20px 30px;border-radius:24px;font:800 42px/1 Inter;white-space:nowrap}
+<!--HTML-->
+<div class="sc" id="s1">
+ <div class="ht" style="top:270px">İngiliscə yeni sözlə</div>
+ <div class="ht" style="top:350px;color:var(--red)">ilk dəfə dərsdə görüşürük.</div>
+ <div class="board" id="bd1"><div class="ch"><u id="chw"></u></div><div class="q" id="bq">?</div><div class="sm" id="bsm">There is clear evidence of climate change…</div></div>
+ <div class="lbl" id="l1" style="left:150px;top:1110px">evidence — sübut</div>
+</div>
+<div class="sc" id="s2">
+ <div class="ht" id="h2" style="top:330px">Hər sətirdə yeni söz</div>
+ <div class="pg" id="pg2"><em>UNIT 6 · CITIES</em><h3>Living in a big city</h3>
+  <p>Big cities are often <span class="uw bad" id="b0">crowded</span>. Many people live in a quiet <span class="uw bad" id="b1">suburb</span> and their daily <span class="uw bad" id="b2">commute</span> is long. Air <span class="uw bad" id="b3">pollution</span> grows with population <span class="uw bad" id="b4">density</span>.</p></div>
+</div>
+<div class="sc" id="s3">
+ <div class="ht" style="top:330px">Sözlə dərsdən əvvəl</div>
+ <div class="ht" style="top:410px;color:var(--p)">tanış ol.</div>
+ <div class="tl"><i style="left:80px"></i><i id="tlB" style="left:690px;box-shadow:0 0 0 6px var(--muted)"></i><b style="left:110px">dərsdən əvvəl</b><b style="left:720px;color:var(--muted)">dərs</b></div>
+ <div class="mc" id="tc0" style="left:90px;top:830px"><b>crowded</b><span>izdihamlı</span></div>
+ <div class="mc" id="tc1" style="left:370px;top:830px"><b>suburb</b><span>şəhər kənarı</span></div>
+</div>
+<div class="sc" id="s4">
+ <div class="pg" id="pg4" style="top:330px;height:600px"><em>UNIT 6 · CITIES — SABAHKI DƏRS</em><h3>Living in a big city</h3>
+  <p>Big cities are often <span class="uw" id="u0">crowded</span>. Many people live in a quiet <span class="uw" id="u1">suburb</span> and their daily <span class="uw" id="u2">commute</span> is long. Air <span class="uw" id="u3">pollution</span> grows with population <span class="uw" id="u4">density</span>.</p></div>
+ <div class="cnt" id="k10" style="left:90px;top:1010px">10 vacib söz</div>
+ <div class="mc" id="m0" style="left:90px;top:1100px"><b>crowded</b><span>izdihamlı</span></div>
+ <div class="mc" id="m1" style="left:370px;top:1100px"><b>commute</b><span>gediş-gəliş</span></div>
+ <div class="mc" id="m2" style="left:650px;top:1100px;width:240px"><b>density</b><span>sıxlıq</span></div>
+</div>
+<div class="sc" id="s5">
+ <div class="ht" id="h5" style="top:330px">Hər dərs — ayrıca dəst</div>
+ <div class="dv" id="v0" style="top:500px">Dərs 5 · Climate<i>dəst</i></div>
+ <div class="dv" id="v1" style="top:680px">Dərs 6 · Cities<i>dəst</i></div>
+ <div class="dv" id="v2" style="top:860px;box-shadow:0 0 0 4px var(--line);color:var(--muted)">Dərs 7 · …<i style="background:var(--line);color:var(--muted)">sonra</i></div>
+ <div class="tm" id="ax" style="left:90px;background:var(--p);color:var(--paper)">Axşam · 10′</div>
+ <div class="tm" id="sh" style="left:430px;background:var(--y);color:var(--p);box-shadow:0 0 0 3px var(--yd)">Səhər · yolda</div>
+</div>
+<div class="sc" id="s6">
+ <div class="ht" id="h6" style="top:330px">Dərsdə: ikinci görüş</div>
+ <div class="board" id="bd2" style="top:480px;height:440px"><div class="ch" style="font-size:88px">evidence</div><div class="sm" style="top:200px;color:var(--y);font-weight:800">sübut · artıq tanışsan</div></div>
+ <div class="lbl" id="l6" style="left:90px;top:1000px;background:var(--paper);box-shadow:0 0 0 4px var(--p)">İmtahana: Dərs 1 … Dərs 6</div>
+</div>
+<div class="sc" id="prod">
+ <img class="shot" id="p1" src="__IMG:pv_top__" style="left:190px;top:260px;width:700px">
+ <img class="shot" id="p2" src="__IMG:pv_list__" style="left:230px;top:600px;width:620px">
+ <img class="shot" id="p3" src="__IMG:decks__" style="left:170px;top:420px;width:740px">
+ <div class="hi" id="hi1"></div><div class="hi" id="hi3"></div>
+</div>
+<div class="sc" id="cls">
+ <div class="ht" style="top:300px">Sözlə dərsdən əvvəl</div>
+ <div class="ht" style="top:380px;color:var(--p)">tanış ol.</div>
+ <div class="dv" style="top:560px">Dərs 6 · Cities<i>hazır</i></div>
+ <div class="mc" style="left:90px;top:780px"><b>crowded</b><span>izdihamlı</span></div><div class="mc" style="left:370px;top:780px"><b>suburb</b><span>şəhər kənarı</span></div><div class="mc" style="left:650px;top:780px;width:240px"><b>density</b><span>sıxlıq</span></div>
+</div>
+<!--JS-->
+const E={mu:W('müəllim'),ser:W('sətirdə'),qac:W('qaçır'),bunu:W('bunu'),d2:W('dərsdən',2),alt:W('altından'),vac:W('vacib'),kar:W('karta'),hd:W('hər',2),bir:W('birinci'),ik:W('dərs',3)-.4,ax:W('axşam'),seh:W('səhər'),dd:W('dərsdə',2),ik2:W('artıq'),imt:W('bütün')-.8,vb:W('vocabox-da'),hd4:W('hər',4),sozle:W('sözlə')};
+function scenes(t){
+ const a=t<E.mu;vis('s1',a,1-seg(t,E.mu-.3,E.mu));
+ if(a){$('chw').textContent=typed('evidence',t,0,.9);$('bq').style.transform=`scale(${1+.12*Math.sin(t*5)}) rotate(${8*Math.sin(t*3)}deg)`;$('bsm').style.opacity=seg(t,.9,1.4)*.9;pin('l1',t,1.6)}
+ const b=t>=E.mu-.1&&t<E.bunu;vis('s2',b,fade(t,E.mu-.1,E.bunu,.3,.25));
+ if(b){for(let i=0;i<5;i++){const s=E.ser+i*.35;$('b'+i).style.color=t>=s?'':'inherit';$('b'+i).style.fontWeight=t>=s?'800':'500';$('b'+i).style.setProperty('--u',0)}
+  $('pg2').style.filter=t>=E.qac-.6?`blur(${4*seg(t,E.qac-.6,E.qac)}px)`:'none';$('h2').textContent=t>=E.qac-.6?'…mətnin mənası qaçır':'Hər sətirdə yeni söz'}
+ const c=t>=E.bunu-.05&&t<E.d2;vis('s3',c,fade(t,E.bunu-.05,E.d2,.3,.25));
+ if(c){pin('tc0',t,E.bunu+.8);pin('tc1',t,E.bunu+1.1)}
+ const d=t>=E.d2-.05&&t<E.hd;vis('s4',d,fade(t,E.d2-.05,E.hd,.3,.25));
+ if(d){for(let i=0;i<5;i++)$('u'+i).style.setProperty('--u',eo(seg(t,E.alt+i*.25,E.alt+i*.25+.3)));pin('k10',t,E.vac);[0,1,2].forEach(i=>{pin('m'+i,t,E.kar+i*.2);up('m'+i,t,E.kar+i*.2,80)})}
+ const e=t>=E.hd-.05&&t<E.dd;vis('s5',e,fade(t,E.hd-.05,E.dd,.3,.25));
+ if(e){[E.hd+.3,E.bir,E.ik].forEach((s,i)=>{pin('v'+i,t,s);$('v'+i).style.transform+=` translateX(${(1-eo(seg(t,s,s+.35)))*-300}px)`});pin('ax',t,E.ax);pin('sh',t,E.seh)}
+ const f=t>=E.dd-.05&&t<E.vb;vis('s6',f,fade(t,E.dd-.05,E.vb,.3,.25));
+ if(f){pin('bd2',t,E.dd);pin('l6',t,E.imt);$('h6').textContent=t>=E.imt?'İmtahana dəstlər hazırdır':'Dərsdə: ikinci görüş'}
+ const p=t>=E.vb&&t<E.sozle;vis('prod',p,fade(t,E.vb,E.sozle,.3,.25));
+ if(p){const a1=t<E.hd4;vis('p1',a1,eo(seg(t,E.vb,E.vb+.3))*(1-seg(t,E.hd4-.3,E.hd4-.05)));vis('p2',a1,eo(seg(t,E.vb+.3,E.vb+.6))*(1-seg(t,E.hd4-.3,E.hd4-.05)));up('p2',t,E.vb+.3,60);
+  vis('p3',t>=E.hd4,eo(seg(t,E.hd4,E.hd4+.25)));up('p3',t,E.hd4,60);
+  box('hi1',190,260,700,1062,40,290,980,160,t>=E.vb+.5&&t<E.hd4-.3,E.vb+.5);box('hi3',170,420,740,1098,0,640,1098,700,t>=E.hd4+.6,E.hd4+.6)}
+ const g=t>=E.sozle&&t<CTA0;vis('cls',g,fade(t,E.sozle,CTA0,.3,.25));
+}
+const SFX=()=>[[.05,'dl/pencil.mp3',.22],[1.6,'dl/pop.mp3',.16],[E.ser,'dl/tick.mp3',.14],[E.ser+.7,'dl/tick.mp3',.14],[E.ser+1.4,'dl/tick.mp3',.14],[E.bunu,'dl/whoosh.mp3',.14],[E.bunu+.8,'dl/pop.mp3',.14],[E.d2,'dl/whoosh.mp3',.14],[E.alt,'dl/pencil.mp3',.2],[E.vac,'dl/pop.mp3',.16],[E.kar,'dl/step.mp3',.18],[E.kar+.4,'dl/step.mp3',.16],[E.hd+.3,'dl/step.mp3',.2],[E.bir,'dl/step.mp3',.2],[E.ik,'dl/step.mp3',.2],[E.ax,'dl/pop.mp3',.14],[E.seh,'dl/pop.mp3',.14],[E.dd,'dl/whoosh.mp3',.14],[E.imt,'dl/pop.mp3',.16],[E.vb,'dl/whoosh.mp3',.16],[E.vb+.5,'dl/click.mp3',.2],[E.hd4,'dl/click.mp3',.2],[E.sozle,'dl/pop.mp3',.18]];

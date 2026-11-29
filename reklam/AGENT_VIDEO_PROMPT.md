@@ -184,6 +184,9 @@ Hər `Video.tsx`-də `useFontlar()` çağır (render şriftlər yüklənənə q�
 | 17 | Dəyər seriyası Gün 15 · EN | `reklam/gun15/vocabox_gun15.mp4` | 924 (1 variant) | Variant seçmək, yoxsa yazmaq? (F2 3 rejim) — P3; 58,9 s; iki panel (variant ↔ yaz) + sözün yaşı + 15 dəqiqəlik halqa (5+10); Inter; "Forgotten" (synthwave) |
 | 18 | Dəyər seriyası Gün 16 · EN | `reklam/gun16/vocabox_gun16.mp4` | 931 (1 variant) | Oxuduğun məqalədən lüğət (F3 mətn → lüğət) — P2/P3; 57,7 s; məqalə vərəqi + laym marker + cümləli mini kartlar + 10′ saat; Inter; "Kind Particles" (ambient) |
 | 19 | Dəyər seriyası Gün 17 · EN | `reklam/gun17/vocabox_gun17.mp4` | 1004 (1 variant) | AI köməkçindən lüğəti necə istəmək (F3 hazır prompt) — P3; 64,2 s; çat + yuxarıdan düşən 4 sorğu bloku + səliqəli cavab; Inter; "Thousand Arrows" (alt hip-hop) |
+| 20 | Dəyər seriyası Gün 18 · EN | `reklam/gun18/vocabox_gun18.mp4` | 995 (1 variant) | Hobbin üçün lüğət düzəlt (F3 ayrıca hobbi dəsti) — P3/P2; 61,7 s; resept kartı + ədviyyat rəfi (düşən söz bankaları), "simmer/zəif odda qaynatmaq"; Inter; "To Sebastian" (klassik caz) |
+| 21 | Dəyər seriyası Gün 19 · EN | `reklam/gun19/vocabox_gun19.mp4` | 951 (1 variant) | Sahənə aid lüğət: IT, tibb, hüquq (F3 təkrar sözləri yenilə) — P4/P1; 59,9 s; kartoteka şkafı (IT/Tibb/Hüquq siyirmələri) + "case" iki məna; Inter; "Be Mine" (sakit pop) |
+| 22 | Dəyər seriyası Gün 20 · EN | `reklam/gun20/vocabox_gun20.mp4` | 914 (1 variant) | Tələbələr üçün: dərslikdəki mətn kartlara (F3 dərs-dərs dəstlər) — P1; 57,1 s; lövhə + dərslik səhifəsi + bölmə ayırıcıları, "evidence/sübut"; Inter; "The King of Thieves" (orkestr pizzikato) |
 
 **Növbəti video:** yuxarıdakılardan ən azı 3 oxda fərqlən (şrift, palitra, kadraj, imza öğə, zaman). Eyni şrift və imza öğə ardıcıl iki videoda təkrar olunmasın.
 

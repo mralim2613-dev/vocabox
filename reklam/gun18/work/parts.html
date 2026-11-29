@@ -1,0 +1,126 @@
+<!--CSS-->
+#rc{position:absolute;left:90px;top:540px;width:820px;height:620px;background:var(--paper);border-radius:18px;box-shadow:0 0 0 4px var(--p),0 24px 50px rgba(23,47,41,.18);transform-origin:50% 100%;overflow:hidden}
+#rc .hd{position:absolute;left:0;right:0;top:0;height:110px;background:var(--p);color:var(--paper);font:800 44px/110px Inter;padding-left:44px;letter-spacing:-1px}
+#rc .hd small{font:700 26px Inter;opacity:.75;margin-left:14px;letter-spacing:1px}
+.ln{position:absolute;left:44px;right:44px;height:84px;border-bottom:3px solid var(--line);font:600 42px/84px Inter;color:var(--ink);white-space:nowrap}
+.ln i{font-style:normal;color:var(--muted);margin-right:18px}
+.mk{position:relative;display:inline-block}
+.mk{background:linear-gradient(var(--y),var(--y)) no-repeat 0 80%/calc(var(--w,0)*100%) 55%;border-radius:6px;padding:0 4px;font-weight:800;color:var(--p)}
+.tip{position:absolute;padding:14px 24px;border-radius:18px;background:var(--ink);color:var(--paper);font:800 38px/1 Inter;white-space:nowrap}
+.tip:after{content:'';position:absolute;left:40px;top:-14px;width:28px;height:28px;background:var(--ink);transform:rotate(45deg)}
+.col{position:absolute;top:520px;width:400px;height:800px;border-radius:30px;box-sizing:border-box;padding:30px 30px}
+.col h4{margin:0 0 20px;font:800 30px/1.2 Inter;letter-spacing:2px;color:var(--muted)}
+#gl{left:60px;width:380px;background:var(--pl);overflow:hidden}
+#glbox{position:absolute;left:30px;right:30px;top:90px;bottom:30px;overflow:hidden}
+#gl .w{font:600 40px/72px Inter;color:var(--muted);white-space:nowrap}
+#hl{left:470px;width:450px;background:var(--paper);box-shadow:0 0 0 4px var(--p)}
+.jar{position:absolute;width:250px;height:290px}
+.jar .lid{position:absolute;left:30px;right:30px;top:0;height:46px;border-radius:12px;background:var(--p)}
+.jar .bd{position:absolute;left:0;right:0;top:40px;bottom:0;border-radius:40px 40px 34px 34px;background:var(--paper);box-shadow:inset 0 0 0 5px var(--p)}
+.jar .lb{position:absolute;left:22px;right:22px;top:110px;height:120px;border-radius:14px;background:var(--y);text-align:center;box-shadow:0 0 0 3px var(--yd)}
+.jar .lb b{display:block;font:800 40px/1 Inter;color:var(--p);margin-top:18px}
+.jar .lb span{display:block;font:700 24px/1.15 Inter;color:var(--ink);margin-top:10px;padding:0 6px}
+.pl{position:absolute;padding:12px 24px;border-radius:999px;background:var(--p);color:var(--paper);font:800 34px/1 Inter;white-space:nowrap}
+.tile{position:absolute;left:90px;width:900px;height:300px;border-radius:30px;background:var(--paper);box-shadow:0 0 0 4px var(--p);box-sizing:border-box;padding:34px 40px}
+.tile em{display:block;font:800 30px/1 Inter;font-style:normal;letter-spacing:2px;color:var(--muted)}
+.tile strong{display:block;margin-top:22px;font:800 56px/1.05 Inter;color:var(--ink);letter-spacing:-1px}
+.tile p{margin:20px 0 0;font:600 36px/1.2 Inter;color:var(--muted)}
+.tile p b{color:var(--p);background:var(--y);padding:0 8px;border-radius:8px}
+.shf{position:absolute;left:60px;width:880px;top:1010px;height:34px;border-radius:10px;background:var(--pd)}
+.sj{top:700px}
+.sj .lb{top:96px;height:150px}.sj .lb b{font-size:64px;margin-top:12px}.sj .lb span{font-size:27px}
+#mini{position:absolute;left:120px;top:1110px;width:560px;height:200px;border-radius:22px;background:var(--paper);box-shadow:0 0 0 4px var(--p);padding:24px 30px;box-sizing:border-box}
+#mini b{font:800 44px/1 Inter;color:var(--p)}#mini span{font:600 34px Inter;color:var(--muted)}#mini p{margin:18px 0 0;font:600 32px/1.2 Inter;color:var(--ink)}
+#say{position:absolute;left:120px;top:1110px;padding:28px 36px;border-radius:30px 30px 30px 8px;background:var(--p);color:var(--paper);font:800 44px/1.15 Inter;white-space:nowrap}
+#clock{position:absolute;left:330px;top:500px;width:420px;height:420px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 8px var(--p)}
+#clock .sw{position:absolute;inset:26px;border-radius:50%}
+#clock .n{position:absolute;inset:0;text-align:center;font:800 120px/420px Inter;color:var(--p);letter-spacing:-4px}
+.dk{position:absolute;top:1050px;width:380px;height:220px;border-radius:26px;box-sizing:border-box;padding:28px 30px}
+.dk em{display:block;font:800 26px/1 Inter;font-style:normal;letter-spacing:2px;opacity:.75}.dk b{display:block;margin-top:18px;font:800 44px/1.1 Inter}
+<!--HTML-->
+<div class="sc" id="s1">
+ <div class="ht" id="h1a" style="top:270px">İngiliscə ən yaxşı söz siyahısı</div>
+ <div class="ht" id="h1b" style="top:350px;color:var(--p)">sənin hobbindədir.</div>
+ <div id="rc"><div class="hd">Tomato soup <small>RECIPE</small></div>
+  <div class="ln" style="top:130px"><i>1</i>Chop the onion.</div>
+  <div class="ln" style="top:214px"><i>2</i>Add the tomatoes.</div>
+  <div class="ln" style="top:298px"><i>3</i>Let it <span class="mk" id="mk1">simmer</span> for ten minutes.</div>
+  <div class="ln" style="top:382px"><i>4</i>Season with salt.</div>
+  <div class="ln" style="top:466px;border:0"><i>5</i>Serve hot.</div>
+ </div>
+ <div class="tip" id="tip1" style="left:200px;top:1195px">simmer — zəif odda qaynatmaq</div>
+</div>
+<div class="sc" id="s2">
+ <div class="ht" id="h2" style="top:330px">Ümumi siyahı ↔ hobbin</div>
+ <div class="col" id="gl"><h4>ÜMUMİ SİYAHI</h4><div id="glbox"><div id="glw"></div></div></div>
+ <div class="col" id="hl"><h4 style="color:var(--p)">HOBBİN: MƏTBƏX</h4>
+  <div class="jar" id="j0" style="left:100px;top:90px;transform-origin:50% 0"><div class="lid"></div><div class="bd"></div><div class="lb"><b>simmer</b><span>zəif odda qaynatmaq</span></div></div>
+  <div class="jar" id="j1" style="left:100px;top:410px;transform-origin:50% 0"><div class="lid"></div><div class="bd"></div><div class="lb"><b>whisk</b><span>çalmaq</span></div></div>
+ </div>
+ <div class="pl" id="q0" style="left:330px;top:430px">gör</div><div class="pl" id="q1" style="left:460px;top:430px">eşit</div><div class="pl" id="q2" style="left:590px;top:430px">işlət</div>
+</div>
+<div class="sc" id="s3">
+ <div class="ht" style="top:330px">Hobbinə uyğun mətn aç</div>
+ <div class="tile" id="t0" style="top:520px"><em>YEMƏK BİŞİRMƏK → RESEPT</em><strong>Whisk the eggs…</strong><p><b>whisk</b> — çalmaq</p></div>
+ <div class="tile" id="t1" style="top:860px;width:830px"><em>FUTBOL → OYUN İCMALI</em><strong>A late equaliser…</strong><p><b>equaliser</b> — bərabərlik qolu</p></div>
+</div>
+<div class="sc" id="s4">
+ <div class="ht" id="h4" style="top:330px">3 addım</div>
+ <div class="jar sj" id="k0" style="left:90px"><div class="lid"></div><div class="bd"></div><div class="lb"><b>1</b><span>qısa mətn seç</span></div></div>
+ <div class="jar sj" id="k1" style="left:375px"><div class="lid"></div><div class="bd"></div><div class="lb"><b>2</b><span>10 söz + cümlə</span></div></div>
+ <div class="jar sj" id="k2" style="left:660px"><div class="lid"></div><div class="bd"></div><div class="lb"><b>3</b><span>hobbidə təkrar</span></div></div>
+ <div class="shf"></div>
+ <div class="pl" id="kt" style="left:90px;top:560px;background:var(--pl);color:var(--p);box-shadow:0 0 0 3px var(--p)">resept · icmal · təlimat</div>
+ <div id="mini"><b>whisk</b> <span>— çalmaq</span><p>Whisk the eggs with milk.</p></div>
+ <div id="say">“Chop the onion.”</div>
+</div>
+<div class="sc" id="s5">
+ <div class="ht" id="h5" style="top:330px">Həftədə 1 mətn · 15 dəqiqə</div>
+ <div id="clock"><div class="sw" id="sw"></div><div class="n">15′</div></div>
+ <div class="dk" id="d0" style="left:90px;background:var(--pl);color:var(--muted);box-shadow:0 0 0 3px var(--line)"><em>ƏSAS SÖZLƏR</em><b style="color:var(--muted)">ümumi</b></div>
+ <div class="dk" id="d1" style="left:520px;background:var(--p);color:var(--paper)"><em>AYRICA DƏST</em><b>Hobbi: mətbəx</b></div>
+</div>
+<div class="sc" id="prod">
+ <img class="shot" id="p1" src="__IMG:deck_dlg__" style="left:160px;top:520px;width:760px">
+ <img class="shot" id="p2" src="__IMG:prompt_panel__" style="left:190px;top:330px;width:700px">
+ <img class="shot" id="p3" src="__IMG:pv_top__" style="left:190px;top:260px;width:700px">
+ <img class="shot" id="p4" src="__IMG:pv_list__" style="left:230px;top:600px;width:620px">
+ <div class="hi" id="hi1"></div><div class="hi" id="hi3"></div>
+</div>
+<div class="sc" id="cls">
+ <div class="ht" style="top:300px">Sevdiyin işin</div>
+ <div class="ht" style="top:380px;color:var(--p)">öz lüğəti olsun.</div>
+ <div class="jar" style="left:90px;top:630px"><div class="lid"></div><div class="bd"></div><div class="lb"><b>simmer</b><span>zəif odda qaynatmaq</span></div></div>
+ <div class="jar" style="left:375px;top:630px"><div class="lid"></div><div class="bd"></div><div class="lb"><b>whisk</b><span>çalmaq</span></div></div>
+ <div class="jar" style="left:660px;top:630px"><div class="lid"></div><div class="bd"></div><div class="lb"><b>chop</b><span>doğramaq</span></div></div>
+ <div class="shf" style="top:920px"></div>
+</div>
+<!--JS-->
+const E={umumi:W('ümumi'),hobbinin:W('hobbinin'),gor:W('görürsən'),esit:W('eşidirsən'),islet:W('işlədirsən'),yemek:W('yemək',1),fut:W('futbolu'),uc:W('üç'),bir1:W('birinci'),ikinci:W('oradan')-.6,ucuncu:W('üçüncü'),deq:W('məsələn'),hefte:W('həftədə'),hob2:W('hobbin',1),vb:W('vocabox-da'),metn:W('mətnini'),gelen:W('gələn'),sev:W('sevdiyin',2)};
+const GL=['weather','airport','umbrella','museum','passport','station','ticket','luggage','hotel','tourist','weekend','holiday','manager','meeting'];
+$('glw').innerHTML=GL.map(w=>'<div class="w">'+w+'</div>').join('');
+function scenes(t){
+ const a=t<E.umumi;vis('s1',a,1-seg(t,E.umumi-.3,E.umumi));
+ if(a){$('rc').style.transform=`rotate(${lerp(-7,-1.5,eo(seg(t,0,.9)))}deg) translateY(${(1-eo(seg(t,0,.7)))*120}px)`;
+  $('mk1').style.setProperty('--w',eo(seg(t,.5,1.4)));pin('tip1',t,1.3);$('tip1').style.transform+=` translateY(${-6*Math.sin(t*3)}px)`;
+  vis('h1a',1);vis('h1b',1)}
+ const b=t>=E.umumi-.1&&t<E.yemek;vis('s2',b,fade(t,E.umumi-.1,E.yemek,.3,.25));
+ if(b){$('glw').style.transform=`translateY(${-(t-E.umumi)*60}px)`;$('gl').style.opacity=t>=E.hobbinin?.55:1;
+  pin('j0',t,E.hobbinin);$('j0').style.transform=`scale(${pop(t,E.hobbinin)}) rotate(${Math.sin((t-E.hobbinin)*6)*3*(1-seg(t,E.hobbinin,E.hobbinin+1.2))}deg)`;
+  pin('j1',t,E.hobbinin+.35);$('j1').style.transform=`scale(${pop(t,E.hobbinin+.35)})`;
+  pin('q0',t,E.gor);pin('q1',t,E.esit);pin('q2',t,E.islet)}
+ const c=t>=E.yemek-.05&&t<E.uc;vis('s3',c,fade(t,E.yemek-.05,E.uc,.3,.25));
+ if(c){pin('t0',t,E.yemek);up('t0',t,E.yemek,80);pin('t1',t,E.fut);up('t1',t,E.fut,80)}
+ const d=t>=E.uc-.05&&t<E.hefte;vis('s4',d,fade(t,E.uc-.05,E.hefte,.3,.25));
+ if(d){[E.bir1,E.ikinci,E.ucuncu].forEach((s,i)=>{const on=t>=s-.1;vis('k'+i,on);if(on){const x=seg(t,s-.1,s+.35);$('k'+i).style.transform=`translateY(${(1-eo(x))*-500}px) rotate(${Math.sin((t-s)*9)*4*(1-seg(t,s+.3,s+1.2))}deg)`}});
+  pin('kt',t,E.bir1+.5);vis('mini',t>=E.ikinci+.6&&t<E.ucuncu,eo(seg(t,E.ikinci+.6,E.ikinci+.9)));vis('say',t>=E.deq,eo(seg(t,E.deq,E.deq+.3)));up('say',t,E.deq,40)}
+ const e=t>=E.hefte-.05&&t<E.vb;vis('s5',e,fade(t,E.hefte-.05,E.vb,.3,.25));
+ if(e){const k=seg(t,E.hefte,E.hob2);$('sw').style.background=`conic-gradient(var(--y) ${k*360}deg, var(--pl) 0)`;
+  pin('d0',t,E.hob2);pin('d1',t,E.hob2+.5);$('d1').style.boxShadow=t>=E.hob2+.5?'0 0 0 6px var(--yd)':''}
+ const p=t>=E.vb&&t<E.sev;vis('prod',p,fade(t,E.vb,E.sev,.3,.25));
+ if(p){const ph=[[E.vb,E.metn],[E.metn,E.gelen-.25]];ph.forEach(([a,b],i)=>{const id='p'+(i+1);vis(id,t>=a-.1&&t<b+.15,eo(seg(t,a-.1,a+.2))*(1-seg(t,b-.05,b+.15)));up(id,t,a-.1,60)});
+  const g=t>=E.gelen-.1;vis('p3',g,eo(seg(t,E.gelen-.1,E.gelen+.2)));vis('p4',g,eo(seg(t,E.gelen+.1,E.gelen+.4)));up('p4',t,E.gelen+.1,60);
+  box('hi1',160,520,760,1062,30,320,1000,180,t>=E.vb+.4&&t<E.metn,E.vb+.4);box('hi3',190,260,700,1062,40,290,980,160,t>=E.gelen+.3,E.gelen+.3)}
+ const f=t>=E.sev&&t<CTA0;vis('cls',f,fade(t,E.sev,CTA0,.3,.25));
+}
+const SFX=()=>[[.05,'dl/whoosh.mp3',.16],[.5,'dl/pencil.mp3',.2],[1.3,'dl/pop.mp3',.16],[E.hobbinin,'dl/step.mp3',.2],[E.hobbinin+.35,'dl/step.mp3',.18],[E.gor,'dl/pop.mp3',.14],[E.esit,'dl/pop.mp3',.14],[E.islet,'dl/pop.mp3',.14],[E.yemek,'dl/whoosh.mp3',.14],[E.fut,'dl/whoosh.mp3',.14],[E.bir1+.2,'dl/step.mp3',.24],[E.ikinci+.2,'dl/step.mp3',.24],[E.ucuncu+.2,'dl/step.mp3',.24],[E.ikinci+.6,'dl/pencil.mp3',.18],[E.deq,'dl/pop.mp3',.16],[E.hefte,'dl/tick.mp3',.18],[E.hob2+.5,'dl/pop.mp3',.18],[E.vb,'dl/whoosh.mp3',.16],[E.vb+.4,'dl/click.mp3',.2],[E.metn,'dl/click.mp3',.2],[E.gelen+.3,'dl/click.mp3',.2],[E.sev,'dl/pop.mp3',.18]];

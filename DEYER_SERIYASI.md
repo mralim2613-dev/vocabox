@@ -125,9 +125,9 @@ F1 = hazır söz bazaları, F2 = Leitner qutuları, F3 = mətn → lüğət. "M�
 | 15 | Variant seçmək, yoxsa yazmaq? | Yeni sözdə variant, tanış sözdə yazmaq. | F2 (3 rejim) | ✅ **hazırdır (reklam/gun15/vocabox_gun15.mp4, 58,9 s; praktik: gündə 15 dəq = 5 variant + 10 yazaraq)** |
 | 16 | Oxuduğun məqalədən lüğət düzəlt | Bilmədiyin sözlər öz mətnindən gəlsə, yadda qalmağa səbəbi olur. | F3 | ✅ **hazırdır (reklam/gun16/vocabox_gun16.mp4, 57,7 s; praktik: 10 dəq, gündə 1 məqalə)** |
 | 17 | AI köməkçindən lüğəti necə istəmək lazımdır | Dəqiq istə: söz, məna, izah, format. | F3 (hazır prompt) | ✅ **hazırdır (reklam/gun17/vocabox_gun17.mp4, 64,2 s; praktik: 4 hissəli sorğu, 5 dəq)** |
-| 18 | Hobbin üçün lüğət düzəlt | Sevdiyin mövzunun sözləri daha tez lazım olur. | F3 | — |
-| 19 | Sahənə aid lüğət: IT, tibb, hüquq | Ümumi siyahı yox, işində işlədəcəyin sözlər. | F3 | — |
-| 20 | Tələbələr üçün: dərslikdəki mətn kartlara | Dərsin mətnini əvvəlcədən karta çevir. | F3 | — |
+| 18 | Hobbin üçün lüğət düzəlt | Sevdiyin mövzunun sözləri daha tez lazım olur. | F3 | ✅ **hazırdır (reklam/gun18/vocabox_gun18.mp4, 61,7 s; praktik: 3 addım, həftədə 1 mətn + 15 dəq; yeni dəst dialoqu)** |
+| 19 | Sahənə aid lüğət: IT, tibb, hüquq | Ümumi siyahı yox, işində işlədəcəyin sözlər. | F3 | ✅ **hazırdır (reklam/gun19/vocabox_gun19.mp4, 59,9 s; praktik: gündə 5 söz, 10 dəq; "Mövcud kartların mətnini də yenilə")** |
+| 20 | Tələbələr üçün: dərslikdəki mətn kartlara | Dərsin mətnini əvvəlcədən karta çevir. | F3 | ✅ **hazırdır (reklam/gun20/vocabox_gun20.mp4, 57,1 s; praktik: dərsdən 1 gün əvvəl 10 söz, axşam 10 dəq; hər dərsə ayrıca dəst)** |
 | 21 | Metroda 5 dəqiqə | Qısa boşluqlar təkrar üçün kifayətdir. | F2 (oflayn) | — |
 | 22 | Yatmazdan əvvəl 5 dəqiqəlik rutin | Günü bir qısa təkrarla bağla. | F2 | — |
 | 23 | Motivasiyanı itirməmək üçün 3 kiçik vərdiş | Kiçik və hər gün, böyük və bəzən olandan yaxşıdır. | F2 | — |
