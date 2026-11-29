@@ -1,0 +1,61 @@
+<!--CSS-->
+#stage{position:absolute;left:140px;top:520px;width:800px;height:760px;perspective:2400px}
+#card{position:absolute;inset:0;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:44px;background:var(--paper);box-shadow:0 0 0 4px var(--p),0 26px 60px rgba(32,78,64,.18);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center;box-sizing:border-box;padding-top:60px}
+#back{transform:rotateY(180deg)}
+.side{font:700 30px/1 Inter;color:var(--muted);letter-spacing:3px}
+.fw{margin-top:200px;font:800 120px/1 Inter;color:var(--ink);letter-spacing:-3px}
+#hint{margin-top:40px;font:600 40px/1 Inter;color:var(--muted)}
+#clut{position:absolute;left:60px;top:110px;padding:10px 22px;border-radius:14px;background:var(--pl);font:700 32px/1 Inter;color:var(--muted)}
+.bw{margin-top:40px;font:800 84px/1 Inter;color:var(--p)}
+.brow{margin:26px 50px 0;padding:22px 26px;border-radius:24px;text-align:left;font:700 40px/1.25 Inter;box-shadow:inset 0 0 0 3px var(--line);color:var(--ink)}
+.brow small{display:block;font:700 28px/1 Inter;color:var(--muted);margin-bottom:10px;letter-spacing:1px}
+.brow.e{box-shadow:inset 0 0 0 4px var(--badb);background:var(--bad);color:var(--red);border:none}
+#dur{position:absolute;left:620px;top:1210px;padding:16px 30px;border-radius:999px;background:var(--p);color:var(--paper);font:800 40px/1 Inter;z-index:5}
+#tagB{position:absolute;left:390px;top:1040px;padding:14px 26px;border-radius:999px;background:var(--y);box-shadow:0 0 0 3px var(--yd);color:var(--p);font:800 36px/1 Inter;z-index:5}
+#say{position:absolute;left:150px;top:1250px;padding:22px 40px;border-radius:40px 40px 40px 12px;background:var(--y);box-shadow:0 0 0 4px var(--yd);font:800 52px/1 Inter;color:var(--p);z-index:5}
+<!--HTML-->
+<div class="sc" id="main">
+ <div class="ht" id="tA" style="top:285px;font-size:60px">İngiliscə söz kartının arxasına</div>
+ <div class="ht" id="tB" style="top:360px;font-size:60px;color:var(--red)">yalnız tərcümə yazmaq azdır.</div>
+ <div class="ht" id="tC" style="top:330px;display:none"></div>
+ <div id="stage"><div id="card">
+  <div class="face" id="front"><div class="side">ÖN TƏRƏF</div><div class="fw">reliable</div><div id="hint">ipucu: e _ _ _ _ _ _ _</div><div id="clut">etibarlı?</div></div>
+  <div class="face" id="back"><div class="side">ARXA TƏRƏF</div><div class="bw">etibarlı</div>
+   <div class="brow" id="b1"><small>İZAH</small><span id="b1t">?</span></div>
+   <div class="brow" id="b2"><small>NÜMUNƏ</small><span id="b2t">?</span></div></div>
+ </div></div>
+ <div id="dur">✓ dürüst yoxlama</div><div id="tagB">başqa sözlərlə</div><div id="say">etibarlı!</div>
+</div>
+<div class="sc" id="prod">
+ <img class="shot" id="pF" src="__IMG:front__" style="left:230px;top:330px;width:620px">
+ <img class="shot" id="pB" src="__IMG:back__" style="left:250px;top:300px;width:580px">
+ <div class="hi" id="hiT"></div><div class="hi" id="hiD"></div>
+</div>
+<div class="sc" id="cls">
+ <div class="ht" style="top:330px">Yaxşı kart sual verir,</div>
+ <div class="ht" id="clB" style="top:410px;color:var(--p)">cavabı arxada saxlayır.</div>
+ <div style="position:absolute;left:240px;top:620px;width:600px;height:600px;border-radius:44px;background:var(--paper);box-shadow:0 0 0 4px var(--p);text-align:center"><div style="margin-top:150px;font:800 110px/1 Inter">reliable</div><div id="qm" style="margin-top:60px;font:800 140px/1 Inter;color:var(--yd)">?</div></div>
+</div>
+<!--JS-->
+const E={yal:W('yalnız',1),amma:W('amma'),ham:W('hamısı'),on1:W('ön',1),tek:W('tək'),on2:W('ön',2),az:W('az'),dur:W('dürüst'),arx:W('arxa',1),uc:W('üç'),ter3:W('tərcümə',3),izah1:W('izah',1),num:W('nümunə'),bas:W('başqa'),kart2:W('kartı',2),cav:W('cavabı',1),de:W('de'),
+ vb:W('vocabox',1),arx2:W('arxa',2),ter4:W('tərcümə',4),izah2:W('izah',2),yax:W('yaxşı'),sual:W('sual'),arxd:W('arxada')};
+const FL=[1.2,E.on1-.1,E.arx-.1,E.kart2-.1,E.de+.35];
+function scenes(t){
+ const mOn=t<E.vb;vis('main',mOn,1-seg(t,E.vb-.3,E.vb));
+ if(mOn){let k=0;FL.forEach(f=>k+=eio(seg(t,f,f+.5)));const ang=180*k;$('card').style.transform=`rotateY(${ang}deg) scale(${lerp(.85,1,eo(seg(t,0,.4)))})`;
+  const hk=t<E.amma;vis('tA',hk);vis('tB',hk);const tc=$('tC');vis('tC',!hk);
+  tc.textContent=t<E.on1?'Tərcümə — sözün hamısı deyil':t<E.arx?'Ön tərəf: yalnız söz':t<E.kart2?'Arxa tərəf: üç şey':'Çevirmədən əvvəl özün de';
+  const cl=t<E.az;vis('hint',cl&&t>=E.on1);vis('clut',cl&&t>=E.on1);
+  const full=t>=E.arx;$('b1').className='brow'+(t>=E.yal&&!full?' e':'');$('b2').className='brow'+(t>=E.yal&&!full?' e':'');
+  vis('b1',t<E.amma||t>=E.ham-.2||full);vis('b2',t<E.amma||t>=E.ham-.2||full);
+  $('b1t').textContent=full&&t>=E.izah1-.1?'can be trusted':'?';$('b2t').textContent=full&&t>=E.num-.1?'She is a reliable friend.':'?';
+  $('b1').style.boxShadow=t>=E.bas-.1&&t<E.kart2?'inset 0 0 0 6px var(--yd)':'';
+  pin('dur',t,E.dur-.1);if(t>=E.arx-.1)vis('dur',false);pin('tagB',t,E.bas-.1);if(t>=E.kart2)vis('tagB',false);pin('say',t,E.de-.15)}
+ const prOn=t>=E.vb&&t<E.yax;vis('prod',prOn,fade(t,E.vb,E.yax,.3,.25));
+ if(prOn){const sw=E.arx2-.1;vis('pF',t<sw+.25,1-seg(t,sw,sw+.25));up('pF',t,E.vb,80);vis('pB',t>=sw,eo(seg(t,sw,sw+.25)));
+  box('hiT',250,300,580,936,150,660,640,270,t>=E.ter4-.1,E.ter4-.1);box('hiD',250,300,580,936,50,960,836,180,t>=E.izah2-.1,E.izah2-.1)}
+ const cOn=t>=E.yax&&t<CTA0;vis('cls',cOn,fade(t,E.yax,CTA0,.3,.25));
+ if(cOn){vis('clB',t>=E.arxd-.3,eo(seg(t,E.arxd-.3,E.arxd)));$('qm').style.transform=`scale(${1+.12*Math.sin((t-E.yax)*5)})`}
+}
+const SFX=()=>FL.map(f=>[f,'dl/page.mp3',.22]).concat([[0.0,'dl/whoosh.mp3',.12],[E.yal,'dl/pop.mp3',.16],[E.az,'dl/whoosh.mp3',.14],[E.dur-.1,'dl/tick.mp3',.2],[E.ter3,'dl/pop.mp3',.14],[E.izah1-.1,'dl/pop.mp3',.16],[E.num-.1,'dl/pop.mp3',.16],[E.bas-.1,'dl/click.mp3',.18],[E.de-.15,'dl/pop.mp3',.18],[E.vb,'dl/whoosh.mp3',.16],[E.arx2-.1,'dl/page.mp3',.18],[E.ter4-.1,'dl/click.mp3',.2],[E.izah2-.1,'dl/click.mp3',.2]]);

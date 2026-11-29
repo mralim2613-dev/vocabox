@@ -1,0 +1,110 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+/*__BREND__*/
+html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif}
+.sc{position:absolute;inset:0;display:none}
+.ht{position:absolute;left:50px;right:50px;text-align:center;font:800 66px/1.1 Inter;letter-spacing:-2px}
+.shot{position:absolute;border-radius:28px;box-shadow:0 0 0 4px var(--p),0 22px 54px rgba(23,47,41,.22);display:none}
+.hi{position:absolute;border:7px solid var(--yd);border-radius:22px;box-sizing:border-box;display:none}
+#cta{display:none}
+#logoBox{position:absolute;left:440px;top:330px;width:200px;height:200px}
+#word{position:absolute;left:0;right:0;top:560px;text-align:center;font:800 120px/1 Inter;color:var(--p);letter-spacing:-3px}
+#bubble{position:absolute;left:150px;top:760px;width:780px;height:220px;background:var(--paper);border-radius:40px;box-sizing:border-box;font:800 96px/220px Inter;color:var(--ink);text-align:center;letter-spacing:-2px;box-shadow:0 0 0 4px var(--p)}
+#bubble:after{content:'';position:absolute;left:96px;bottom:-30px;width:56px;height:56px;background:var(--paper);transform:rotate(45deg);box-shadow:4px 4px 0 var(--p)}
+#caret2{display:inline-block;width:7px;height:80px;background:var(--p);vertical-align:-10px;margin-left:6px}
+#cap{position:absolute;left:40px;right:40px;top:1418px;text-align:center;font:800 64px/1.25 Inter;z-index:10;letter-spacing:-1px}
+#cap b{display:inline-block;padding:2px 14px;margin:0 2px;border-radius:14px;text-shadow:0 0 12px var(--bg),0 2px 0 var(--bg)}
+#cap b.on{background:var(--gr);color:var(--paper);text-shadow:none}
+#prog{position:absolute;left:0;bottom:0;height:10px;background:var(--p);z-index:11}
+#stage{position:absolute;left:140px;top:520px;width:800px;height:760px;perspective:2400px}
+#card{position:absolute;inset:0;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:44px;background:var(--paper);box-shadow:0 0 0 4px var(--p),0 26px 60px rgba(32,78,64,.18);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center;box-sizing:border-box;padding-top:60px}
+#back{transform:rotateY(180deg)}
+.side{font:700 30px/1 Inter;color:var(--muted);letter-spacing:3px}
+.fw{margin-top:200px;font:800 120px/1 Inter;color:var(--ink);letter-spacing:-3px}
+#hint{margin-top:40px;font:600 40px/1 Inter;color:var(--muted)}
+#clut{position:absolute;left:60px;top:110px;padding:10px 22px;border-radius:14px;background:var(--pl);font:700 32px/1 Inter;color:var(--muted)}
+.bw{margin-top:40px;font:800 84px/1 Inter;color:var(--p)}
+.brow{margin:26px 50px 0;padding:22px 26px;border-radius:24px;text-align:left;font:700 40px/1.25 Inter;box-shadow:inset 0 0 0 3px var(--line);color:var(--ink)}
+.brow small{display:block;font:700 28px/1 Inter;color:var(--muted);margin-bottom:10px;letter-spacing:1px}
+.brow.e{box-shadow:inset 0 0 0 4px var(--badb);background:var(--bad);color:var(--red);border:none}
+#dur{position:absolute;left:620px;top:1210px;padding:16px 30px;border-radius:999px;background:var(--p);color:var(--paper);font:800 40px/1 Inter;z-index:5}
+#tagB{position:absolute;left:390px;top:1040px;padding:14px 26px;border-radius:999px;background:var(--y);box-shadow:0 0 0 3px var(--yd);color:var(--p);font:800 36px/1 Inter;z-index:5}
+#say{position:absolute;left:150px;top:1250px;padding:22px 40px;border-radius:40px 40px 40px 12px;background:var(--y);box-shadow:0 0 0 4px var(--yd);font:800 52px/1 Inter;color:var(--p);z-index:5}
+</style></head><body>
+<div class="sc" id="main">
+ <div class="ht" id="tA" style="top:285px;font-size:60px">İngiliscə söz kartının arxasına</div>
+ <div class="ht" id="tB" style="top:360px;font-size:60px;color:var(--red)">yalnız tərcümə yazmaq azdır.</div>
+ <div class="ht" id="tC" style="top:330px;display:none"></div>
+ <div id="stage"><div id="card">
+  <div class="face" id="front"><div class="side">ÖN TƏRƏF</div><div class="fw">reliable</div><div id="hint">ipucu: e _ _ _ _ _ _ _</div><div id="clut">etibarlı?</div></div>
+  <div class="face" id="back"><div class="side">ARXA TƏRƏF</div><div class="bw">etibarlı</div>
+   <div class="brow" id="b1"><small>İZAH</small><span id="b1t">?</span></div>
+   <div class="brow" id="b2"><small>NÜMUNƏ</small><span id="b2t">?</span></div></div>
+ </div></div>
+ <div id="dur">✓ dürüst yoxlama</div><div id="tagB">başqa sözlərlə</div><div id="say">etibarlı!</div>
+</div>
+<div class="sc" id="prod">
+ <img class="shot" id="pF" src="__IMG:front__" style="left:230px;top:330px;width:620px">
+ <img class="shot" id="pB" src="__IMG:back__" style="left:250px;top:300px;width:580px">
+ <div class="hi" id="hiT"></div><div class="hi" id="hiD"></div>
+</div>
+<div class="sc" id="cls">
+ <div class="ht" style="top:330px">Yaxşı kart sual verir,</div>
+ <div class="ht" id="clB" style="top:410px;color:var(--p)">cavabı arxada saxlayır.</div>
+ <div style="position:absolute;left:240px;top:620px;width:600px;height:600px;border-radius:44px;background:var(--paper);box-shadow:0 0 0 4px var(--p);text-align:center"><div style="margin-top:150px;font:800 110px/1 Inter">reliable</div><div id="qm" style="margin-top:60px;font:800 140px/1 Inter;color:var(--yd)">?</div></div>
+</div>
+<div class="sc" id="cta"><div id="logoBox">__LOGO__</div><div id="word">Vocabox</div><div id="bubble"><span id="typed"></span><i id="caret2"></i></div></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+const WORDS=__WORDS__,OFF=0.4,LEAD=2/30;
+const TT=Math.ceil((WORDS.at(-1).end+OFF+2)*30)/30;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-(1-x)**3,eio=x=>x<.5?4*x**3:1-(-2*x+2)**3/2;
+const norm=s=>s.toLowerCase().replace(/[.,?!:;“”"«»]/g,'');
+function Wd(w,n=1){let c=0;for(const x of WORDS)if(norm(x.text)===w&&++c===n)return x;throw Error('söz yoxdur: '+w+' '+n)}
+const W=(w,n)=>Wd(w,n).start+OFF-LEAD, WE=(w,n)=>Wd(w,n).end+OFF;
+const $=id=>document.getElementById(id);
+const vis=(id,on,op)=>{const e=$(id);e.style.display=on?'block':'none';if(on&&op!==undefined)e.style.opacity=op;return on};
+const pop=(t,a)=>t<a?0:(t<a+.14?lerp(1.3,1,(t-a)/.14):1);
+const fade=(t,a,b,fi=.3,fo=.3)=>eo(seg(t,a,a+fi))*(1-seg(t,b-fo,b));
+const up=(id,t,a,d=60)=>{$(id).style.transform=`translateY(${(1-eo(seg(t,a,a+.35)))*d}px)`};
+const pin=(id,t,a)=>{const on=t>=a;vis(id,on,eo(seg(t,a,a+.25)));if(on)$(id).style.transform=`scale(${pop(t,a)})`;return on};
+const typed=(s,t,a,b)=>s.slice(0,Math.round(s.length*seg(t,a,b)));
+// real ekran üzərində çərçivə: img sol/üst/en (px), şəklin eni (px), çərçivə şəkil pikselində
+const box=(id,ix,iy,iw,nat,x,y,w,h,on,a)=>{const e=$(id),s=iw/nat;vis(id,on);e.style.left=(ix+x*s)+'px';e.style.top=(iy+y*s)+'px';e.style.width=(w*s)+'px';e.style.height=(h*s)+'px';e.style.transform=`scale(${pop(t0,a)})`};
+let t0=0;
+const CH=[];{let c=[];const L=a=>a.reduce((s,i)=>s+WORDS[i].text.length+1,0);
+ WORDS.forEach((w,i)=>{if(c.length&&L(c)+w.text.length>24){CH.push(c);c=[]}c.push(i);if(c.length===3||/[.,?!:]$/.test(w.text)||i===WORDS.length-1){CH.push(c);c=[]}})}
+function caption(t){const el=$('cap');let k=-1;CH.forEach((c,j)=>{if(t>=WORDS[c[0]].start+OFF-.02)k=j});
+ if(k<0)return el.innerHTML='';const last=WORDS[CH[k].at(-1)],nx=CH[k+1];
+ if(t>last.end+OFF+.6&&(!nx||t<WORDS[nx[0]].start+OFF-.02))return el.innerHTML='';
+ const h=CH[k].map(i=>{const w=WORDS[i];return `<b${t>=w.start+OFF&&t<w.end+OFF?' class="on"':''}>${w.text}</b>`}).join('');if(el.innerHTML!==h)el.innerHTML=h}
+const E={yal:W('yalnız',1),amma:W('amma'),ham:W('hamısı'),on1:W('ön',1),tek:W('tək'),on2:W('ön',2),az:W('az'),dur:W('dürüst'),arx:W('arxa',1),uc:W('üç'),ter3:W('tərcümə',3),izah1:W('izah',1),num:W('nümunə'),bas:W('başqa'),kart2:W('kartı',2),cav:W('cavabı',1),de:W('de'),
+ vb:W('vocabox',1),arx2:W('arxa',2),ter4:W('tərcümə',4),izah2:W('izah',2),yax:W('yaxşı'),sual:W('sual'),arxd:W('arxada')};
+const FL=[1.2,E.on1-.1,E.arx-.1,E.kart2-.1,E.de+.35];
+function scenes(t){
+ const mOn=t<E.vb;vis('main',mOn,1-seg(t,E.vb-.3,E.vb));
+ if(mOn){let k=0;FL.forEach(f=>k+=eio(seg(t,f,f+.5)));const ang=180*k;$('card').style.transform=`rotateY(${ang}deg) scale(${lerp(.85,1,eo(seg(t,0,.4)))})`;
+  const hk=t<E.amma;vis('tA',hk);vis('tB',hk);const tc=$('tC');vis('tC',!hk);
+  tc.textContent=t<E.on1?'Tərcümə — sözün hamısı deyil':t<E.arx?'Ön tərəf: yalnız söz':t<E.kart2?'Arxa tərəf: üç şey':'Çevirmədən əvvəl özün de';
+  const cl=t<E.az;vis('hint',cl&&t>=E.on1);vis('clut',cl&&t>=E.on1);
+  const full=t>=E.arx;$('b1').className='brow'+(t>=E.yal&&!full?' e':'');$('b2').className='brow'+(t>=E.yal&&!full?' e':'');
+  vis('b1',t<E.amma||t>=E.ham-.2||full);vis('b2',t<E.amma||t>=E.ham-.2||full);
+  $('b1t').textContent=full&&t>=E.izah1-.1?'can be trusted':'?';$('b2t').textContent=full&&t>=E.num-.1?'She is a reliable friend.':'?';
+  $('b1').style.boxShadow=t>=E.bas-.1&&t<E.kart2?'inset 0 0 0 6px var(--yd)':'';
+  pin('dur',t,E.dur-.1);if(t>=E.arx-.1)vis('dur',false);pin('tagB',t,E.bas-.1);if(t>=E.kart2)vis('tagB',false);pin('say',t,E.de-.15)}
+ const prOn=t>=E.vb&&t<E.yax;vis('prod',prOn,fade(t,E.vb,E.yax,.3,.25));
+ if(prOn){const sw=E.arx2-.1;vis('pF',t<sw+.25,1-seg(t,sw,sw+.25));up('pF',t,E.vb,80);vis('pB',t>=sw,eo(seg(t,sw,sw+.25)));
+  box('hiT',250,300,580,936,150,660,640,270,t>=E.ter4-.1,E.ter4-.1);box('hiD',250,300,580,936,50,960,836,180,t>=E.izah2-.1,E.izah2-.1)}
+ const cOn=t>=E.yax&&t<CTA0;vis('cls',cOn,fade(t,E.yax,CTA0,.3,.25));
+ if(cOn){vis('clB',t>=E.arxd-.3,eo(seg(t,E.arxd-.3,E.arxd)));$('qm').style.transform=`scale(${1+.12*Math.sin((t-E.yax)*5)})`}
+}
+const SFX=()=>FL.map(f=>[f,'dl/page.mp3',.22]).concat([[0.0,'dl/whoosh.mp3',.12],[E.yal,'dl/pop.mp3',.16],[E.az,'dl/whoosh.mp3',.14],[E.dur-.1,'dl/tick.mp3',.2],[E.ter3,'dl/pop.mp3',.14],[E.izah1-.1,'dl/pop.mp3',.16],[E.num-.1,'dl/pop.mp3',.16],[E.bas-.1,'dl/click.mp3',.18],[E.de-.15,'dl/pop.mp3',.18],[E.vb,'dl/whoosh.mp3',.16],[E.arx2-.1,'dl/page.mp3',.18],[E.ter4-.1,'dl/click.mp3',.2],[E.izah2-.1,'dl/click.mp3',.2]]);
+const CTA0=W('ətraflı'),VX=W('vocabox',Math.max(1,WORDS.filter(w=>norm(w.text)==='vocabox').length)),VXE=VX+LEAD+(WORDS.filter(w=>norm(w.text)==='vocabox').at(-1).end-WORDS.filter(w=>norm(w.text)==='vocabox').at(-1).start);
+function render(t){t0=t;caption(t);$('prog').style.width=(1080*(1-4**-cl(t/TT))/(1-1/4))+'px';scenes(t);
+ const inC=t>=CTA0;vis('cta',inC,eo(seg(t,CTA0,CTA0+.45)));
+ if(inC){$('typed').textContent='Vocabox'.slice(0,Math.round(7*seg(t,VX,VXE)));$('caret2').style.opacity=(Math.floor(t*2.4)%2)?1:.2;
+  $('logoBox').style.transform=`scale(${lerp(.8,1,eo(seg(t,CTA0,CTA0+.5)))})`}}
+window.render=render;window.E=E;window.TT=TT;window.SFXL=SFX().concat([[VX,'dl/type.mp3',.14]]);
+</script></body></html>

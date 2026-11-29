@@ -1,7 +1,7 @@
 # Vocabox — Claude üçün davam təlimatı
 
 > Bu fayl hər yeni sessiyada avtomatik oxunur. İstifadəçi Azərbaycan dilində yazır — **Azərbaycan dilində cavab ver.**
-> Son yenilənmə: 2026-11-28. İş branch-ı: `ccr-af0c972d-epacv7`.
+> Son yenilənmə: 2026-11-29. İş branch-ı: `ccr-af0c972d-epacv7`.
 
 **Növbəti iş: DEYER_SERIYASI.md-dəki 26 videoluq seriya. Statusu 'hazırdır' olmayan ilk gündən davam et.** Məzmun/skript həmin sənəddən, texniki və vizual istehsal bu fayldan (bölmə 6) və `reklam/video-sablon/LAYIHE_VIDEO_TELIMATI.md`-dən. Qovluq: `reklam/gunNN/`, mp4: `reklam/gunNN/vocabox_gunNN.mp4`.
 
@@ -55,9 +55,15 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 | 06 | gun06 | Bildiyin sözü təkrarlamaq vaxt itkisidir (F2 yaddaş səviyyəsi) | brend palitrası; vaxt zolağı + "1′" jetonlar + ÇƏTİNLƏR/TANIŞLAR səbətləri; Inter; "Key to the City" |
 | 07 | gun07 | Çətin sözlərə daha çox vaxt ayır (F2 Zəiflər) — **ilk problem-yönümlü video** (P4 danışanda ilişmək + P1/P3) | brend palitrası; danışıq balonlarında boşluqlar + "İlişdiyim sözlər" dəftəri; nəqli hook (müşahidə) + kontrast; Inter; "Matter of Time" |
 | 08 | gun08 | Səhv etmək niyə faydalıdır (F2 bir qutu geri) — P1 ("bacarmıram") + P4 | brend palitrası; real "quiet/quite" səhvi + SİQNAL kartı + diaqonal 6 pilləli pilləkən (−1 pillə, sonra tullanaraq yuxarı); nəqli kontrast hook; Inter; "Backwards Walk" |
+| 09 | gun09 | Söz dəftəri niyə yarımçıq qalır (F1 hazır kartlar) — P2/P3 | brend palitrası; spiral dəftər + qırmızı əlfəcin + fırlanan təkrar halqası, "arxiv → məşq"; Inter; "Heart & Soul" (akustik gitara) |
+| 10 | gun10 | Söz siyahısı yığmağa vaxt itirmə (F1 A1 filtri) — P2/P3 | sonsuz sürüşən siyahı + vərəqlər + 5 laym kafeldən cümlə; Inter; "Last Minute Study" (lo-fi) |
+| 11 | gun11 | A1–C2 nə deməkdir? (F1 dil səviyyəsi) — P2 | 6 xanalı səviyyə xətkeşi + sürgü + tanış/yeni zolaqları; Inter; "Observatory" (elektron) |
+| 12 | gun12 | Sözü cümlə içində öyrən (F1 kartın nümunə cümlə xanası) — P4 | cümlə relsi + boşluğa oturan "afford" kafeli; Inter; "Luxe" (solo piano) |
+| 13 | gun13 | Kartın ön/arxa tərəfi (F1 kart: tərcümə + ingiliscə izah) — P4/P1 | böyük 3D çevrilən kart "reliable/etibarlı"; Inter; "Up to Us" (funk) |
+| 14 | gun14 | "Gündə neçə söz?" sualı səhvdir (F2 "Bu gün məşq edilən") — P3 | odometr sayğacları yeni ↔ təkrar + həftə dairələri; Inter; "Happy 4 U" (şən akustik) |
 
 ## 5. Açıq məsələlər / növbəti addımlar
-- **Növbəti video:** DEYER_SERIYASI.md Gün 09 (Söz dəftəri niyə yarımçıq qalır, F1). Skript AUDITORIYA_PROBLEMLERI.md-dən başlayır (P2/P3), hook nəqli (tip 1/2/5), 3 kanal + dil konteksti (nişansız); rənglər brend.css. Gün 08 real ekran skripti: `reklam/video-sablon/deyer/cap/sehv_bir_qutu_geri.cjs`.
+- **Növbəti video:** DEYER_SERIYASI.md Gün 15 (Variant seçmək, yoxsa yazmaq? F2 3 rejim). Skript AUDITORIYA_PROBLEMLERI.md-dən başlayır, hook nəqli (tip 1/2/5), 3 kanal + dil konteksti (nişansız); rənglər brend.css. Gün 09-dan istehsal aləti: `reklam/video-sablon/deyer/ortaq.py` (parts.html → reel.src.html → reel.html) + `render.sh` (kadrlar + effekt siyahısı + qarışıq + yoxlama). Qeyd: ingilis dəstində nümunə cümlə yoxdur (0/2970), izah isə hamısında var; tezlik sırası yalnız rus dəstindədir.
 - **Gün 01–03 brend palitrasından kənardır** — istifadəçi istəsə səs krediti xərcləmədən yenidən rənglənə bilər. (Köhnə plandakı 7/8-ci gün sualı artıq aktual deyil.)
 - **video03:** ingiliscə ifadələri Azərbaycan səsi oxuyur — aksent riski. Təklif: ingiliscə hissələri ingilisdilli səslə yaradıb calamaq. Cavab gözlənilir.
 - video02: pleyer saatı saniyədə ~10 s irəliləyir (kiçik qüsur, istəsə düzəldilə bilər, səs krediti tələb etmir).

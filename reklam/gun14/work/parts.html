@@ -1,0 +1,81 @@
+<!--CSS-->
+.ctr{position:absolute;border-radius:40px;background:var(--paper);box-shadow:0 0 0 4px var(--p),0 20px 48px rgba(32,78,64,.15);text-align:center;box-sizing:border-box;padding-top:36px}
+.ctr b{display:block;font:700 40px/1 Inter;color:var(--muted);letter-spacing:1px}
+.odo{display:inline-flex;margin-top:24px;gap:10px}
+.dg{width:110px;height:150px;border-radius:20px;background:var(--pl);overflow:hidden;position:relative}
+.dg div{position:absolute;left:0;right:0;font:800 120px/150px Inter;color:var(--p)}
+.chip{position:absolute;padding:12px 24px;border-radius:18px;background:var(--y);box-shadow:0 0 0 3px var(--yd);font:800 38px/1 Inter;color:var(--p);white-space:nowrap}
+.col{position:absolute;top:560px;width:360px;height:700px;border-radius:30px;background:var(--paper);box-shadow:0 0 0 3px var(--line)}
+.col h4{margin:28px 0 0;text-align:center;font:800 46px/1 Inter;color:var(--p)}
+#track{position:absolute;left:100px;top:900px;width:880px;height:12px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--line) 0 30px,transparent 30px 50px)}
+#trackA{position:absolute;left:0;top:0;height:12px;width:120px;border-radius:6px;background:var(--p)}
+#flag{position:absolute;left:60px;top:740px;padding:16px 28px;border-radius:999px;background:var(--p);color:var(--paper);font:800 42px/1 Inter}
+#flag2{position:absolute;right:100px;top:950px;font:800 42px/1 Inter;color:var(--muted)}
+.day{position:absolute;top:760px;width:112px;height:112px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px var(--line);font:800 30px/112px Inter;text-align:center;color:var(--muted)}
+.day.on{background:var(--p);color:var(--paper);box-shadow:0 0 0 4px var(--p)}
+#q{position:absolute;left:680px;top:1100px;width:300px;padding:18px 0;border-radius:40px 40px 12px 40px;background:var(--bad);box-shadow:0 0 0 3px var(--badb);color:var(--red);font:800 40px/1 Inter;text-align:center}
+<!--HTML-->
+<div class="sc" id="hook">
+ <div class="ht" id="tA" style="top:285px;font-size:60px">İngiliscə söz öyrənəndə</div>
+ <div class="ht" id="tB" style="top:360px;font-size:60px;color:var(--red)">yalnız yeni sözləri sayırıq.</div>
+ <div class="ctr" id="cNew" style="left:240px;top:520px;width:600px;height:300px"><b>YENİ SÖZ</b><div class="odo" id="oN"></div></div>
+ <div id="pile"></div>
+</div>
+<div class="sc" id="dayS">
+ <div class="ht" style="top:330px">Yeni söz sayğacı</div>
+ <div class="col" id="d0" style="left:150px"><h4>bu gün +10</h4><div class="chip" style="position:relative;display:block;width:fit-content;margin:22px auto 0">abandon</div><div class="chip" style="position:relative;display:block;width:fit-content;margin:22px auto 0">remind</div><div class="chip" style="position:relative;display:block;width:fit-content;margin:22px auto 0">manage</div><div class="chip" style="position:relative;display:block;width:fit-content;margin:22px auto 0">suggest</div><div class="chip" style="position:relative;display:block;width:fit-content;margin:22px auto 0">achieve</div></div><div class="col" id="d1" style="left:570px"><h4>sabah +10</h4><div class="chip" style="position:relative;display:block;width:fit-content;margin:22px auto 0">borrow</div><div class="chip" style="position:relative;display:block;width:fit-content;margin:22px auto 0">improve</div><div class="chip" style="position:relative;display:block;width:fit-content;margin:22px auto 0">arrange</div><div class="chip" style="position:relative;display:block;width:fit-content;margin:22px auto 0">avoid</div><div class="chip" style="position:relative;display:block;width:fit-content;margin:22px auto 0">aware</div></div>
+</div>
+<div class="sc" id="trkS">
+ <div class="ht" style="top:330px">Yeni söz = başlanğıc</div>
+ <div id="flag">başlanğıc</div><div id="track"><div id="trackA"></div></div><div id="flag2">…</div>
+</div>
+<div class="sc" id="stkS">
+ <div class="ht" style="top:330px">Siyahı böyüyür…</div>
+ <div id="stk"></div><div id="q">yadına düşmür?</div>
+</div>
+<div class="sc" id="repS">
+ <div class="ht" id="rT" style="top:330px">Bunu say: təkrar</div>
+ <div class="ctr" id="cRep" style="left:240px;top:500px;width:600px;height:300px"><b>TƏKRAR</b><div class="odo" id="oR"></div></div>
+ <div id="week"></div>
+ <div class="chip" id="k0" style="left:150px;top:1120px">dünənki sözlər</div><div class="chip" id="k1" style="left:520px;top:1120px">keçən həftə · çətin</div>
+</div>
+<div class="sc" id="prod">
+ <img class="shot" id="pT" src="__IMG:today__" style="left:250px;top:340px;width:580px">
+ <img class="shot" id="pR" src="__IMG:result__" style="left:290px;top:740px;width:500px">
+ <div class="hi" id="hiT"></div><div class="hi" id="hiR"></div>
+</div>
+<div class="sc" id="cls">
+ <div class="ht" style="top:330px">Neçə yeni yox —</div>
+ <div class="ht" id="clB" style="top:410px;color:var(--p)">neçə təkrar.</div>
+ <div class="ctr" style="left:110px;top:640px;width:380px;height:300px;box-shadow:0 0 0 3px var(--line)"><b>YENİ</b><div style="margin-top:30px;font:800 120px/1 Inter;color:var(--muted)">3</div></div>
+ <div class="ctr" id="cBig" style="left:540px;top:600px;width:430px;height:380px"><b>TƏKRAR</b><div style="margin-top:40px;font:800 160px/1 Inter;color:var(--p)">24</div></div>
+</div>
+<!--JS-->
+const E={yeni1:W('yeni',1),say:W('sayırıq'),bu:W('bu',1),sab:W('sabah'),amma:W('amma',1),bas:W('başlanğıcı'),olc:W('ölçür'),tek1:W('təkrar',1),siy:W('siyahı'),boy:W('böyüyür'),dan:W('danışanda'),dus:W('düşmür'),ona:W('ona'),say2:W('say'),nec:W('neçə',1),tek2:W('təkrar',2),
+ yeni3:W('yeni',3),her:W('hər'),dun:W('dünənki'),kec:W('keçən'),cet:W('çətin'),sayl:W('sayılır'),vb:W('vocabox-da'),ekr:W('ekranında'),sayi:W('sayı'),tekri:W('təkrarı'),vac:W('vacib'),tekd:W('təkrardır')};
+const WS=['abandon','remind','manage','suggest','achieve','borrow','improve','arrange','avoid','aware','appear','attempt'];
+const odo=(id,n,dig=2)=>{const s=String(Math.floor(n)).padStart(dig,'0');const f=n-Math.floor(n);$(id).innerHTML=[...s].map((c,i)=>{const last=i===dig-1;const nx=(+c+1)%10;const y=last?-f*150:0;return `<div class="dg"><div style="top:${y}px">${c}</div><div style="top:${y+150}px">${nx}</div></div>`}).join('')};
+$('pile').innerHTML=WS.map((w,i)=>`<div class="chip" id="w${i}" style="left:${150+(i%3)*260}px;top:${880+Math.floor(i/3)*95}px">${w}</div>`).join('');
+const DN=['B.e','Ç.a','Ç','C.a','C','Ş','B'];$('week').innerHTML=DN.map((d,i)=>`<div class="day" id="dy${i}" style="left:${120+i*122}px;top:880px">${d}</div>`).join('');
+$('stk').innerHTML=Array.from({length:14},(_,i)=>`<div class="chip" id="s${i}" style="left:${400+(i%2)*70}px;top:${1250-i*48}px">${WS[i%WS.length]}</div>`).join('');
+function scenes(t){
+ const hOn=t<E.bu;vis('hook',hOn,1-seg(t,E.bu-.3,E.bu));
+ if(hOn){odo('oN',Math.min(12,lerp(0,12,seg(t,.1,E.say+.4))));WS.forEach((w,i)=>{const a=.1+i*(E.say+.3)/12;vis('w'+i,t>=a);$('w'+i).style.transform=`translateY(${(1-eo(seg(t,a,a+.3)))*-200}px)`;$('w'+i).style.opacity=eo(seg(t,a,a+.2))})}
+ const dOn=t>=E.bu-.05&&t<E.amma;vis('dayS',dOn,fade(t,E.bu-.05,E.amma,.3,.25));
+ if(dOn){pin('d0',t,E.bu);pin('d1',t,E.sab-.1)}
+ const kOn=t>=E.amma-.05&&t<E.tek1;vis('trkS',kOn,fade(t,E.amma-.05,E.tek1,.3,.25));
+ if(kOn){pin('flag',t,E.bas-.1);vis('flag2',t>=E.olc,1)}
+ const sOn=t>=E.tek1-.05&&t<E.ona;vis('stkS',sOn,fade(t,E.tek1-.05,E.ona,.3,.25));
+ if(sOn){for(let i=0;i<14;i++){const a=E.siy+i*.07;vis('s'+i,t>=a);$('s'+i).style.transform=`translateY(${(1-eo(seg(t,a,a+.25)))*-120}px)`;$('s'+i).style.opacity=t>=E.dan&&i<8?lerp(1,.3,seg(t,E.dan,E.dan+.6)):1}pin('q',t,E.dus-.1)}
+ const rOn=t>=E.ona-.05&&t<E.vb;vis('repS',rOn,fade(t,E.ona-.05,E.vb,.3,.25));
+ if(rOn){pin('cRep',t,E.say2-.2);let n=lerp(0,14,eio(seg(t,E.nec,E.tek2+.8)));n+=lerp(0,10,eio(seg(t,E.kec,E.sayl+.4)));odo('oR',n);
+  vis('week',t>=E.yeni3-.1,eo(seg(t,E.yeni3-.1,E.yeni3+.2)));DN.forEach((d,i)=>$('dy'+i).className='day'+(t>=E.her-.1+i*.12?' on':''));
+  if(t>=E.dun-.1)vis('week',false);
+  [['k0',E.dun-.1],['k1',E.kec-.1]].forEach(([id,a])=>{vis(id,t>=a);const x=eio(seg(t,a+.4,a+1));$(id).style.transform=`translate(${x*(380-(id==='k0'?150:520))}px,${-x*520}px) scale(${1-x*.6})`;$(id).style.opacity=1-seg(t,a+.85,a+1)})}
+ const prOn=t>=E.vb&&t<E.vac;vis('prod',prOn,fade(t,E.vb,E.vac,.3,.25));
+ if(prOn){vis('pT',true,1);up('pT',t,E.vb,60);box('hiT',250,340,580,519,0,0,519,276,t>=E.sayi-.1,E.sayi-.1);
+  vis('pR',t>=E.ekr,eo(seg(t,E.ekr,E.ekr+.3)));up('pR',t,E.ekr,60);box('hiR',290,740,500,936,250,150,436,380,t>=E.tekri-.1,E.tekri-.1)}
+ const cOn=t>=E.vac&&t<CTA0;vis('cls',cOn,fade(t,E.vac,CTA0,.3,.25));
+ if(cOn){vis('clB',t>=E.tekd-.1,eo(seg(t,E.tekd-.1,E.tekd+.2)));$('cBig').style.transform=`scale(${pop(t,E.tekd-.1)||1})`}
+}
+const SFX=()=>WS.map((w,i)=>[.1+i*(E.say+.3)/12,'dl/click.mp3',.1]).concat([[E.bu,'dl/pop.mp3',.18],[E.sab-.1,'dl/pop.mp3',.18],[E.bas-.1,'dl/pop.mp3',.18],[E.siy,'dl/whoosh.mp3',.14],[E.dus-.1,'dl/step.mp3',.18],[E.say2-.2,'dl/pop.mp3',.18],[E.nec,'dl/type.mp3',.14],[E.her,'dl/tick.mp3',.18],[E.dun+.3,'dl/whoosh.mp3',.14],[E.kec+.3,'dl/whoosh.mp3',.14],[E.vb,'dl/whoosh.mp3',.16],[E.sayi-.1,'dl/click.mp3',.2],[E.tekri-.1,'dl/click.mp3',.2],[E.tekd-.1,'dl/pop.mp3',.2]]);

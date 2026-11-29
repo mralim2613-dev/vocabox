@@ -175,6 +175,12 @@ Hər `Video.tsx`-də `useFontlar()` çağır (render şriftlər yüklənənə q�
 | 8 | Dəyər seriyası Gün 06 · EN · F2 (yaddaş səviyyəsi) | `reklam/gun06/vocabox_gun06.mp4` | 636 (1 variant) | Brend palitrası, vaxt zolağı + jetonlar + iki səbət, Inter, "Key to the City". İmza: jetonların çətinlərə uçması. |
 | 9 | Dəyər seriyası Gün 07 · EN · F2 (Zəiflər) | `reklam/gun07/vocabox_gun07.mp4` | 702 (1 variant) | Problem-yönümlü (danışanda ilişmək), danışıq balonlarında boşluqlar + dəftər, nəqli hook, Inter, "Matter of Time". İmza: üç söhbətdə eyni boşluq + "yenə". |
 | 10 | Dəyər seriyası Gün 08 · EN · F2 (bir qutu geri) | `reklam/gun08/vocabox_gun08.mp4` | 627 (1 variant) | Problem-yönümlü (P1 "bacarmıram" + P4), "quiet/quite" səhvi + SİQNAL kartı + diaqonal pilləkən, nəqli kontrast hook, Inter, "Backwards Walk". İmza: "quite" çipinin bir pillə enib yenə yuxarı tullanması. |
+| 11 | Dəyər seriyası Gün 09 · EN | `reklam/gun09/vocabox_gun09.mp4` | 655 (1 variant) | Söz dəftəri niyə yarımçıq qalır (F1 hazır kartlar) — P2/P3; brend palitrası; spiral dəftər + qırmızı əlfəcin + fırlanan təkrar halqası, "arxiv → məşq"; Inter; "Heart & Soul" (akustik gitara) |
+| 12 | Dəyər seriyası Gün 10 · EN | `reklam/gun10/vocabox_gun10.mp4` | 650 (1 variant) | Söz siyahısı yığmağa vaxt itirmə (F1 A1 filtri) — P2/P3; sonsuz sürüşən siyahı + vərəqlər + 5 laym kafeldən cümlə; Inter; "Last Minute Study" (lo-fi) |
+| 13 | Dəyər seriyası Gün 11 · EN | `reklam/gun11/vocabox_gun11.mp4` | 667 (1 variant) | A1–C2 nə deməkdir? (F1 dil səviyyəsi) — P2; 6 xanalı səviyyə xətkeşi + sürgü + tanış/yeni zolaqları; Inter; "Observatory" (elektron) |
+| 14 | Dəyər seriyası Gün 12 · EN | `reklam/gun12/vocabox_gun12.mp4` | 627 (1 variant) | Sözü cümlə içində öyrən (F1 kartın nümunə cümlə xanası) — P4; cümlə relsi + boşluğa oturan "afford" kafeli; Inter; "Luxe" (solo piano) |
+| 15 | Dəyər seriyası Gün 13 · EN | `reklam/gun13/vocabox_gun13.mp4` | 628 (1 variant) | Kartın ön/arxa tərəfi (F1 kart: tərcümə + ingiliscə izah) — P4/P1; böyük 3D çevrilən kart "reliable/etibarlı"; Inter; "Up to Us" (funk) |
+| 16 | Dəyər seriyası Gün 14 · EN | `reklam/gun14/vocabox_gun14.mp4` | 615 (1 variant) | "Gündə neçə söz?" sualı səhvdir (F2 "Bu gün məşq edilən") — P3; odometr sayğacları yeni ↔ təkrar + həftə dairələri; Inter; "Happy 4 U" (şən akustik) |
 
 **Növbəti video:** yuxarıdakılardan ən azı 3 oxda fərqlən (şrift, palitra, kadraj, imza öğə, zaman). Eyni şrift və imza öğə ardıcıl iki videoda təkrar olunmasın.
 

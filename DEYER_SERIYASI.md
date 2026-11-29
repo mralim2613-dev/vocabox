@@ -115,12 +115,12 @@ F1 = hazır söz bazaları, F2 = Leitner qutuları, F3 = mətn → lüğət. "M�
 | 06 | Bildiyin sözü təkrarlamaq vaxt itkisidir | Vaxtını bildiklərinə yox, çətinlərə ver. | F2 (Mənimsənilmiş 6) | ✅ **hazırdır (reklam/gun06/vocabox_gun06.mp4, 40,1 s)** |
 | 07 | Çətin sözlərə daha çox vaxt ayır | Zəif sözləri ayrıca məşq et. | F2 (Zəiflər 1–2) | ✅ **hazırdır (reklam/gun07/vocabox_gun07.mp4, 45,2 s; problem: danışanda ilişmək)** |
 | 08 | Səhv etmək niyə faydalıdır | Səhv, sözü yenidən qarşına gətirən siqnaldır. | F2 (bir qutu geri) | ✅ **hazırdır (reklam/gun08/vocabox_gun08.mp4, 40,1 s; problem: "dil öyrənə bilmirəm" + səhvdən qaçmaq)** |
-| 09 | Söz dəftəri niyə yarımçıq qalır | Siyahı yığmaq öyrənmək deyil, təkrar sistemi lazımdır. | F1 | — |
-| 10 | Söz siyahısı yığmağa vaxt itirmə | Ən çox işlənən sözlərdən başla. | F1 (tezlik sırası) | — |
-| 11 | A1–C2 nə deməkdir? | Öz səviyyəndəki sözlərlə başla. | F1 (CEFR filtri) | — |
-| 12 | Sözü tək yox, cümlə içində öyrən | Söz cümlədə daha aydın olur, öz cümləni qur. | F1 (nümunə cümləli kart) | — |
-| 13 | Kartın ön tərəfinə nə, arxasına nə yazmalı | Önə söz, arxaya məna + izah. | F1 (kart) | — |
-| 14 | "Gündə neçə söz?" sualı səhvdir | Ölç: neçə yeni yox, neçə təkrar. | F2 (Bu gün məşq edilən) | — |
+| 09 | Söz dəftəri niyə yarımçıq qalır | Siyahı yığmaq öyrənmək deyil, təkrar sistemi lazımdır. | F1 | ✅ **hazırdır (reklam/gun09/vocabox_gun09.mp4, 41,8 s; problem: dəftər arxivə çevrilir)** |
+| 10 | Söz siyahısı yığmağa vaxt itirmə | Ən çox işlənən sözlərdən başla. | F1 (tezlik sırası) | ✅ **hazırdır (reklam/gun10/vocabox_gun10.mp4, 42,4 s; problem: siyahı yığmaq; ingilis A1 bucağı)** |
+| 11 | A1–C2 nə deməkdir? | Öz səviyyəndəki sözlərlə başla. | F1 (CEFR filtri) | ✅ **hazırdır (reklam/gun11/vocabox_gun11.mp4, 42,5 s; problem: haradan başlayım)** |
+| 12 | Sözü tək yox, cümlə içində öyrən | Söz cümlədə daha aydın olur, öz cümləni qur. | F1 (nümunə cümləli kart) | ✅ **hazırdır (reklam/gun12/vocabox_gun12.mp4, 39,0 s; problem: danışanda işlədə bilməmək; öz nümunə cümlən)** |
+| 13 | Kartın ön tərəfinə nə, arxasına nə yazmalı | Önə söz, arxaya məna + izah. | F1 (kart) | ✅ **hazırdır (reklam/gun13/vocabox_gun13.mp4, 41,4 s; problem: yalnız tərcümə)** |
+| 14 | "Gündə neçə söz?" sualı səhvdir | Ölç: neçə yeni yox, neçə təkrar. | F2 (Bu gün məşq edilən) | ✅ **hazırdır (reklam/gun14/vocabox_gun14.mp4, 39,4 s; problem: yalnız yeni sözü saymaq)** |
 | 15 | Variant seçmək, yoxsa yazmaq? | Yeni sözdə variant, tanış sözdə yazmaq. | F2 (3 rejim) | — |
 | 16 | Oxuduğun məqalədən lüğət düzəlt | Bilmədiyin sözlər öz mətnindən gəlsə, yadda qalmağa səbəbi olur. | F3 | — |
 | 17 | AI köməkçindən lüğəti necə istəmək lazımdır | Dəqiq istə: söz, məna, izah, format. | F3 (hazır prompt) | — |

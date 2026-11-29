@@ -1,0 +1,73 @@
+<!--CSS-->
+#tile{position:absolute;width:300px;height:120px;margin-left:-150px;border-radius:26px;background:var(--y);box-shadow:0 0 0 5px var(--yd),0 16px 34px rgba(32,78,64,.2);font:800 64px/120px Inter;text-align:center;color:var(--p);z-index:3}
+#tileT{position:absolute;left:0;right:0;top:640px;text-align:center;font:600 40px/1 Inter;color:var(--muted)}
+#q{position:absolute;width:80px;height:80px;border-radius:50%;background:var(--red);color:var(--paper);font:800 54px/80px Inter;text-align:center;z-index:4}
+#rail{position:absolute;left:60px;right:60px;top:900px;height:150px;border-radius:30px;background:var(--paper);box-shadow:0 0 0 3px var(--line);font:800 52px/150px Inter;text-align:center;white-space:nowrap}
+#rail .nb{border-radius:10px;padding:0 6px}
+#gap{display:inline-block;width:300px;height:110px;vertical-align:middle;border-radius:22px;border:5px dashed var(--muted);box-sizing:border-box;margin:0 8px}
+.st{position:absolute;left:90px;width:900px;border-radius:32px;background:var(--paper);box-shadow:0 0 0 3px var(--line);padding:30px 40px;box-sizing:border-box}
+.st b{display:block;font:800 44px/1 Inter;color:var(--p)}.st div{margin-top:22px;font:700 46px/1.25 Inter;color:var(--ink)}
+.st u{text-decoration:none;background:var(--y);border-radius:8px;padding:0 6px}
+.pill{position:absolute;top:640px;width:250px;height:120px;border-radius:60px;background:var(--p);color:var(--paper);font:800 56px/120px Inter;text-align:center}
+#own{position:absolute;left:90px;width:900px;top:860px;text-align:center;font:800 56px/1.3 Inter}
+#own u{text-decoration:none;background:var(--y);border-radius:8px;padding:0 6px}
+#miss{display:inline-block;width:40px;border-bottom:8px solid var(--red);height:46px;vertical-align:-4px}
+#badge{position:absolute;left:220px;top:1060px;width:640px;text-align:center;padding:20px 0;border-radius:999px;background:var(--pl);box-shadow:0 0 0 3px var(--okb);font:800 40px/1 Inter;color:var(--p)}
+.cl{position:absolute;padding:12px 26px;border-radius:999px;font:800 36px/1 Inter}
+<!--HTML-->
+<div class="sc" id="hook">
+ <div class="ht" id="hA" style="top:285px;font-size:60px">İngiliscə sözü tək əzbərləmək</div>
+ <div class="ht" id="hB" style="top:360px;font-size:60px;color:var(--red)">onu işlətmək demək deyil.</div>
+ <div class="ht" id="hC" style="top:330px;display:none">Söz təkbaşına yaşamır</div>
+ <div id="tileT">maddi imkanı çatmaq</div>
+ <div id="rail"><span class="nb" id="n1">I can't</span><span id="gap"></span><span class="nb" id="n2">a new phone.</span></div>
+ <div id="tile">afford</div><div id="q">?</div>
+</div>
+<div class="sc" id="stepS">
+ <div class="st" id="st1" style="top:520px"><b>1 · nümunə cümlə oxu</b><div>I can't <u>afford</u> a new phone right now.</div></div>
+ <div class="st" id="st2" style="top:790px"><b>2 · öz cümləni qur</b><div id="ownT"></div></div>
+ <div class="pill" id="p0" style="left:105px;top:1100px">qısa</div><div class="pill" id="p1" style="left:415px;top:1100px">sadə</div><div class="pill" id="p2" style="left:725px;top:1100px;background:var(--y);color:var(--p);box-shadow:0 0 0 4px var(--yd)">sənin</div>
+</div>
+<div class="sc" id="errS">
+ <div class="ht" style="top:330px">Səhv olsa da…</div>
+ <div id="own">I can't <u>afford</u><span id="miss"></span>taxi every day.</div>
+ <div id="badge">söz artıq sənin cümləndədir</div>
+</div>
+<div class="sc" id="prod">
+ <img class="shot" id="pE" src="__IMG:editor_c__" style="left:180px;top:330px;width:720px">
+ <div class="hi" id="hiE"></div>
+ <img class="shot" id="pB" src="__IMG:back__" style="left:220px;top:310px;width:640px">
+ <div class="hi" id="hiB"></div>
+</div>
+<div class="sc" id="cls">
+ <div class="ht" id="cA" style="top:330px">Tək: tanış.</div>
+ <div class="ht" id="cB" style="top:410px;color:var(--p)">Cümlədə: sənin.</div>
+ <div id="rail2" style="position:absolute;left:60px;right:60px;top:900px;height:150px;border-radius:30px;background:var(--paper);box-shadow:0 0 0 4px var(--p);font:800 52px/150px Inter;text-align:center;white-space:nowrap">I can't <span id="gap2" style="display:inline-block;width:300px;height:110px;vertical-align:middle;border-radius:22px;border:5px dashed var(--muted);box-sizing:border-box;margin:0 8px"></span> a new phone.</div>
+ <div id="tile2" style="position:absolute;width:300px;height:120px;margin-left:-150px;border-radius:26px;background:var(--y);box-shadow:0 0 0 5px var(--yd);font:800 64px/120px Inter;text-align:center;color:var(--p)">afford</div>
+</div>
+<!--JS-->
+const E={bil:W('bilmirsən'),cun:W('çünki'),yan:W('yanında'),cum:W('cümlədə',1),yer:W('yerdə'),his:W('hissəsidir'),ona:W('ona'),num:W('nümunə',1),hey:W('həyatından'),qur:W('qur'),qisa:W('qısa'),sade:W('sadə'),sen:W('sənin',1),sehv:W('səhv'),yas:W('yaşayır'),
+ vb:W('vocabox-da'),xana:W('xanası'),yaz:W('yazırsan'),mesq:W('məşqdə'),icin:W('içində'),soz4:W('söz',4),tan:W('tanışdır'),cum2:W('cümlədə',2)};
+function gapXY(gid){const g=$(gid).getBoundingClientRect();return [g.left+g.width/2,g.top+g.height/2-60]}
+function scenes(t){
+ const hOn=t<E.ona;vis('hook',hOn,1-seg(t,E.ona-.3,E.ona));
+ if(hOn){const sw=t>=E.cun;vis('hA',!sw);vis('hB',!sw);vis('hC',sw,eo(seg(t,E.cun,E.cun+.25)));
+  vis('tileT',t<E.cun,1);
+  const [gx,gy]=gapXY('gap');const fx=540,fy=500+Math.sin(t*3)*14;const k=eio(seg(t,E.his-.1,E.his+.35));
+  const tl=$('tile');tl.style.left=lerp(fx,gx,k)+'px';tl.style.top=lerp(fy,gy,k)+'px';tl.style.transform=`scale(${t<.3?eo(seg(t,0,.3)):1})`;
+  const tryOn=t>=E.bil-.2&&t<E.cun;vis('q',tryOn);if(tryOn){$('q').style.left=(fx+120)+'px';$('q').style.top=(fy-50)+'px';$('q').style.transform=`scale(${pop(t,E.bil-.2)})`}
+  $('gap').style.opacity=t<E.his?((Math.floor(t*2.4)%2)?1:.4):0;$('gap').style.borderColor=t>=E.yer-.1?'var(--yd)':'';
+  ['n1','n2'].forEach(n=>$(n).style.background=t>=E.yan-.1?'var(--pl)':'');$('rail').style.boxShadow=t>=E.his?'0 0 0 5px var(--p)':''}
+ const sOn=t>=E.ona-.05&&t<E.sehv;vis('stepS',sOn,fade(t,E.ona-.05,E.sehv,.3,.25));
+ if(sOn){pin('st1',t,E.ona+.1);pin('st2',t,E.hey-.3);$('ownT').innerHTML=typed("I can't afford a taxi every day.",t,E.hey,E.qur+.5).replace('afford','<u>afford</u>');
+  pin('p0',t,E.qisa-.1);pin('p1',t,E.sade-.1);pin('p2',t,E.sen-.1)}
+ const eOn=t>=E.sehv-.05&&t<E.vb;vis('errS',eOn,fade(t,E.sehv-.05,E.vb,.3,.25));
+ if(eOn){$('miss').style.opacity=(Math.floor(t*2.4)%2)?1:.4;pin('badge',t,E.yas-.4)}
+ const prOn=t>=E.vb&&t<E.soz4;vis('prod',prOn,fade(t,E.vb,E.soz4,.3,.25));
+ if(prOn){vis('pE',t<E.mesq+.2,1-seg(t,E.mesq-.1,E.mesq+.2));up('pE',t,E.vb,80);box('hiE',180,330,720,900,0,650,900,320,t>=E.xana-.1&&t<E.mesq,E.xana-.1);
+  vis('pB',t>=E.mesq-.1,eo(seg(t,E.mesq-.1,E.mesq+.2)));box('hiB',220,310,640,936,50,960,836,100,t>=E.icin-.2,E.icin-.2)}
+ const cOn=t>=E.soz4&&t<CTA0;vis('cls',cOn,fade(t,E.soz4,CTA0,.3,.25));
+ if(cOn){vis('cB',t>=E.cum2-.1,eo(seg(t,E.cum2-.1,E.cum2+.2)));const [gx,gy]=gapXY('gap2');const k=eio(seg(t,E.cum2-.1,E.cum2+.3));
+  $('tile2').style.left=lerp(540,gx,k)+'px';$('tile2').style.top=lerp(620,gy,k)+'px';$('gap2').style.opacity=k<1?1:0}
+}
+const SFX=()=>[[0.05,'dl/pop.mp3',.14],[E.bil-.2,'dl/pop.mp3',.16],[E.yan,'dl/click.mp3',.14],[E.his-.1,'dl/whoosh.mp3',.14],[E.his+.3,'dl/step.mp3',.24],[E.num-.1,'dl/page.mp3',.18],[E.hey,'dl/type.mp3',.16],[E.qisa-.1,'dl/pop.mp3',.16],[E.sade-.1,'dl/pop.mp3',.16],[E.sen-.1,'dl/pop.mp3',.18],[E.yas-.4,'dl/tick.mp3',.2],[E.vb,'dl/whoosh.mp3',.16],[E.xana-.1,'dl/click.mp3',.2],[E.mesq,'dl/whoosh.mp3',.14],[E.icin-.2,'dl/click.mp3',.2],[E.cum2+.25,'dl/step.mp3',.24]];
