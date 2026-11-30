@@ -1,0 +1,94 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="ortak.css">
+<style>
+/* Sancaqlanacaq tanıtım karuseli: 1080x1350 (Instagram 4:5). TikTok-da "Foto" postu kimi də yüklənə bilər. */
+.kadr{width:1080px;height:1350px;padding:110px 96px 96px;display:flex;flex-direction:column}
+.ust{display:flex;justify-content:space-between;align-items:center;font-family:Barlow;font-weight:600;font-size:34px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.ust b{color:var(--lime);font-weight:800}
+h1{font-family:Fraunces;font-weight:900;font-size:124px;line-height:1.02;letter-spacing:-.02em;margin-top:70px}
+h1 em{font-style:normal;color:var(--lime)}
+h2{font-family:Fraunces;font-weight:700;font-size:84px;line-height:1.05;letter-spacing:-.015em;margin-top:56px}
+p.alt{font-size:44px;line-height:1.4;color:rgba(255,255,255,.82);margin-top:36px;max-width:860px}
+.dib{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:32px;color:rgba(255,255,255,.6)}
+.logo{display:flex;align-items:center;gap:20px;font-family:Fraunces;font-weight:700;font-size:44px;color:#fff}
+.logo svg{width:68px;height:68px}
+.ox{font-family:Barlow;font-weight:800;font-size:40px;color:var(--lime);letter-spacing:.06em}
+/* dil sətirləri */
+.dil{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid rgba(255,255,255,.14);padding:34px 0}
+.dil:last-of-type{border-bottom:2px solid rgba(255,255,255,.14)}
+.dil span{font-size:48px;font-weight:600}
+.dil b{font-family:Barlow;font-weight:800;font-size:88px;color:var(--lime);letter-spacing:.01em}
+.dil small{display:block;font-size:28px;font-weight:400;color:rgba(255,255,255,.6);margin-top:6px}
+/* qutular */
+.qutular{display:flex;gap:18px;align-items:flex-end;height:330px;margin-top:70px}
+.q{flex:1;border-radius:18px;background:rgba(226,245,158,.18);border:3px solid rgba(226,245,158,.5);position:relative;display:flex;justify-content:center;padding-top:18px;font-family:Barlow;font-weight:800;font-size:52px;color:var(--lime)}
+.q.yeni{background:var(--lime);color:var(--y2)}
+.q.yeni::before{content:"yeni kart";position:absolute;top:-62px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:Plex;font-weight:600;font-size:28px;color:var(--lime);letter-spacing:0}
+.qayda{display:grid;grid-template-columns:auto 1fr;gap:22px 30px;margin-top:64px;font-size:40px;line-height:1.3;align-items:center}
+.qayda .n{font-family:Barlow;font-weight:800;font-size:56px;color:var(--lime);text-align:center;min-width:110px;border-radius:16px;padding:6px 14px;background:rgba(226,245,158,.12)}
+.qayda .n.g{color:#fff;background:rgba(255,255,255,.1)}
+/* addımlar */
+ol{list-style:none;margin-top:60px;counter-reset:a}
+ol li{counter-increment:a;display:flex;gap:34px;align-items:flex-start;font-size:46px;line-height:1.3;padding:36px 0;border-top:2px solid rgba(255,255,255,.12)}
+ol li::before{content:counter(a);flex:none;width:76px;height:76px;border-radius:50%;background:var(--lime);color:var(--y2);display:grid;place-items:center;font-family:Barlow;font-weight:800;font-size:46px}
+.qeyd{margin-top:44px;font-size:36px;line-height:1.4;color:rgba(255,255,255,.65);border-left:6px solid var(--lime2);padding-left:26px}
+.cta{margin-top:80px;display:inline-flex;align-self:flex-start;align-items:center;gap:24px;background:var(--lime);color:var(--y2);font-weight:700;font-size:50px;padding:34px 52px;border-radius:999px}
+.xus{display:flex;gap:18px;flex-wrap:wrap;margin-top:60px}
+.xus span{border:2px solid rgba(255,255,255,.25);border-radius:999px;padding:16px 30px;font-size:32px;color:rgba(255,255,255,.85)}
+</style>
+<template id="logo"><svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="13" fill="#12332a"/><rect x=".75" y=".75" width="46.5" height="46.5" rx="12.25" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/><rect x="13" y="10" width="20" height="14" rx="3.5" transform="rotate(-9 13 10)" fill="#fff" fill-opacity=".18"/><rect x="16" y="11" width="20" height="14" rx="3.5" transform="rotate(7 16 11)" fill="#fff" fill-opacity=".32"/><path d="M13 18.5L24 33.5L35 18.5" stroke="#e2f59e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 19.5L24 28.5L30.5 19.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="14" r="2.5" fill="#e2f59e"/></svg></template>
+
+<div class="kadr" id="1-ortuk">
+  <div class="ust"><span>Vocabox</span><b>1 / 5</b></div>
+  <h1>Sözü öyrənirsən.<br>Sonra <em>unudursan.</em></h1>
+  <p class="alt">Vocabox üç şeyə söykənir: hazır söz bazaları, Leitner qutuları və öz mətnindən lüğət.</p>
+  <div class="dib"><div class="logo" data-logo>Vocabox</div><span class="ox">SÜRÜŞDÜR →</span></div>
+</div>
+
+<div class="kadr" id="2-soz-bazalari">
+  <div class="ust"><span>01 · Hazır söz bazaları</span><b>2 / 5</b></div>
+  <h2>Sıfırdan söz yığmırsan. Kartlar hazırdır.</h2>
+  <div style="margin-top:70px">
+    <div class="dil"><span>İngilis dili<small>CEFR səviyyələri ilə</small></span><b>2 500+</b></div>
+    <div class="dil"><span>Rus dili<small>tezlik sırası ilə</small></span><b>5 000+</b></div>
+    <div class="dil"><span>Alman dili<small>A1–B1 səviyyələri ilə</small></span><b>3 000+</b></div>
+  </div>
+  <div class="dib"><div class="logo" data-logo>Vocabox</div><span class="ox">→</span></div>
+</div>
+
+<div class="kadr" id="3-leitner">
+  <div class="ust"><span>02 · Leitner qutuları</span><b>3 / 5</b></div>
+  <h2>Bildiyin söz irəli gedir. Çətin söz geri qayıdır.</h2>
+  <div class="qutular">
+    <div class="q" style="height:40%">1</div><div class="q" style="height:50%">2</div><div class="q yeni" style="height:60%">3</div>
+    <div class="q" style="height:70%">4</div><div class="q" style="height:85%">5</div><div class="q" style="height:100%">6</div>
+  </div>
+  <div class="qayda">
+    <span class="n">+1</span><span>Düz cavab: kart bir qutu irəli.</span>
+    <span class="n g">−1</span><span>Səhv cavab: kart bir qutu geri, tezliklə yenə qarşına çıxır.</span>
+  </div>
+  <div class="dib"><div class="logo" data-logo>Vocabox</div><span class="ox">→</span></div>
+</div>
+
+<div class="kadr" id="4-metn-luget">
+  <div class="ust"><span>03 · Mətn → lüğət</span><b>4 / 5</b></div>
+  <h2>Oxuduğun mətndən öz kartlarını düzəlt.</h2>
+  <ol>
+    <li>Vocabox-dakı hazır promptu kopyala.</li>
+    <li>Promptu və mətnini öz AI köməkçinə göndər.</li>
+    <li>Cavabı Vocabox-a yapışdır, önbaxışa bax, dəstə əlavə et.</li>
+  </ol>
+  <p class="qeyd">AI tətbiqin içində deyil, istədiyin xidməti özün seçirsən. JSON, CSV və TSV faylı da qəbul olunur.</p>
+  <div class="dib"><div class="logo" data-logo>Vocabox</div><span class="ox">→</span></div>
+</div>
+
+<div class="kadr" id="5-cta">
+  <div class="ust"><span>Vocabox</span><b>5 / 5</b></div>
+  <h1 style="font-size:104px">Lüğətin bir yerdə, təkrarın <em>qaydasında.</em></h1>
+  <div class="xus"><span>3 məşq rejimi</span><span>6 yaddaş qutusu</span><span>Oflayn məşq</span><span>Reklamsız</span></div>
+  <span class="cta">Tətbiqə bax: link bioda</span>
+  <div class="dib"><div class="logo" data-logo>Vocabox</div><span>İngilis · Rus · Alman</span></div>
+</div>
+<script>
+const t=document.getElementById('logo').innerHTML;
+document.querySelectorAll('[data-logo]').forEach(e=>e.insertAdjacentHTML('afterbegin',t));
+</script>
