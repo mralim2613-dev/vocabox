@@ -1,0 +1,13 @@
+Hook demo — lisenziyalar
+Səs: ElevenLabs, "Abbas - Engaging Delivery" (IVMbfLv3KqUc4qDj6Yif), eleven_v4, hər hook üçün tək take.
+Səs effektləri (Epidemic Sound):
+ pop 5c5c3085 Cartoon, Pop, Small Lid
+ stamp d530c5b9 Office Supplies, Rubber Stamp, Document 01
+ card 3952fb9f Games, Misc, Playing Card, Slide On Table
+ click 7fbe5f46 Mechanical, Click, Button, Small, Plastic 05
+ tick 925d9fa2 Mechanical, Click, Tick, Slow, Loopable, Clocks 02
+ scribble f3ac2d96 Objects, Writing, Pencil, Scribble Out On Paper
+ chime fa5cf124 Musical, Chime, Twinkle, Wood, Positive, Short 02
+ type 0a6c168c Computers, Keyboard & Mouse, Keyboard, Small, Bluetooth, Typing, Short, Key Presses 01
+Şrift: Inter (SIL OFL 1.1), alt-dəst.
+Tətbiq ekranları: real Vocabox veb versiyası (əvvəlki videoların img/ qovluqlarından).
