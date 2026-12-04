@@ -2,6 +2,7 @@
 
 > Bu faylı növbəti AI agentə (Claude Code: kompüter, veb və ya telefon/bulud sessiyası) ver.
 > Bütün yollar repo kökünə nisbətəndir. Video iş qovluğu: `reklam/`, Remotion layihəsi: `reklam/remotion/`.
+> **2026-12-04:** Hook (0–3 s), təhlükəsiz zona (x 96–888, y 288–1248), giriş/çıxış, qatlar, −14 LUFS və QA üçün üstün qayda `reklam/video-sablon/HOOK_SISTEMI.md`-dir. Bu fayldakı Remotion axını köhnədir (video01–06 HTML şablonu ilə hazırlanıb); burada hook barədə fərqli rəqəm görsən, `HOOK_SISTEMI.md` keçərlidir.
 > Sistem həm Windows-da, həm Linux (bulud) mühitində işləyəcək şəkildə qurulub: açıq şriftlər repodadır,
 > skriptlər Node-dadır, brauzer lazım deyil.
 

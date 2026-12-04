@@ -126,7 +126,7 @@ Aşağıdakı 6 iddia və onların bütün formaları, sinonimləri, tərcüməl
 - Dil: Azərbaycan dili. Sadə, qısa, birbaşa.
 - Hədəf kitlə və prioritet: **1) ingilis dili (ən böyük kütlə, reklam büdcəsinin və variantların çoxu buraya), 2) rus dili, 3) alman dili.** İspan dili reklam edilmir.
 - Barnum tipli hook-larda yalnız geniş yayılmış, zərərsiz öyrənmə hisslərindən (təkrar başlamaq, unutmaq, yarımçıq qalmaq) istifadə et. Elmi və ya psixoloji iddia, faiz və "sənin beynin belədir" tipli ifadə yazma.
-- Hook ilk 2 saniyədə problem və ya fayda göstərməlidir. Problem real olmalıdır (söz unutmaq, söz siyahısı yığmağın çətinliyi), uydurma rəqəmlə dəstəklənməməlidir.
+- Hook **0-cı kadrda** (≤10 sözlük başlıq) problem və ya fayda göstərməlidir; sübut 3 saniyəyə qədər açılır. Problem real olmalıdır (söz unutmaq, söz siyahısı yığmağın çətinliyi), uydurma rəqəmlə dəstəklənməməlidir. Hookun forması və animasiyası: `reklam/video-sablon/HOOK_SISTEMI.md`.
 - Hər reklam variantı üçün qısa qeyd əlavə et: **hansı funksiyalara əsaslanır** (1/2/3).
 - Video ssenarisində göstərilən ekranlar **real tətbiq ekranları** olmalıdır (Bölmə 2-dəki cədvəl).
 

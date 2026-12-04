@@ -178,7 +178,7 @@ Kod yazmadan önce her satıra tek soruyu sor: **Bu cümle söylenirken ekranda 
 3. **Sahneler nesneyle bağlansın.** Kamera nesnenin içine girer, nesne başka şeye dönüşür, sayfa çevirme gibi hazır geçişler olmaz.
 4. **Karakterler oynasın.** Yürür, eğilir, eşyayı eliyle tutar, yüzü cümleyle değişir. Kart gibi ekranda kaymaz.
 5. **Az yazı.** Dev yazı yalnız ilk cümlede ve derste. Etiket işini bitirince gider.
-6. **Durmak serbest.** Önemli anda bir iki saniye neredeyse hiçbir şey oynamasın. Tam donuk an 3 saniyeyi geçmesin yeter.
+6. **Tutuş var, donukluk yok.** Vuruştan sonra 15-20 kare tut (okunsun); ince idle hareket (Ken Burns 1→1,08, nefes) sürsün. Tam donuk an 2 saniyeyi geçmesin (Vocabox: `reklam/video-sablon/HOOK_SISTEMI.md`).
 
 **Beğendiğin videoyu kopyalama.** Masal videosunda oduncuyu çıkarıp yerine başka hayvan koymak işe yaramaz. O videoyu iyi yapan balta değil, anlatımı ve animasyon işçiliğidir. Kalıp yerine işçiliği al: nasıl başlıyor, nerede duruyor, kamera nasıl süzülüyor?
 
@@ -287,7 +287,7 @@ npx remotion render src/ilk-video/index.ts Video cikti/ilk-video.mp4 --concurren
 
 - Kağıt dokusu, gren, vinyet gibi ince katmanlar düz çizimi canlandırır. Ama görüntüyü soldurmasın.
 - Çizgi kalınlığı, renk paleti ve karakter ölçüsü bütün videoda aynı kalsın.
-- Altyazı en az 50 piksel, üstten ve alttan güvenli alanda (yaklaşık y 230 ile 1560 arası). Hiçbir şey yazının altından geçip okunmasını zorlaştırmasın.
+- Altyazı en az 36 piksel (Vocabox: 56), güvenli alanda: x 96-888, y 288-1248 (üst 288, alt 672, sol 96, sağ 192 px hariç). Hiçbir şey yazının altından geçip okunmasını zorlaştırmasın.
 
 **Bilgisayarı yorma:** Remotion kareleri tarayıcıda çizer, belleği hızlı doldurur. Aynı anda tek render al, `--concurrency=2` yeterli. Aynı anda en çok 3 video üzerinde çalış.
 
@@ -303,7 +303,8 @@ ffmpeg -i video.mp4 -vf "fps=48/SURE,scale=240:-2,tile=8x6" -frames:v 1 pano.jpg
 
 **Şunlara bak:**
 
-- [ ] İlk kare dolu mu, ilk 2 saniyede ilk cümle okunuyor mu?
+- [ ] 0. kare kapak gibi mi: kanca başlığı (≤10 kelime) hazır ve sessizken anlaşılıyor mu? İlk hareket 15. kareden önce mi?
+- [ ] Ekranda teknik etiket (BPM, FPS, kare, HOOK, SCENE) yok mu?
 - [ ] Son kare dolu mu, video ortada kesilmiyor mu?
 - [ ] Hikâye baştan sona anlaşılıyor mu? Sesi kapatıp panoyu oku.
 - [ ] Yazılar kırpılıyor mu, altyazı bir şeyin üstüne biniyor mu?

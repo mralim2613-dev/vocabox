@@ -5,6 +5,8 @@ description: Claude ile motion graphics, kinetik tipografi, harita animasyonu, e
 
 # Motion Yönetmeni
 
+> **Vocabox notu (2026-12-04):** Kanca (ilk 0–3 sn), güvenli alan, giriş/çıkış süresi, durgunluk, katmanlar, LUFS ve yayın öncesi QA için üstün kural `reklam/video-sablon/HOOK_SISTEMI.md`'dir (kaynak: `reklam/sistem/viral-animation-hooks/SKILL.md`). Çelişkide o geçerlidir; aşağıdaki ilgili maddeler ona göre güncellendi.
+
 Claude'a "güzel bir animasyon yap" dediğinde çoğu zaman aynı videoyu alırsın: koyu zemin, mor parıltı, aşağıdan kayan başlık, ortalanmış kartlar. Sebep yeteneksizlik değil, kararsızlık. Sen seçmediğin her şeyi (font, renk, eğri, düzen) model istatistiksel ortalamadan seçer. Bu skill o kararları sana geri verir.
 
 Temel cümle: **Klişe, bir kararın yokluğudur.**
@@ -81,9 +83,10 @@ Kart, sonraki videoda "geçen sefer ne yapmıştım" sorusunun cevabıdır. Seri
 Hareketin üç meşru işi var: dikkat yönlendirmek, ilişki göstermek, değişimi açıklamak. Bunlardan birini yapmıyorsa çıkar.
 
 - Eğriyi kamera fiziğinden seç, her şeye aynı eğriyi ve süreyi verme. Ağır kalkışlı dolly, hızlanarak terk eden çıkış, sıfır easing'li sert kesme farklı karakterlerdir.
-- Her sahnede en az bir saniye hiçbir şey kıpırdamasın. Durgunluk hareketin anlamını verir.
+- Vuruştan (HIT) sonra 15-20 kare tut (HOLD), okunsun; bu sırada yalnız ince idle hareket (Ken Burns 1→1,08, nefes, parallaks) sürer. Hiçbir kare 2 saniyeden uzun tamamen sabit kalmasın; her 2-4 saniyede bir sıfırla.
 - Aynı anda tek dikkat odağı. Sıralamayı DOM sırasına göre değil önem sırasına göre yap.
-- Girişler çıkışlardan uzun olsun. İlk hareket 0. karede başlamasın.
+- Girişler çıkışlardan uzun olsun: giriş ~20 kare (spring, opacity + translateY + scale, istenirse blur), çıkış ~10-12 kare. Tek başına opacity fade ve doğrusal giriş yok.
+- Kanca başlığı 0. karede hazırdır (kare 0 = kapak); görünür ilk hareket 15. kareden önce (önerilen 3-12).
 - Animasyonu kare numarasının fonksiyonu olarak yaz (`references/kare-saati.md`). Zamana bağlı CSS animasyonu ve `setTimeout` render'da kayar.
 
 Eğri tablosu, süre hesapları ve kamera fiziği: `references/hareket-ve-tipografi.md`.
@@ -118,7 +121,8 @@ Videodan 6 kare al (0., 1., 3., 6., 10. saniye ve son kare) ve `references/klise
 Üç göz testi:
 - **Logo testi:** Logoyu kapat. Bu video bir rakibin olabilir mi?
 - **Rastgele kare testi:** Üç rastgele kare, herhangi bir yapay zeka videosundan ayırt ediliyor mu?
-- **Sessiz izleme testi:** Ses kapalıyken ilk 3 saniyede ne olduğu anlaşılıyor mu?
+- **Sessiz izleme testi:** Ses kapalıyken 0. kare ve ilk 3 saniyede ne olduğu anlaşılıyor mu?
+- **Telemetri testi:** Ekranda BPM, FPS, kare numarası, "HOOK", "SCENE", motor adı gibi teknik etiket var mı? Varsa sil.
 
 Belirsiz notu teknik nota çevir. "Daha dinamik" yerine: "3. sahnede başlığı koru, yalnız işaret çizgisini 12 karede aç, sonra her şey sabit; diğer sahnelere dokunma."
 

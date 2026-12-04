@@ -39,7 +39,7 @@ Seçtiğin yön için şu kartı doldur ve bana göster, üretime ondan sonra ge
 - Kullanılmayacaklar (en az 3):
 
 ADIM 4: ÜRETİM KURALLARI
-- Hareket: her şeye aynı eğri ve süreyi verme. Ağır nesne geç kalkar ve uzun yerleşir, hafif etiket çabuk gelir ve çabuk durur. Her sahnede en az 1 saniye hiçbir şey kıpırdamasın. Aynı anda tek dikkat odağı olsun. İlk hareket 0. karede başlamasın.
+- Hareket: her şeye aynı eğri ve süreyi verme. Ağır nesne geç kalkar ve uzun yerleşir, hafif etiket çabuk gelir ve çabuk durur. Vuruştan sonra 15-20 kare tut, hiçbir kare 2 saniyeden uzun tamamen sabit kalmasın (ince idle hareket). Aynı anda tek dikkat odağı olsun. Kanca başlığı 0. karede hazır, ilk hareket 15. kareden önce.
 - Animasyonu kare numarasına bağlı yaz. Zamana bağlı CSS animasyonu ve setTimeout kullanma. Rastgelelik seed'li olsun.
 - Türkçe: html lang="tr", latin-ext font alt kümesi, büyük harf için toLocaleUpperCase('tr-TR'). Fontu "Pijamalı hasta yağız şoföre çabucak güvendi" cümlesi ve "İSTANBUL, IŞIK" ile test et.
 - Renk: hex uydurma, paleti kaynağından türet. Bir zemin, bir metin, tek anlamlı vurgu. Saf siyah ve saf beyaz kullanma.
@@ -66,7 +66,7 @@ Render etmediğin videoyu hazır diye sunma. Görmediğin kare ve duymadığın 
 Hızlı bir iş için:
 
 ```
-[Konu] için [format, süre] bir motion videosu yap. Önce yöntemi seç (görünümü değil), üç farklı yön tart, birini seç ve nedenini söyle. Font, palet kökeni, imza öğe ve kullanılmayacak üç şeyi içeren bir stil kartı göster, sonra üret. Inter/Roboto/Poppins, mor gradyan, hep aynı eğri, aşağıdan fade+slide ve whoosh sesi yok. Her sahnede 1 saniye durgunluk olsun. Türkçe karakterleri ve BÜYÜK HARF dönüşümünü test et.
+[Konu] için [format, süre] bir motion videosu yap. Önce yöntemi seç (görünümü değil), üç farklı yön tart, birini seç ve nedenini söyle. Font, palet kökeni, imza öğe ve kullanılmayacak üç şeyi içeren bir stil kartı göster, sonra üret. Inter/Roboto/Poppins, mor gradyan, hep aynı eğri, aşağıdan fade+slide ve whoosh sesi yok. Vuruştan sonra 15-20 kare tutuş olsun, 2 saniyeden uzun sabit kare olmasın. Ekranda teknik etiket (BPM, FPS, kare, HOOK) olmasın. Türkçe karakterleri ve BÜYÜK HARF dönüşümünü test et.
 ```
 
 ## Skill ile fark nedir

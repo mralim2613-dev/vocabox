@@ -41,9 +41,11 @@ Seriya = izləyicinin tanıdığı format. Hər gün sıfırdan fikir axtarmır�
 
 ### 2.1 Hər seriyanın şablonu
 
+> Hook hissəsi (0–3 s) bütün seriyalarda `reklam/video-sablon/HOOK_SISTEMI.md`-yə tabedir: kadr 0-da ≤10 sözlük WRITE başlığı hazır, hərəkət 15-ci kadrdan əvvəl, HIT → HOLD (15–20 kadr) → BUILD (1–3 s), WRITE səsi sözbəsöz təkrarlamır. Hər seriyanın tövsiyə olunan arxetipi aşağıda göstərilib.
+
 **A — Tanış an**
 ```
-0–2 san  Vizual hook: donub qalan üz / pauza basılan ekran + 3 sözlük yazı
+0–3 san  Hook (arxetip: maraq boşluğu → transform): kadr 0 = pauza basılan ekran + ≤10 sözlük WRITE; sual vizualı karta çevrilir
 2–10     Situasiya (dialoqsuz və ya 1–2 replika), sonunu gizlət
 10–15    Dönüş: "Səndə də olur?" / punchline
 Son      Yazı: "Səndə də olur? Mesajla yaz 💬" (DM)
@@ -52,7 +54,7 @@ Caption  1-ci sətir = 2-ci hook. Sonda: "Sözlər qutuda qalsın → bio"
 
 **B — 5 dəqiqəlik dərs**
 ```
-0–2      "İşdə hər gün lazım olan 5 ifadə" (mətn hook) + yaxın üz
+0–3      Hook (arxetip: SAY/WRITE/SHOW): WRITE "İşdə hər gün lazım olan 5 ifadə", SAY başqa sözlərlə, SHOW = birinci ifadənin kartı
 2–35     Hər ifadə: ekranda ifadə + tərcümə + 1 qısa misal (5–6 san hər biri)
 35–40    "Saxla. 3 gün sonra yoxla — neçəsini xatırladın?" (köməkçi)
 Son      "Bunları qutuya atmaq istəyirsən? Mesajla yaz" (DM, F2)
@@ -61,7 +63,7 @@ Son      "Bunları qutuya atmaq istəyirsən? Mesajla yaz" (DM, F2)
 
 **C — Necə işləyir**
 ```
-0–2      Problem hook (mətn): "Dəftər dolu. Yaddaş?"
+0–3      Hook (arxetip: qapalı qayda və ya öz-özünə çəkilən sübut): WRITE "Dəftər dolu. Yaddaş?", ~2 s-də işıq dönüşü
 2–6      Problem 1 cümlə
 6–22     Real ekran: dil → dəst → məşq → qutular (və ya mətn → lüğət)
 22–25    CTA: "Mesajla yaz, sənə uyğun dəsti göstərək" (DM)
@@ -69,7 +71,7 @@ Son      "Bunları qutuya atmaq istəyirsən? Mesajla yaz" (DM, F2)
 
 **D — Təsisçinin hekayəsi (5 addım)**
 ```
-Hook → Problem (konkret, rəqəm/saat/yer) → Səyahət (cəhd, səhv, ümid) → Dərs → CTA (DM)
+Hook (0–3 s, arxetip: paradoks + işıq dönüşü) → Problem (konkret, rəqəm/saat/yer) → Səyahət (cəhd, səhv, ümid) → Dərs → CTA (DM)
 ```
 
 **E — Səhvlər / aykırı fikir**
@@ -90,7 +92,7 @@ Son      "Sualın var? Mesajla yaz"
 
 ## 3. Təqvim: ilk 20 gün + Həftə 4 (elm seriyası)
 
-Hər gün üçün **3 hook** verilib (H1 əsasdır, H2/H3 test). Test qaydası: H1 reel kimi paylaşılır; H2 və H3 eyni gövdə ilə TikTok/Shorts-da və ya 10-cu gündən sonra trial reel kimi sınanır. Hook = ilk 2 saniyədəki **ekran yazısı + ilk cümlə**.
+Hər gün üçün **3 hook** verilib (H1 əsasdır, H2/H3 test). Test qaydası: H1 reel kimi paylaşılır; H2 və H3 eyni gövdə ilə TikTok/Shorts-da və ya 10-cu gündən sonra trial reel kimi sınanır. Hook = ilk 3 saniyə: **0-cı kadrdakı ekran yazısı (WRITE, ≤10 söz) + ilk cümlə (SAY) + vizual (SHOW)**. Aşağıdakı H1/H2/H3 mətnləri **WRITE** başlığıdır; ilk cümlə eyni mənanı fərqli sözlərlə deyir (sözbəsöz təkrar yox). Forma: `reklam/video-sablon/HOOK_SISTEMI.md`.
 
 ### Həftə 1 — "Biz kimik və hansı problemi həll edirik"
 
@@ -210,15 +212,16 @@ Hər gün sıfırdan çəkmək 20 günü yarımçıq qoydurur. Həftədə **2 ç
 | **Çərşənbə axşamı** | **Çəkiliş 1:** A, B, E seriyaları (4 video, eyni geyim/işıq — 2 saat). | Təsisçi |
 | **Çərşənbə** | **Ekran yazıları** (C seriyası, real tətbiq) + motion videolar (Remotion, mövcud skriptlərdən). | Təsisçi / Claude |
 | **Cümə axşamı** | **Çəkiliş 2:** D, F seriyaları (kameraya danışıq). | Təsisçi |
-| **Cümə** | Montaj: altyazı (eyni anda ≤ 3 söz), rəng şablonu, səs effektləri, 3 hook versiyası. | Montajçı / CapCut |
+| **Cümə** | Montaj: altyazı (eyni anda ≤ 3 söz), rəng şablonu, səs effektləri, 3 hook versiyası (`build.py … H1/H2/H3`). | Montajçı / CapCut |
 | **Şənbə** | Planlı paylaşım (7 gün), REKLAM_QAYDALARI yoxlama siyahısı. | Təsisçi |
 
 **Bir video üçün addımlar:** fikir → ssenari (seriya şablonu) → 3 hook → çəkiliş → montaj → qaydalar yoxlaması → caption → planlı paylaşım → 24 və 72 saat sonra rəqəmlər cədvələ.
 
 **Texniki standart (bütün videolar):**
 - 9:16, 1080×1920, yaxşı işıq (pəncərə qarşısı və ya ring light), yaxın bucaq.
-- Altyazı: ilk 3–5 saniyədə məcburi, eyni şrift və rəng, maks. 3 söz eyni anda.
-- Hərəkət: açılışda zoom-in, hər 2–3 saniyədə kadr və ya yazı dəyişikliyi.
+- Altyazı: məcburi, eyni şrift və rəng, maks. 3 söz eyni anda, təhlükəsiz zonada (x 96–888, y 288–1248; altyazı y≈1150).
+- Hook başlığı: 0-cı kadrda hazır, ≤10 söz, ≥56 px. Kadrda texniki yazı (BPM, kadr, "HOOK" və s.) yoxdur.
+- Hərəkət: 15-ci kadrdan əvvəl başlayır; HIT → 15–20 kadr HOLD → BUILD; hər 2–4 saniyədə sıfırlama, heç bir kadr 2 s-dən çox sabit deyil (idle Ken Burns 1→1,08). Səs −14 LUFS.
 - Musiqi: yalnız telifsiz / platformanın kitabxanası. Video **heç vaxt silinmir**.
 - Tətbiq ekranı **həmişə real** tətbiqdən (AI ilə çəkilmiş interfeys yox).
 
@@ -267,7 +270,7 @@ Hər gün sıfırdan çəkmək 20 günü yarımçıq qoydurur. Həftədə **2 ç
 ## 9. Hər videodan əvvəl yoxlama (30 saniyə)
 
 - [ ] Seriya, dil, səviyyə və funksiya qeyd olunub?
-- [ ] 3 hook var, H1 ilk 2 saniyədə həm yazı, həm səs kimi görünür?
+- [ ] 3 hook var (H1/H2/H3), H1 kadr 0-da yazı kimi hazırdır, səs onu fərqli sözlərlə deyir, `HOOK_SISTEMI.md` §10 yoxlaması keçib?
 - [ ] Altyazı var, ekranda eyni anda ≤ 3 söz?
 - [ ] Tətbiq ekranı realdır?
 - [ ] REKLAM_QAYDALARI Q1–Q6: səhv cavab "bir qutu geri", qiymət/pulsuz yox, faiz/müddət vədi yox, "AI" yalnız istifadəçinin öz köməkçisi, ispan dili yox, rəqib/brend/serial adı yox?

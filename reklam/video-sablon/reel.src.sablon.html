@@ -1,0 +1,123 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8">
+<!--
+  Vocabox reel skeleti — HOOK_SISTEMI.md-yə uyğun (2026-12-04).
+  build.py yer tutucuları (iki alt xətt arasında): WORDS (soz-vaxtlari.json), HOOK (H1/H2/H3), LOGO (img/logo.svg), IMG_ad (img/ad.png|jpg|svg → data URI).
+  Qaydalar (yalnız şərhdə qalır, kadra yazılmır):
+    - Kadr 0 = üz qabığı: hook başlığı (WRITE, ≤10 söz) 0-cı kadrda tam görünür.
+    - Görünən hərəkət 15-ci kadrdan əvvəl (tövsiyə 3–12). HIT → 15–20 kadr HOLD → BUILD (1,0–3,0 s).
+    - Heç bir kadr 2 s-dən çox sabit deyil (idle(): Ken Burns 1→1.08, nəfəs, parallaks).
+    - Giriş ~20 kadr spring (opacity+translateY+scale[+blur]), çıxış ~10–12 kadr. Tək opacity fade və xətti giriş yoxdur.
+    - Təhlükəsiz zona: x 96–888, y 288–1248; mərkəzlənmiş mətn x 192–888. Başlıq ≥56px, altyazı ≥36px, etiket ≥28px.
+    - Bütün animasiya render(t)-dən; təsadüf yalnız mulberry32(seed).
+-->
+<style>
+:root{--p:#204E40;--pd:#15382D;--pl:#EEF2E9;--y:#D8ED9B;--yd:#8FD463;--tx:#172F29;--mu:#6B7872;--gr:#16A34A;--red:#A33C3C}
+html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:#f5f4ef;font-family:Inter,sans-serif;color:var(--tx)}
+/* Qat 1: sürüşən qradiyent fon */
+#bg{position:absolute;inset:0}
+/* Qat 2–3: dünya (kamera transformu buna) */
+#world{position:absolute;inset:0;transform-origin:540px 768px}
+.sc{position:absolute;inset:0;display:none}
+.el{position:absolute;will-change:transform,opacity,filter}
+.h{position:absolute;left:192px;right:192px;text-align:center;font-weight:800;letter-spacing:-1.5px;line-height:1.08}
+.card{background:#fff;border-radius:36px;box-shadow:0 18px 50px rgba(32,78,64,.13),0 0 0 2px var(--pl)}
+.pill{border-radius:999px;font-weight:800;font-size:44px;padding:12px 30px;white-space:nowrap}
+/* Qat 4: rəng tonu / işıq sürüşməsi */
+#tone{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
+#sweep{position:absolute;inset:0;pointer-events:none}
+/* Qat 5: gren + vinyet */
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.04;pointer-events:none}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 820px 1250px at 50% 46%,rgba(0,0,0,0) 62%,rgba(23,47,41,.16) 100%)}
+/* altyazı: zona daxilində (y ≤ 1248, x 192–888) */
+#cap{position:absolute;left:192px;right:192px;top:1150px;text-align:center;font-weight:800;font-size:56px;line-height:70px;z-index:10}
+#cap b{display:inline-block;padding:0 12px;margin:0 2px;border-radius:14px;text-shadow:0 0 12px #f5f4ef,0 2px 0 #f5f4ef}
+#cap b.on{background:var(--gr);color:#fff;text-shadow:none}
+#prog{position:absolute;left:0;bottom:0;height:10px;background:var(--p);z-index:11}  /* dekorativ, zonadan kənarda ola bilər */
+</style></head><body>
+<div id="bg"></div>
+<div id="world">
+ <!-- HOOK (H1/H2/H3 eyni elementləri və ya öz elementlərini işlədə bilər) -->
+ <div class="sc" id="HOOK">
+  <div class="h el" id="hookT" style="top:320px;font-size:84px">Dəftər dolu.<br><span style="color:var(--red)">Yaddaş?</span></div>
+  <div class="card el" id="hookObj" style="left:250px;top:640px;width:580px;height:460px"></div>
+ </div>
+ <!-- GÖVDƏ səhnələri: hər birinin öz div-i və öz funksiyası -->
+ <div class="sc" id="S1"><div class="h el" id="s1T" style="top:320px;font-size:64px">Gövdə səhnəsi</div></div>
+ <div class="sc" id="CTA"><div class="h el" id="ctaT" style="top:340px;font-size:76px">Mesaj yaz</div></div>
+</div>
+<div id="tone"></div><div id="sweep"></div>
+<canvas id="grain" width="540" height="960"></canvas><div id="vig"></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+const WORDS=__WORDS__,HOOK='__HOOK__'||'H1',FPS=30,OFF=0.4,LEAD=2/30;
+const TT=Math.ceil((WORDS.at(-1).end+OFF+2)*FPS)/FPS;
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x;
+const eio=x=>x<.5?4*x**3:1-(-2*x+2)**3/2;               // yalnız kamera/idle üçün (giriş deyil)
+const ein=x=>x*x*x;                                       // çıxış: sürətlənərək tərk
+// toxumlu təsadüf
+const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+// spring: 0→1, deterministik (sabit addımlı inteqrasiya, kadr sayına görə)
+const SPRING={crisp:{d:200,k:300,m:1},energetic:{d:14,k:200,m:.8},playful:{d:6,k:180,m:.4}};
+const _sc={};
+function spring(sec,preset='crisp'){if(sec<=0)return 0;const P=SPRING[preset],n=Math.round(sec*FPS*8),key=preset+n;if(_sc[key]!==undefined)return _sc[key];
+ let x=0,v=0;const dt=1/(FPS*8);for(let i=0;i<n;i++){const a=(-P.k*(x-1)-P.d*v)/P.m;v+=a*dt;x+=v*dt}return _sc[key]=x}
+// söz → vaxt (hadisələr yalnız sözlərdən)
+const norm=s=>s.toLowerCase().replace(/[.,?!:;“”"«»…]/g,'');
+function IX(w,n=1){let c=0;for(let i=0;i<WORDS.length;i++)if(norm(WORDS[i].text)===norm(w)&&++c===n)return i;throw Error('söz yoxdur: '+w)}
+const W=(w,n)=>WORDS[IX(w,n)].start+OFF, WE=(w,n)=>WORDS[IX(w,n)].end+OFF;
+// mürəkkəb giriş/çıxış: opacity + translateY + scale (+ blur). Giriş ~20 kadr, çıxış ~11 kadr.
+const ENTER=20/FPS,EXIT=11/FPS;
+function pose(t,a,b,o={}){const {preset='crisp',y=48,s=.9,blur=8,from0=false}=o;
+ const ui=from0?1:cl(spring(t-a,preset),0,1.4), uo=ein(seg(t,b-EXIT,b));
+ const op=from0?1-uo:Math.min(cl((t-a)/(ENTER*.6)),1)*(1-uo);
+ return {op,ty:(1-ui)*y-uo*24,sc:lerp(s,1,ui)*(1-.04*uo),bl:from0?uo*6:(1-cl(ui))*blur+uo*6}}
+function put(el,p,extra=''){el.style.opacity=p.op;el.style.transform=`translateY(${p.ty}px) scale(${p.sc})${extra}`;el.style.filter=p.bl>.05?`blur(${p.bl}px)`:'none'}
+// idle: heç vaxt 2 s-dən çox sabit qalmasın
+const kb=(t,a,b)=>1+.08*eio(seg(t,a,b));                  // Ken Burns 1 → 1.08 səhnə boyu
+const breathe=(t,amp=.015,hz=.5)=>1+amp*Math.sin(t*Math.PI*2*hz);
+// ---- HADİSƏLƏR (yalnız sözlərdən; nümunə — hər videoda dəyiş) ----
+const E={
+ hit:0.2,                          // HIT: başlıq 0-cı kadrda hazırdır; obyekt 6-cı kadrda vurulur
+ build:Math.max(1.0,W(WORDS[1].text)-LEAD),   // BUILD 1,0–3,0 s
+ pivot:2.0,                        // işıq/rəng dönüşü 1,8–2,2 s
+ body:Math.max(3.0,WORDS[Math.min(5,WORDS.length-1)].start+OFF-LEAD),
+ cta:WORDS.at(-3).start+OFF-LEAD
+};
+// ---- HOOK variantları: hər biri ayrıca funksiya ----
+function hook_H1(t,a,b){                      // Arxetip: Paradoks + işıq dönüşü (nümunə)
+ put($('hookT'),pose(t,a,b,{from0:true}),` scale(${breathe(t,.008,.4)})`);   // kadr 0-da hazır, idle nəfəs
+ const p=pose(t,E.hit,b,{preset:'energetic',y:90,s:.8});                     // ilk hərəkət: 6-cı kadr
+ put($('hookObj'),p,` rotate(${lerp(-4,0,cl(spring(t-E.hit,'energetic')))}deg)`);
+}
+function hook_H2(t,a,b){hook_H1(t,a,b)}       // H2/H3: öz başlığı və hərəkəti ilə yaz
+function hook_H3(t,a,b){hook_H1(t,a,b)}
+const HOOKS={H1:hook_H1,H2:hook_H2,H3:hook_H3};
+// ---- GÖVDƏ səhnələri ----
+function s1(t,a,b){put($('s1T'),pose(t,a,b,{preset:'crisp'}))}
+function cta(t,a,b){put($('ctaT'),pose(t,a,b+1,{preset:'energetic'}))}
+// SCENES: [id, başla, bitir, funksiya] — bir səhnəni dəyişmək digərini sındırmır
+const SCENES=[['HOOK',0,E.body,(t,a,b)=>HOOKS[HOOK](t,a,b)],['S1',E.body,E.cta,s1],['CTA',E.cta,TT+1,cta]];
+// ---- qatlar ----
+function bg(t){const x=50+3*Math.sin(t*.31),y=42+2.5*Math.cos(t*.23);
+ $('bg').style.background=`radial-gradient(ellipse 950px 760px at ${x}% ${y}%, var(--pl), #fff 72%)`}
+function tone(t){const u=1-eio(seg(t,E.pivot-.2,E.pivot+.2));          // problem tonu → brend tonu
+ $('tone').style.background=`rgba(163,60,60,${.07*u})`;
+ const s=seg(t,E.pivot-.15,E.pivot+.45);$('sweep').style.background=s>0&&s<1?`linear-gradient(115deg,transparent ${s*130-30}%,rgba(255,255,255,.22) ${s*130-15}%,transparent ${s*130}%)`:'none'}
+const gctx=$('grain').getContext('2d'),gimg=gctx.createImageData(540,960);
+function grain(f){const r=mulberry32(f*7919+13),d=gimg.data;for(let i=0;i<d.length;i+=4){const v=r()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gctx.putImageData(gimg,0,0)}
+// ---- altyazı: 1–3 söz, ≤16 simvol, durğuda bitir ----
+const CH=[];{let c=[];const L=a=>a.reduce((s,i)=>s+WORDS[i].text.length+1,0);
+ WORDS.forEach((w,i)=>{if(c.length&&L(c)+w.text.length>16){CH.push(c);c=[]}c.push(i);if(c.length===3||/[.,?!:]$/.test(w.text)||i===WORDS.length-1){CH.push(c);c=[]}})}
+function caption(t){const el=$('cap');let k=-1;CH.forEach((c,j)=>{if(t>=WORDS[c[0]].start+OFF-.02)k=j});
+ if(k<0)return el.innerHTML='';const last=WORDS[CH[k].at(-1)],nx=CH[k+1];
+ if(t>last.end+OFF+.6&&(!nx||t<WORDS[nx[0]].start+OFF-.02))return el.innerHTML='';
+ const h=CH[k].map(i=>{const w=WORDS[i];return `<b${t>=w.start+OFF&&t<w.end+OFF?' class="on"':''}>${w.text}</b>`}).join('');if(el.innerHTML!==h)el.innerHTML=h}
+function render(t){const f=Math.round(t*FPS);
+ bg(t);
+ const cur=SCENES.filter(s=>t>=s[1]).at(-1);$('world').style.transform=`scale(${kb(t,cur[1],cur[2])})`;   // idle Ken Burns
+ for(const [id,a,b,fn] of SCENES){const on=t>=a&&t<b;$(id).style.display=on?'block':'none';if(on)fn(t,a,b)}
+ tone(t);grain(f);caption(t);
+ $('prog').style.width=(1080*(1-4**-cl(t/TT))/(1-1/4))+'px'}
+window.render=render;window.E=E;window.TT=TT;
+</script></body></html>

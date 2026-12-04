@@ -7,6 +7,8 @@ description: İstənilən layihə üçün hazır skriptdən Reels, Shorts, TikTo
 
 Məqsəd: hər layihədə **eyni texnika və keyfiyyət**, amma **həmin layihənin öz brendi** ilə video. Brendi (loqo, rənglər, şrift, ad, məhsul görüntüsü) aktiv layihənin fayllarından tap; heç vaxt başqa layihənin brendini işlətmə.
 
+> **Hook (0–3 s), təhlükəsiz zona, giriş/çıxış, qatlar, LUFS və QA üçün üstün qayda: `HOOK_SISTEMI.md`** (2026-12-04). Bu fayldakı rəqəmlər ona uyğunlaşdırılıb; fərq görsən, `HOOK_SISTEMI.md` keçərlidir.
+
 İstifadəçi developer olmaya bilər: hər addımdan sonra sadə dildə nəyin dəyişdiyini və necə yoxlayacağını qısa izah et. İstifadəçi başqa dildə yazırsa, həmin dildə cavab ver.
 
 ---
@@ -22,6 +24,7 @@ Bu qaydalar layihədən asılı deyil. Yalnız istifadəçi açıq şəkildə is
 - Xüsusi göstəriş yoxdursa, səs **“Abbas - Engaging Delivery”**dir (`creative_list_voices(search="Abbas")`). Skript başqa dildədirsə, həmin dildə danışan səs seç və bunu istifadəçiyə de.
 - Fon musiqisini və səs effektlərini Epidemic Sound MCP ilə seç və yüklə. Bağlantı yoxdursa, hansı səs işinin gözlədiyini de və səhnələr üzərində davam et. Başqa xidmətə keçmə, səsin hazır olduğunu iddia etmə.
 - Musiqinin və hər effektin montaj üçün seçilmiş səviyyəsini bir dəfə **×1,5** et (təxminən +3,5 dB). ElevenLabs səsinə bu artımı tətbiq etmə.
+- Yekun qarışıq **−14 LUFS** (inteqral), pik ≤ −1 dBTP — `mix.py` iki keçidli loudnorm ilə avtomatik edir. Musiqi danışıqdan ≥10 dB aşağı qalır.
 
 **Format.**
 - Kadr tezliyi 30 FPS-dir. Reels/Shorts/TikTok üçün ölçü 1080×1920-dir. Tanıtım videosunda format deyilməyibsə, yenə şaquli et.
@@ -29,7 +32,8 @@ Bu qaydalar layihədən asılı deyil. Yalnız istifadəçi açıq şəkildə is
 - Xəttin doluluq düsturu: `u = clamp(t/T,0,1)`, `fill = (1 − 4^(−u)) / (1 − 1/4)`. Başlanğıc sürəti son sürətdən 4 dəfə yüksəkdir.
 
 **Altyazı.**
-- Ekranda eyni anda 1–3 sözlük bir sətir göstər, ən çox 24 simvol. Sətir durğu işarəsində bitsin.
+- Ekranda eyni anda 1–3 sözlük bir sətir göstər, ən çox **16 simvol**. Sətir durğu işarəsində bitsin.
+- Yer: `top 1150px`, x 192–888 (təhlükəsiz zonanın içində), 56 px 800.
 - Deyilən sözün arxasında **yaşıl** fon (#16A34A, ağ mətn) olsun, yalnız həmin sözün səsdəki intervalında.
 - Böyük altyazı paneli olmasın, sözlər yerində oynamasın.
 
@@ -37,9 +41,13 @@ Bu qaydalar layihədən asılı deyil. Yalnız istifadəçi açıq şəkildə is
 - Hər səhnə hadisəsini skriptin sözünə bağla. Söz vaxtları ayrıca `soz-vaxtlari.json` faylında saxlanır.
 - Hərəkət sözdən 0–3 kadr qabaq başlaya bilər (ən çox 0,10 s). Altyazının yaşıl vurğusu isə sözün öz intervalındadır.
 - Kamera hərəkəti ən azı 0,7 s çəksin, yumşaq başlayıb yumşaq dayansın.
-- İlk kadr qısa müddət sabit qalsın. Tam donuq kadr 3 s-dən çox çəkməsin.
+- **Kadr 0 = üz qabığı:** hook başlığı (≤10 söz) 0-cı kadrda tam oxunur. Görünən hərəkət **15-ci kadrdan əvvəl** (tövsiyə 3–12) başlayır.
+- HIT → 15–20 kadr HOLD → BUILD (1,0–3,0 s). Hər 2–4 s-də sıfırlama. **Heç bir kadr 2 s-dən çox tam sabit qalmır** (idle: Ken Burns 1→1,08, nəfəs, parallaks).
+- Musiqi vuruşlarına bağlanan hadisələr üçün `beats.py` → `dl/beats.json`.
 
-**Təhlükəsiz zona.** Oxunan hər şey y 250–1536 arasında olsun. Aşağı yarıda sağdakı 140 px-i boş saxla, orada platformanın düymələri olur.
+**Təhlükəsiz zona.** Bütün mətn, altyazı və vacib vizual **x 96–888, y 288–1248** qutusunda olsun (yuxarı 288, aşağı 672, sol 96, sağ 192 px istisna). Mərkəzlənmiş mətn hər iki tərəfdən 192 px (x 192–888). Boşluqlar açıq `px` ilə.
+
+**Texniki yazı yoxdur.** Kadrda BPM, FPS, kadr nömrəsi, "HOOK", "SƏHNƏ 01", spring/damping, mühərrik adı kimi istehsal məlumatı heç vaxt görünmür — yalnız kod şərhində. İstisna: real tətbiq ekranındakı real məlumat sübutdursa.
 
 **Vurğu.** Skriptin dilində hər sözün vurğulu hecasını ayrıca yoxlama qeydində göstər. Azərbaycan dili üçün orfoepiya normalarının 6-cı bölməsinə əsaslan. ElevenLabs-ə gedən mətndə vurğu üçün apostrof, kəskin vurğu və ya əlavə simvol işlətmə, mətni adi orfoqrafiyada saxla. Hər cümlənin əsas fikir sözünü və tonun istiqamətini qeyd et.
 
@@ -105,19 +113,21 @@ Məhsul görüntüləri: playstore_assets/screenshots/*.jpg, lokal veb: npm run 
 
 ## 3. Vizual üslub (sabit qalır, rənglər brenddən gəlir)
 
-Üslub təmiz və qatlı olsun: yumşaq kölgələr, yuvarlaq kartlar. Kağız teksturası və neon qradiyent işlətmə.
-- **Fon:** `#fff`, üstündə `radial-gradient(ellipse 950px 760px at 50% 42%, var(--pl), #fff 72%)`. Brendin fonu tünddürsə, eyni quruluşu tünd tonlarla qur.
+Üslub təmiz və qatlı olsun: yumşaq kölgələr, yuvarlaq kartlar. Neon qradiyent işlətmə; kağız teksturası yox, amma 3–5% gren + vinyet (5-ci qat) məcburidir.
+- **Fon:** `#fff`, üstündə `radial-gradient(ellipse 950px 760px at X% Y%, var(--pl), #fff 72%)`; mərkəz yavaş sürüşür (X=50±3, Y=42±2,5). Brendin fonu tünddürsə, eyni quruluşu tünd tonlarla qur.
 - **Kart:** ağ fon, radius 36 px, kölgə `0 18px 50px rgba(<--p RGB>,.13), 0 0 0 2px <--pl>`.
-- **Pill (nəticə nişanı):** radius 999, 48 px 800 qalınlıq. Fonu `--p` və ya `--y` olur, "back" easing ilə açılır.
+- **Pill (nəticə nişanı):** radius 999, 48 px 800 qalınlıq. Fonu `--p` və ya `--y` olur, energetic spring ilə açılır.
 - **Çip:** ağ fon, 2 px açıq haşiyə. Aktiv halda `--p`, seçilmiş halda `--y`.
-- **Toxunma göstəricisi:** ağ dairə və `--p` rəngli halqa. Basanda 0,82 ölçüyə enir, `--y` rəngli dalğa yayılır.
+- **Toxunma göstəricisi:** ağ dairə və `--p` rəngli halqa. Basanda 0,82 ölçüyə enir (playful spring), içi yumşaq `--y` ilə dolur. Yayılan dalğa/halqa (shockwave) yoxdur.
 - **Telefon çərçivəsi:** rəng `--tx`-ə yaxın tünd ton, radius 60, ekran radiusu 46.
-- **Qatlar:** fon işığı → orta plan (kartlar, səhnə) → ön plan (izlənən obyekt, kölgə, toxunma).
-- **Şrift:** brend şrifti. Tapılmasa və ya lazımi hərfləri (məs. Ə ğ ı İ ö ş ü ç) dəstəkləməsə, Inter işlət. Ölçülər: başlıq 54–76 px 800 qalınlıq, altyazı 66 px 800.
+- **5 qat (aşağıdan yuxarı):** 1) sürüşən qradiyent fon (mərkəzi yavaş hərəkət edir) → 2) struktur: real ekranlar, kartlar, sxemlər → 3) kinetik hook tipoqrafiyası və fokus sübutu → 4) rəng tonu / işıq sürüşməsi (pivot: problem tonu → brend tonu) → 5) 3–5% gren (toxumu kadr nömrəsi) + yumşaq vinyet.
+- **Şrift:** brend şrifti. Tapılmasa və ya lazımi hərfləri (məs. Ə ğ ı İ ö ş ü ç) dəstəkləməsə, Inter işlət. Ölçülər: başlıq **≥ 56 px** (hook başlığı 76–96 px) 800 qalınlıq, altyazı 56 px 800, ikinci dərəcəli etiket ≥ 28 px.
 - **Hərəkət:**
-  - giriş 0,35–0,45 s (ease-out), çıxış 0,25–0,35 s;
-  - sıçrayış parabolası `−4·h·u·(1−u)`, üstəlik kiçik ikinci sıçrayış;
-  - ardıcıl elementlər arasında 0,1–0,2 s fasilə.
+  - **yalnız mürəkkəb giriş:** opacity + translateY + scale (istəyə görə blur 8→0); tək opacity fade və xətti giriş yoxdur;
+  - **spring presetləri:** crisp 200/300/1 (real ekran, kart, kamera), energetic 14/200/0,8 (hook başlığı, pill, CTA), playful 6/180/0,4 (möhür, toxunma); `back` easing işlədilmir;
+  - giriş ~20 kadr, çıxış ~10–12 kadr (30–50% sürətli);
+  - sıçrayış parabolası `−4·h·u·(1−u)`, üstəlik kiçik ikinci sıçrayış (izlənən obyekt üçün);
+  - ardıcıl elementlər arasında 3–6 kadr (0,1–0,2 s) fasilə.
 - **İzlənən obyekt:** hər video üçün bir əsas obyekt seç (top, kart, sənəd, məhsul) və səhnələri onunla bağla. Hook-dakı obyekt sonda geri qayıda bilər.
 - **Real məhsul:** ən azı bir səhnədə layihənin real UI-ı, sayt və ya məhsul görüntüsü görünsün. İctimai videoda şəxsi məlumatı uydurma nümunə ilə əvəz et.
 
@@ -149,17 +159,18 @@ Məhsul görüntüləri: playstore_assets/screenshots/*.jpg, lokal veb: npm run 
    7. istifadə edilməyəcək üç element.
 
    Üç istiqamət düşün, birini seç və bir cümlə ilə əsaslandır.
-8. **Kompozisiya** — 5-ci bölmədəki skeletlə.
-9. **Səssiz yoxlama** — ~40 yoxlama kadrı çək. Bütün səhnələri, keçidlərin ortasını və 0/1/3/6/10/son saniyəni əhatə et. Kontakt vərəqində təhlükəsiz zona xətlərini çək və bax. Düzəlt, sonra tam render et.
+7a. **Hook storyboard-u (0–3 s)** — H1/H2/H3 üçün `HOOK_SISTEMI.md` §3 blokunu doldur: arxetip, SAY / WRITE (≤10 söz, səsi sözbəsöz təkrarlamır) / SHOW, kadr 0, ilk hərəkət kadrı, HIT-HOLD-BUILD, pivot. Kodu yazmazdan əvvəl istifadəçiyə göstər.
+8. **Kompozisiya** — `reel.src.sablon.html` skeleti ilə (5-ci bölmə): hər səhnə ayrıca funksiya + `SCENES` aralığı, hook `hook_H1/H2/H3`.
+9. **Səssiz yoxlama** — əvvəl hookun 4–6 əsas kadrı (0, HIT, HOLD sonu, BUILD, pivot, 3 s), sonra ~40 yoxlama kadrı: bütün səhnələr, keçidlərin ortası, 0/1/3/6/10/son saniyə. Kontakt vərəqində (`sheet.py`) yeni təhlükəsiz zona çəkilir. `HOOK_SISTEMI.md` §10 siyahısını keç, ən böyük 3 qüsuru düzəlt, sonra tam render et. Tam render-dən sonra `hookqa.py`.
 10. **Render → qarışıq → kodlaşdırma → yoxlama** (5-ci bölmə).
-11. **Şablon testi** — şablon təəssüratı yaradan seçimləri say: neon qradiyent, hər şeyin mərkəzlənməsi, eyni kart şəbəkəsi, təkrarlanan altdan-sürüşmə, sözbəsöz sıçrayan altyazı, səbəbsiz effekt, hər səhnədə eyni keçid.
+11. **Şablon testi** — şablon təəssüratı yaradan seçimləri say: kadrda texniki yazı (BPM, FPS, Kadr, Hook, Səhnə), shockwave/lens flare/RGB split/hissəcik partlayışı, ilk 3 saniyədə loqo intro, neon qradiyent, hər şeyin mərkəzlənməsi, eyni kart şəbəkəsi, təkrarlanan altdan-sürüşmə, sözbəsöz sıçrayan altyazı, səbəbsiz effekt, hər səhnədə eyni keçid.
     - 0–1 seçim: davam et.
     - 2–3 seçim: səbəblərini yoxla.
     - 4 və daha çox: ən çox nəzərə çarpan ikisini düzəlt və yenidən bax.
 
-    Loqonu örtüb bax: video başqa layihə ilə qarışmırmı? Səsi bağlayıb bax: ilk 3 saniyə aydındırmı?
+    Loqonu örtüb bax: video başqa layihə ilə qarışmırmı? Səsi bağlayıb bax: 0-cı kadr və ilk 3 saniyə aydındırmı?
 12. **Təhvil:**
-    - fayllar: video, ayrıca üz qabığı (ən güclü sabit kadr), `brend.md`, stil kartı, vurğu qeydi, lisenziyalar;
+    - fayllar: video, ayrıca üz qabığı (**0-cı kadr**; zəifdirsə hook düzəldilir), `brend.md`, stil kartı, vurğu qeydi, lisenziyalar;
     - yoxlamanın nəticəsi: kadr sayı, FPS, səs səviyyələri;
     - yoxlanmayanlar, dürüst şəkildə.
 
@@ -170,7 +181,7 @@ Məhsul görüntüləri: playstore_assets/screenshots/*.jpg, lokal veb: npm run 
 ### Qovluq
 ```
 <video>/ skript.txt brend.md vurgu-yoxlama.md stil-karti.md soz-vaxtlari.json lisenziyalar.txt
-        dl/ (yüklənmiş fayllar — yalnız data)  work/ (reel.html, frames/, mix.wav, stills/)  <ad>.mp4  uz-qabigi.png
+        dl/ (yüklənmiş fayllar — yalnız data; beats.json)  work/ (reel.src.html, reel.html, reel_H2.html, reel_H3.html, frames/, mix.wav, mix14.wav)  <ad>.mp4  uz-qabigi.png
 ```
 Şəbəkə bloklayırsa (`CONNECT tunnel failed 403`), `elevenlabsusercontent.com` və `audiocdn.epidemicsound.com` hostlarını mühit ayarları ilə istə.
 
@@ -184,42 +195,17 @@ json.dump(out,open('soz-vaxtlari.json','w'),ensure_ascii=False,indent=1)
 assert [w['text'] for w in out]==open('skript.txt').read().split(), 'səs skriptdən fərqlənir'
 ```
 
-### Kompozisiya skeleti (`work/reel.html`, 1080×1920)
-Hər kadr `render(t)` saf funksiyasıdır. CSS animasiyası, `Date` və `Math.random` işlətmə; təsadüf lazım olanda `rng(seed)` işlət. Söz siyahısını, loqonu və şəkilləri build skripti ilə inline yerləşdir.
-```html
-<style>
-:root{--p:BREND;--pd:BREND;--pl:BREND;--y:BREND;--yd:BREND;--tx:BREND;--mu:BREND;--gr:#16A34A}
-html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:#fff;font-family:BRENDŞRİFT,Inter,sans-serif;color:var(--tx)}
-.sc{position:absolute;inset:0;display:none}
-#cap{position:absolute;left:40px;right:40px;top:1418px;text-align:center;font-weight:800;font-size:66px;line-height:1.25}
-#cap b{display:inline-block;padding:2px 16px;margin:0 2px;border-radius:16px;text-shadow:0 0 12px #fff,0 2px 0 #fff}
-#cap b.on{background:var(--gr);color:#fff;text-shadow:none}
-#prog{position:absolute;left:0;bottom:0;height:10px;background:var(--p)}
-</style>
-<script>
-const WORDS=/*soz-vaxtlari.json*/[],OFF=0.4,LEAD=2/30;              // OFF: səsin videoda başladığı an
-const TT=Math.ceil((WORDS.at(-1).end+OFF+2)*30)/30;
-const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x;
-const eo=x=>1-(1-x)**3,eio=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,back=x=>1+2.70158*(x-1)**3+1.70158*(x-1)**2;
-const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
-const norm=s=>s.toLowerCase().replace(/[.,?!:;“”"«»]/g,'');
-function Wd(w,n=1){let c=0;for(const x of WORDS)if(norm(x.text)===w&&++c===n)return x;throw Error('söz yoxdur: '+w)}
-const W=(w,n)=>Wd(w,n).start+OFF, WE=(w,n)=>Wd(w,n).end+OFF;
-const E={/* hadisələr yalnız sözlərdən: kick:W('penalti')-LEAD, cta:W('şərhə') ... */};
-// altyazı: 1–3 söz, ≤24 simvol, durğuda bitir
-const CH=[];{let c=[];const L=a=>a.reduce((s,i)=>s+WORDS[i].text.length+1,0);
- WORDS.forEach((w,i)=>{if(c.length&&L(c)+w.text.length>24){CH.push(c);c=[]}c.push(i);if(c.length===3||/[.,?!]$/.test(w.text)||i===WORDS.length-1){CH.push(c);c=[]}})}
-function caption(t){const el=document.getElementById('cap');let k=-1;CH.forEach((c,j)=>{if(t>=WORDS[c[0]].start+OFF-.02)k=j});
- if(k<0)return el.innerHTML='';const last=WORDS[CH[k].at(-1)],nx=CH[k+1];
- if(t>last.end+OFF+.6&&(!nx||t<WORDS[nx[0]].start+OFF-.02))return el.innerHTML='';
- const h=CH[k].map(i=>{const w=WORDS[i];return `<b${t>=w.start+OFF&&t<w.end+OFF?' class="on"':''}>${w.text}</b>`}).join('');if(el.innerHTML!==h)el.innerHTML=h}
-function show(id,t,a,b){const el=document.getElementById(id);if(t<a||t>=b){el.style.display='none';return 0}
- el.style.display='block';el.style.opacity=Math.min(eo(seg(t,a,a+.4)),1-seg(t,b-.35,b));return 1}
-function render(t){caption(t);document.getElementById('prog').style.width=(1080*(1-4**-cl(t/TT))/(1-1/4))+'px';
- /* if(show('HOOK',t,-1,E.x+.4)){...}  — kamera: scale/translate, eio, ≥0.7 s */}
-window.render=render;window.E=E;window.TT=TT;
-</script>
-```
+### Kompozisiya skeleti (`work/reel.src.html`, 1080×1920)
+Başlanğıc nöqtəsi: **`reklam/video-sablon/reel.src.sablon.html`** → `work/reel.src.html` kimi kopyala. (`reel.src.ornek.html` = video06, hook sistemindən əvvəlki nümunə — yalnız istinad.)
+Skeletdə hazır olanlar:
+- `render(t)` saf funksiyası; CSS animasiyası, `setTimeout`, `Date.now()`, toxumsuz `Math.random` yoxdur; təsadüf üçün `mulberry32(seed)`.
+- `W('söz',n)` / `IX()` — hadisələr yalnız söz vaxtlarından (`E={...}`); `OFF=0.4` (səsin videoda başladığı an), `LEAD=2/30`.
+- `spring(san, 'crisp'|'energetic'|'playful')`, `pose(t,a,b,{preset,y,s,blur,from0})` + `put(el,pose)` — mürəkkəb giriş (~20 kadr) və sürətli çıxış (~11 kadr). `from0:true` = 0-cı kadrda hazır olan hook başlığı.
+- `kb()` Ken Burns 1→1,08 və `breathe()` — idle hərəkət.
+- `SCENES=[[id,başla,bitir,funksiya],...]` — hər səhnə ayrıca funksiya; hook `hook_H1/H2/H3`, variant `__HOOK__` ilə seçilir.
+- 5 qat: `#bg` (sürüşən qradiyent), `#world` (səhnələr), `#tone`+`#sweep` (pivot), `#grain` (4%, toxum = kadr) + `#vig`.
+- Altyazı `top:1150px`, x 192–888, 56 px, ≤16 simvol; irəliləyiş xətti.
+Yığmaq: `python3 -I work/build.py "$PWD" [H1|H2|H3]` → `work/reel.html` / `work/reel_H2.html`. `build.py` `__WORDS__`, `__HOOK__`, `__LOGO__` və `__IMG_ad__` (img/ad.png|jpg|svg) yer tutucularını avtomatik doldurur.
 İzlənən obyektin dünya koordinatını kamera transformu ilə ekran koordinatına çevir: `x'=(x−cx)·s+cx`.
 
 ### Yoxlama kadrları və tam render (Playwright)
@@ -231,7 +217,8 @@ const {chromium}=require('playwright');const [,,html,out,a,b]=process.argv;
  for(let f=Math.round(a*30);f<Math.round(b*30);f++){await p.evaluate(t=>render(t),f/30);
   await p.screenshot({path:`${out}/f${String(f).padStart(4,'0')}.png`})}await br.close()})();
 ```
-Yoxlama kadrları üçün eyni kodu seçilmiş anlarla işlət. Kontakt vərəqinə qırmızı xətt çək: y=250, y=1536 və düzbucaqlı [940,960,1080,1920].
+Yoxlama kadrları üçün eyni kodu seçilmiş anlarla işlət. Kontakt vərəqi: `python3 -I ../video-sablon/sheet.py <kadrlar> <png> 8` — qırmızı düzbucaqlı [96,288,888,1248], narıncı x=192.
+Tam render-dən sonra: `python3 -I ../video-sablon/hookqa.py work/frames` (15-ci kadrdan əvvəl hərəkət, ≤2 s sabit kəsik).
 
 ### Səs qarışığı (ffmpeg)
 ```python
@@ -250,11 +237,11 @@ Yoxla:
 - musiqi danışıqdan ≥ 10 dB aşağı olsun (başlanğıc kimi 0,06 seçimi ~11 dB verdi);
 - ən yüksək nöqtə ≤ −1 dBFS olsun. Keçirsə, zərbə kimi kəskin effektləri ~0,45-ə endir.
 
-Ümumi səviyyə ~−24 LUFS çıxır. Daha yüksək versiya istənsə, bunun səsləndirməni də qaldıracağını istifadəçiyə de.
+Qarışıq özü ~−24 LUFS çıxır; `mix.py` onu iki keçidli `loudnorm=I=-14:TP=-1` ilə **−14 LUFS**-ə qaldırır (`work/mix14.wav`) və videoya onu yazır. Nisbətlər dəyişmir. Baş boşluğu çatmayanda ffmpeg dinamik rejimə keçir — nəticəni `ebur128` ilə yoxla.
 
 ### Kodlaşdırma və son yoxlama
 ```bash
-ffmpeg -y -framerate 30 -i work/frames/f%04d.png -i work/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 18 \
+ffmpeg -y -framerate 30 -i work/frames/f%04d.png -i work/mix14.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 18 \
   -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -t $T -movflags +faststart video.mp4     # -shortest İŞLƏTMƏ (kadr kəsir)
 ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,r_frame_rate -show_entries format=duration -of compact video.mp4
 ```

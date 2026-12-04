@@ -1,7 +1,7 @@
 # Vocabox — Claude üçün davam təlimatı
 
 > Bu fayl hər yeni sessiyada avtomatik oxunur. İstifadəçi Azərbaycan dilində yazır — **Azərbaycan dilində cavab ver.**
-> Son yenilənmə: 2026-11-24. İş branch-ı: `claude/vocabox-sales-marketing-strategy-jwhgpk`.
+> Son yenilənmə: 2026-12-04. İş branch-ı: `claude/vocabox-sales-marketing-strategy-jwhgpk`.
 
 ## 1. Rolun
 Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, məzmun planı, qısa şaquli reklam/kontent videoları (Reels/TikTok/Shorts).
@@ -10,7 +10,8 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 1. `REKLAM_QAYDALARI.md` — **məcburi**, hər şeydən üstündür (Q1–Q6 qadağalar, CTA qaydası).
 2. `SATIS_MARKETINQ_STRATEGIYASI.md` — strategiya, seqmentlər, satış skripti (DM).
 3. `MEZMUN_PLANI.md` — 26 günlük məzmun planı (✅ = hazır video).
-4. `reklam/video-sablon/LAYIHE_VIDEO_TELIMATI.md` — video istehsal təlimatı (istifadəçinin verdiyi "layihe-video" skill-i).
+4. `reklam/video-sablon/HOOK_SISTEMI.md` — **hook (0–3 s) üçün üstün qayda** (istifadəçinin verdiyi "viral-animation-hooks" sənədi əsasında, orijinal: `reklam/sistem/viral-animation-hooks/SKILL.md`). Hook, təhlükəsiz zona, giriş/çıxış, qatlar, LUFS barədə ziddiyyətdə bu keçərlidir.
+5. `reklam/video-sablon/LAYIHE_VIDEO_TELIMATI.md` — video istehsal təlimatı (istifadəçinin verdiyi "layihe-video" skill-i).
 
 ## 3. Sabit qərarlar (istifadəçi təsdiqləyib)
 - **CTA həmişə mesaja (DM) yönləndirir** (Instagram DM / TikTok mesajları). Videoda platforma adı/loqosu yoxdur; "Mesaj yaz" balonu (kağız təyyarə ikonu).
@@ -21,6 +22,7 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 - **Rus dili videoları (5, 12-ci günlər) gözləmədədir** — istifadəçi əvvəl rus auditoriyasının əsas problemini anlamaq istəyir (təklif: story sorğusu, DM-lərdən qeyd, rəqib şərhləri).
 - **Alman dili auditoriyası = imtahana hazırlaşanlar** (video05 bunun üçündür; 18-ci günün yerini tutur).
 - Elm seriyası (Həftə 4, 21–26-cı günlər): rəqəmsiz, mənbəli, "beyin" iddiası yox.
+- **Hook sistemi (2026-12-04):** bütün hook qaydaları yeni sənədə görə dəyişdirilib, ziddiyyətlərdə yeni sənəd əsas götürülüb (`HOOK_SISTEMI.md` §11). Qısaca: kadr 0 = üz qabığı (başlıq ≤10 söz hazır), hərəkət 15-ci kadrdan əvvəl, HIT-HOLD-BUILD, ≤2 s sabit kadr, spring + mürəkkəb giriş, 5 qat (gren/vinyet), zona x 96–888 / y 288–1248 (altyazı y 1150), WRITE səsi sözbəsöz təkrarlamır, −14 LUFS, kadrda texniki yazı yoxdur. video01–06 köhnə sistemlədir.
 
 ## 4. Hazır videolar (`reklam/videoNN-*/`, hər birində mp4, üz qabığı, skript, stil kartı, vurğu qeydi, lisenziyalar)
 | # | Qovluq | Mövzu | Plan günü |
@@ -40,16 +42,16 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 - Strategiya bölmə 12-dəki sahib qərarları (qiymət, zəmanət, ödəniş yolu və s.) hələ təsdiqlənməyib → reklamlarda qiymət/pulsuz yoxdur.
 
 ## 6. Video istehsal axını (qısa)
-Şablon: `reklam/video-sablon/` (build.py, frames.cjs, sheet.py, mix.py, reel.src.ornek.html).
-1. `reklam/videoNN-ad/{dl,img,work}` yarat; `brend.md`, `img/logo.svg`, şablon skriptlərini, `.gitignore`-u əvvəlki videodan kopyala.
-2. `skript.txt` yaz (REKLAM_QAYDALARI yoxlaması, CTA = mesaj). ~45–65 söz, 20–30 s.
+Şablon: `reklam/video-sablon/` (HOOK_SISTEMI.md, reel.src.sablon.html, build.py, frames.cjs, sheet.py, mix.py, beats.py, hookqa.py; reel.src.ornek.html = köhnə video06 nümunəsi).
+1. `reklam/videoNN-ad/{dl,img,work}` yarat; `brend.md`, `img/logo.svg`, `.gitignore`-u əvvəlki videodan; `build.py`, `frames.cjs`, `sheet.py`, `reel.src.sablon.html` (→ `work/reel.src.html`) isə **`reklam/video-sablon/`-dan** kopyala (video01–06-dakı köhnə skriptlər yeni zonaya/hook-a uyğun deyil).
+2. `skript.txt` yaz (REKLAM_QAYDALARI yoxlaması, CTA = mesaj). ~45–65 söz, 20–30 s. Hook storyboard-u (H1/H2/H3: arxetip, SAY/WRITE/SHOW, kadr 0, HIT-HOLD-BUILD) — `HOOK_SISTEMI.md` §3; mətnlə birlikdə təsdiqə ver.
 3. Səs (tək take) → `dl/vo.mp3`; `ffmpeg silencedetect` ilə fasilələri yoxla.
 4. Transkripsiya: `creative_transcribe_audio` (connect_from = TTS node id) → `dl/words.json` → `soz-vaxtlari.json` (skriptlə söz-söz assert).
 5. Real ekranları Playwright ilə çək → `img/`.
-6. Musiqi + effektlər (Epidemic) → `dl/`.
-7. `work/reel.src.html` yaz (hər kadr `render(t)`; hadisələr sözlərə bağlı `IX('söz')`; altyazı y=1418, təhlükəsiz zona y 250–1536, sağ-aşağı 140 px boş). `build.py`-də yer tutucuları (`__WORDS__`, `__LOGO__`, şəkillər) uyğunlaşdır.
-8. `python3 -I work/build.py "$PWD"` → `node work/frames.cjs work/reel.html work/checkN --at 0,1,...` → `python3 -I work/sheet.py work/checkN work/sheetN.png 8` → bax, düzəlt. (`rm` ilə glob silmə bloklanır — yeni checkN qovluğu yarat.)
+6. Musiqi + effektlər (Epidemic) → `dl/`. Beat-grid arxetipi üçün `python3 -I ../video-sablon/beats.py dl/music.mp3 dl/beats.json`.
+7. `work/reel.src.html` = `../video-sablon/reel.src.sablon.html`-dən (hər kadr `render(t)`; hadisələr sözlərə bağlı `W('söz')`; səhnələr `SCENES`-də ayrıca funksiya, hook `hook_H1/H2/H3`; `spring`/`pose` ilə mürəkkəb giriş; altyazı y=1150, təhlükəsiz zona x 96–888 / y 288–1248). `build.py`-ni şablondan kopyala (yer tutucuları özü doldurur: `__WORDS__`, `__HOOK__`, `__LOGO__`, `__IMG_ad__`).
+8. `python3 -I work/build.py "$PWD" [H2]` → əvvəl hook kadrları `--at 0,0.2,0.5,1,2,3`, sonra bütün video → `python3 -I work/sheet.py work/checkN work/sheetN.png 8` → `HOOK_SISTEMI.md` §10 siyahısı, ən böyük 3 qüsuru düzəlt. (`rm` ilə glob silmə bloklanır — yeni checkN qovluğu yarat.)
 9. Tam render: 3 paralel `frames.cjs` (0–a, a–b, b–TT) → `work/frames`.
-10. `python3 -I ../video-sablon/mix.py N MUS sfx.json videoNN.mp4` → yoxla: kadr sayı = T×30, 30/1, musiqi ≥10 dB aşağı, pik ≤ −1 dBFS; final kadrlara bax.
-11. Sənədlər: `vurgu-yoxlama.md`, `stil-karti.md`, `lisenziyalar.txt`, `uz-qabigi.png`; `MEZMUN_PLANI.md`-də günü ✅ et; commit + push; `SendUserFile` ilə mp4 + üz qabığını göndər.
+10. `python3 -I ../video-sablon/hookqa.py work/frames` (hərəkət <15-ci kadr, ≤2 s sabit) → `python3 -I ../video-sablon/mix.py N MUS sfx.json videoNN.mp4` → yoxla: kadr sayı = T×30, 30/1, musiqi ≥10 dB aşağı, yekun −14 LUFS, pik ≤ −1 dBTP; final kadrlara bax.
+11. Sənədlər: `vurgu-yoxlama.md`, `stil-karti.md` (hook storyboard-u ilə), `lisenziyalar.txt`, `uz-qabigi.png` (= 0-cı kadr); `MEZMUN_PLANI.md`-də günü ✅ et; commit + push; `SendUserFile` ilə mp4 + üz qabığını göndər.
 12. Dürüstlük: səsi qulaqla yoxlaya bilmirsən — həmişə istifadəçiyə dinləməsini de.

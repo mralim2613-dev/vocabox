@@ -1,5 +1,7 @@
 # Hareket, Tipografi, Renk ve Ses
 
+> Vocabox notu: süre, durgunluk ve ses seviyesi kuralları `reklam/video-sablon/HOOK_SISTEMI.md`'ye göre güncellendi.
+
 ## İçindekiler
 1. Hareket gramerinin temeli
 2. Eğri tablosu
@@ -19,6 +21,8 @@ Hareketi "güzel görünsün" diye değil, kamerası olan bir dünyada fizik ney
 
 | Hareket | Eğri | Süre (30 fps) |
 |---|---|---|
+| Giriş (UI, kart, başlık) | spring — crisp 200/300/1, energetic 14/200/0,8, playful 6/180/0,4; doğrusal değil | ~20 kare |
+| Çıkış | hızlanarak terk | ~10-12 kare |
 | Dolly / kamera hareketi | `cubic-bezier(0.55, 0, 0.1, 1)` (ağır kalkış, uzun oturma) | 36-75 kare |
 | Hızlanarak terk | `cubic-bezier(0.7, 0, 0.84, 0)` | 9-15 kare |
 | Damga / vuruş | easing yok | 1-2 kare |
@@ -33,10 +37,11 @@ Her şeye aynı eğriyi ve aynı süreyi vermek klişenin en yaygın biçimidir.
 ## 3. Süre ve kare hesapları
 
 - 30 fps'te 0,1 sn = 3 kare, 0,3 sn = 9 kare, 1 sn = 30 kare.
-- Girişler çıkışlardan uzun olsun. Çıkış, girişin yaklaşık yüzde 60-75'i kadar sürsün.
+- Girişler çıkışlardan uzun olsun. Çıkış girişten yüzde 30-50 hızlı (girişin yüzde 50-70'i kadar) sürsün.
 - Sahneler arası hız farkı en az 3 kat. Hep aynı tempo, tempo olmaması demektir.
-- İlk hareket 0. karede başlamasın. 3-9 kare bekle, izleyici ekrana yerleşsin.
-- **Her sahnede en az 1 saniye hiçbir şey kıpırdamasın.** Sahne evreleri: kurulum, nefes, çözülme. Her şeyi kuruluma yığma.
+- Kanca başlığı 0. karede hazır olsun. Görünür ilk hareket 15. kareden önce başlasın (önerilen 3-12. kare).
+- **HIT → HOLD → BUILD:** vuruş, 15-20 kare tutuş (yalnız ince idle hareket), sonra kanıt. Hiçbir kare 2 saniyeden uzun tamamen sabit kalmasın; her 2-4 saniyede bir sıfırla. Sahne evreleri: kurulum, nefes, çözülme.
+- Birbiriyle ilgili öğeler arasında 3-6 kare gecikme.
 - Aynı anda tek dikkat odağı. Sıralamayı önem sırasına göre yap.
 - Olay listesini kare numaralı yaz (başlangıç dahil, bitiş hariç) ve sabit kalan aralıkları da yaz. Prototipte önce en zor 5-8 saniyeyi çıkar, bütün videoyu sonra bitir.
 
@@ -48,7 +53,7 @@ Kurallar:
 - Tek aile ya da açıkça farklı iki aile (serif + sans ya da sans + mono).
 - Uç ağırlık kontrastı (300/900, 100/800). 400/700 gibi hareket halindeyken fark edilmeyen çiftlerden kaçın.
 - Vurguyu renk ya da italikle değil ölçek, kırpma, kadrajdan taşma ya da zamanlama (bir vuruş geç gelmek) ile yap.
-- 1080×1920 dikey için başlangıç ölçüleri: başlık 90-140 px, gövde 42-54 px, etiket 30-36 px. Telefon önizlemesinde mutlaka kontrol et.
+- 1080×1920 dikey için başlangıç ölçüleri: başlık 90-140 px (asgari 56), gövde 42-54 px (asgari 36), etiket 30-36 px (asgari 28). Güvenli alan: x 96-888, y 288-1248. Telefon önizlemesinde mutlaka kontrol et.
 
 Başlangıç için Türkçe karakter desteği genelde iyi olan, açık lisanslı aileler (hepsini yine de test cümlesiyle doğrula): Fraunces, Newsreader, IBM Plex Serif / Sans / Mono, Archivo (genişlik ekseni), Bricolage Grotesque, Caveat (el yazısı). Stilin dünyasına göre başka aile de seçebilirsin; seçilen font eksik glifte sessizce sistem fontuna düşer.
 
@@ -80,7 +85,7 @@ Paleti hex uydurarak değil kaynaktan türet:
 
 Bir zemin, bir metin, tek anlamlı vurgu yeterli. Rengin anlamı sahneler boyunca sabit kalsın. Kontrast: normal metin en az 4,5:1, büyük metin en az 3:1. Saf #000 ve #fff yerine zemin ve metni paletten türet.
 
-Doku: Kusursuzluk, kod görüntüsünün en büyük ele vereni. Gren (seed'i kare numarası olsun), 1-2 px gate weave, parlak kenarda halation. Hepsini az kullan: bir lensin karakteri gibi, filtre paketi gibi değil.
+Doku (Vocabox'ta zorunlu 5. katman: %3-5 gren + yumuşak vinyet): Kusursuzluk, kod görüntüsünün en büyük ele vereni. Gren (seed'i kare numarası olsun), 1-2 px gate weave, parlak kenarda halation. Hepsini az kullan: bir lensin karakteri gibi, filtre paketi gibi değil.
 
 ## 7. Ses
 
@@ -89,7 +94,7 @@ Claude sesi duyamaz. Tahmin etme, ölç.
 - Ölçüm: `ffprobe`, `ffmpeg -af loudnorm=print_format=json`, `silencedetect`
 - Her ses olayını görüntüdeki fiziksel bir nesneye bağla: kağıdın yerleşmesi, çizginin çizilmesi, damganın inmesi. Karşılığı olmayan ses ekleme.
 - Konuşma önde. Müzik konuşmanın altında yaklaşık 18 dB geride.
-- Sosyal medya master'ı yaklaşık -14 / -16 LUFS.
+- Sosyal medya master'ı -14 LUFS (entegre), tepe ≤ -1 dBTP.
 - Her videoda en az bir tam sessizlik anı bırak.
 - Müzik ve ses için lisansı net kaynak kullan. İnternette görünmek izin değildir.
 - Sesi kendin kaydetmek, kütüphaneden seçmekten daha özgün sonuç verir; mümkünse alan kaydı kullan.

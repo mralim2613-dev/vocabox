@@ -4,6 +4,8 @@ Bu liste kesin yasak değil, **gerekçe zorunluluğudur**. Brifte kullanıcı bi
 
 Yayından önce videodan 6 kare al (0., 1., 3., 6., 10. saniye ve son kare). Her "evet" bir puan.
 
+> Vocabox notu (2026-12-04): `reklam/video-sablon/HOOK_SISTEMI.md` §11 gereği Back.out/bounce/elastic pop (spring presetleriyle), Ken Burns 1→1,08 ve ince nefes/idle hareket artık **izinli**; ilgili maddeler çıkarıldı. Yeni maddeler eklendi.
+
 ## Tipografi
 - [ ] Inter, Roboto, Open Sans, Poppins, Montserrat, Space Grotesk ya da benzeri varsayılan font mu?
 - [ ] Başlıkta tek bir kelime renkli ya da italik mi vurgulanmış?
@@ -14,6 +16,7 @@ Yayından önce videodan 6 kare al (0., 1., 3., 6., 10. saniye ve son kare). Her
 
 ## Renk
 - [ ] Mor / çivit / camgöbeği gradyan mı?
+- [ ] Shockwave halkası, lens flare, RGB split, jenerik parçacık patlaması ya da sci-fi ızgara zemini var mı?
 - [ ] Neon parıltı, renkli gölge ya da cam (glassmorphism) efekti var mı?
 - [ ] Siyaha yakın zemin + tek asit yeşili / cıvıl mavi mi?
 - [ ] Krem zemin + terrakota vurgu mu?
@@ -31,10 +34,9 @@ Yayından önce videodan 6 kare al (0., 1., 3., 6., 10. saniye ve son kare). Her
 ## Hareket
 - [ ] Her öğe aşağıdan fade + slide-up ile mi giriyor?
 - [ ] Her şeyde aynı eğri ve aynı süre mi?
-- [ ] Back.out pop, bounce ya da elastic var mı?
-- [ ] Arka plan sürekli nefes alıyor mu?
-- [ ] Her görsele Ken Burns zoom mu uygulanmış?
-- [ ] Hiç durmayan kareler mi var? (Her sahnede bir saniyelik sessiz durgunluk olmalı.)
+- [ ] Tek başına opacity fade ya da doğrusal giriş var mı?
+- [ ] 15. kareden önce hiç hareket yok mu? 2 saniyeden uzun tamamen sabit kare var mı?
+- [ ] Çıkışlar girişler kadar ya da daha yavaş mı?
 
 ## Altyazı
 - [ ] Kelime kelime pop, sarı aktif kelime ya da emoji mi?
@@ -51,6 +53,10 @@ Yayından önce videodan 6 kare al (0., 1., 3., 6., 10. saniye ve son kare). Her
 - [ ] Light leak ya da whip pan mi?
 
 ## Yapı ve metin
+- [ ] Ekranda teknik etiket (BPM, FPS, KARE, HOOK, SCENE 01, SPRING, RENDER, motor adı) var mı?
+- [ ] İlk 3 saniyede yavaş logo intro ya da boş başlık kartı var mı? 0. kare sessizken anlaşılmıyor mu?
+- [ ] Ekrandaki kanca yazısı seslendirmeyi kelimesi kelimesine mi tekrarlıyor?
+- [ ] Tüm sahneler tek bir monolitik fonksiyonda mı?
 - [ ] Kanca, sorun, üç özellik kartı, logo, CTA; eşit süreli sahneler mi?
 - [ ] "Tek prompt ile yapıldı", sıfırdan sayan dev rakam, "Introducing" rozeti var mı?
 - [ ] "Oyunun kurallarını değiştiren", "bir üst seviye", "devrim niteliğinde", "unlock", "seamless", "elevate" gibi ifadeler mi?

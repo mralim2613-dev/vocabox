@@ -197,16 +197,19 @@ Hər reklam bu skeletdən keçir. **1-ci və 5-ci addım hər reklamda məcburid
 
 ### 6.1 Hook — ilk 3 saniyənin 3 qatı
 
+> Hookun forması, vaxtlaması və animasiyası üçün üstün qayda: `reklam/video-sablon/HOOK_SISTEMI.md`. Qatlar yeni adlarla: **SHOW** (vizual), **WRITE** (mətn), **SAY** (səs) — bir-birini tamamlayır, ekran səsi sözbəsöz təkrarlamır.
+
 | Qat | Vocabox üçün güclü | Zəif (etmə) |
 |---|---|---|
-| **Vizual** | Yaxın bucaq, yaxşı işıq, telefonda qutuların hərəkəti, serialda pauza anı, dolu dəftər. | Uzaq kadr, qaranlıq otaq, statik ekran. |
-| **Mətn** (çoxu səssiz izləyir) | "Bilirəm… amma tam yox.", "Dəftər dolu. Yaddaş?", "Yenə bu söz?!" — maks. 3 söz eyni anda. | "Salam, bu gün sizə…" |
+| **Vizual (SHOW)** | Kadr 0-da artıq dolu kadr; 15-ci kadrdan (0,5 s) əvvəl hərəkət; real tətbiq ekranı, qutuların hərəkəti, serialda pauza anı, dolu dəftər. | Boş başlıq kartı, loqo intro, 2 s-dən uzun statik ekran, neon/hissəcik effektləri. |
+| **Mətn (WRITE)** (çoxu səssiz izləyir) | 0-cı kadrda hazır başlıq, **≤10 söz** (ideal 3–7), səssiz də mənalı: "Bilirəm… amma tam yox.", "Dəftər dolu. Yaddaş?", "Yenə bu söz?!" Altyazı ayrıca: 1–3 söz. | "Salam, bu gün sizə…"; səsin sözbəsöz təkrarı. |
 | **Səs** | Aykırı ifadə: "Söz öyrənmək problem deyil." / şəxsi hekayə: "3 dəfə ingilis dili kursuna yazıldım." | Uzun giriş, özünü təqdim. |
 
 **Qaydalar:**
 - **Hər video üçün 3 hook hazırla.** Videonu çək, sonra hook axtar. Eyni gövdə + 3 fərqli açılış = 3 test.
 - **Caption-un ilk sətri də hook-dur.** Oxunan caption izləmə müddətini artırır.
-- Altyazı ilk 3–5 saniyədə məcburidir; zoom-in/zoom-out ilə vizual hərəkət.
+- Altyazı məcburidir (yeni təhlükəsiz zonada, y ≤ 1248). Hərəkət: HIT → 15–20 kadr HOLD → BUILD (1–3 s), hər 2–4 s-də sıfırlama, idle Ken Burns 1→1,08.
+- Hər hook bir arxetipə əsaslanır (paradoks + işıq dönüşü, beat-grid morph, SAY/WRITE/SHOW, qapalı qayda, öz-özünə çəkilən sübut, maraq boşluğu) — `HOOK_SISTEMI.md` §4.
 - Bütün videolarda eyni rəng/altyazı stili (brend şablonu `reklam/sistem`-də saxlanılır).
 
 ### 6.2 Hekayə strukturu (5 addım)
@@ -454,7 +457,7 @@ Gündəlik: skripti yüksək səslə ən azı 10 dəfə; həftəlik "game tape" 
 ## 13. Hər yeni kreativ üçün qısa yoxlama
 
 - [ ] Hansı seqment və hansı məlumatlılıq səviyyəsi üçündür?
-- [ ] 3 hook variantı var (vizual + mətn + səs)?
+- [ ] 3 hook variantı var (SHOW + WRITE + SAY), kadr 0 səssiz də aydındır, `HOOK_SISTEMI.md` §10 yoxlaması keçib?
 - [ ] 5 addımdan ən azı 1-ci (diqqət) və 5-ci (hərəkət) var?
 - [ ] Funksiya → "yəni" faydasına çevrilib?
 - [ ] REKLAM_QAYDALARI bölmə 8-in yoxlama siyahısından keçib?
