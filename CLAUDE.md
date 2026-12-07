@@ -1,7 +1,7 @@
 # Vocabox — Claude üçün davam təlimatı
 
 > Bu fayl hər yeni sessiyada avtomatik oxunur. İstifadəçi Azərbaycan dilində yazır — **Azərbaycan dilində cavab ver.**
-> Son yenilənmə: 2026-12-04. İş branch-ı: `claude/vocabox-sales-marketing-strategy-jwhgpk`.
+> Son yenilənmə: 2026-12-07. İş branch-ı: `claude/vocabox-sales-marketing-strategy-jwhgpk`.
 
 ## 1. Rolun
 Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, məzmun planı, qısa şaquli reklam/kontent videoları (Reels/TikTok/Shorts).
@@ -12,6 +12,7 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 3. `MEZMUN_PLANI.md` — 26 günlük məzmun planı (✅ = hazır video).
 4. `reklam/video-sablon/HOOK_SISTEMI.md` — **hook (0–3 s) üçün üstün qayda** (istifadəçinin verdiyi "viral-animation-hooks" sənədi əsasında, orijinal: `reklam/sistem/viral-animation-hooks/SKILL.md`). Hook, təhlükəsiz zona, giriş/çıxış, qatlar, LUFS barədə ziddiyyətdə bu keçərlidir.
 5. `reklam/video-sablon/LAYIHE_VIDEO_TELIMATI.md` — video istehsal təlimatı (istifadəçinin verdiyi "layihe-video" skill-i).
+6. `reklam/hook-demo/` — yeni hook sisteminin canlı nümunəsi (10 köhnə videonun hook-u yenidən qurulub: `site/index.html` + `build_audio.py`). video01–06-nı şablon kimi götürmə, nümunə budur.
 
 ## 3. Sabit qərarlar (istifadəçi təsdiqləyib)
 - **CTA həmişə mesaja (DM) yönləndirir** (Instagram DM / TikTok mesajları). Videoda platforma adı/loqosu yoxdur; "Mesaj yaz" balonu (kağız təyyarə ikonu).
