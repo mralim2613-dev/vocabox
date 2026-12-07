@@ -1,5 +1,6 @@
 // Skriptlər üçün ortaq köməkçilər (Windows və Linux).
 import {spawnSync} from 'node:child_process';
+import {existsSync, readdirSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -25,3 +26,16 @@ export function bayraqlar(argv) {
   }
   return o;
 }
+
+// Brauzer: REMOTION_BROWSER dəyişəni və ya bulud mühitindəki hazır Chrome Headless Shell (/opt/pw-browsers).
+// Tapılmasa undefined → Remotion öz brauzerini yükləyir (şəbəkə lazımdır).
+export const BRAUZER = (() => {
+  if (process.env.REMOTION_BROWSER) return process.env.REMOTION_BROWSER;
+  const kok = '/opt/pw-browsers';
+  if (!existsSync(kok)) return undefined;
+  for (const d of readdirSync(kok).filter((x) => x.startsWith('chromium_headless_shell-')).sort().reverse()) {
+    const f = path.join(kok, d, 'chrome-headless-shell-linux64', 'chrome-headless-shell');
+    if (existsSync(f)) return f;
+  }
+  return undefined;
+})();

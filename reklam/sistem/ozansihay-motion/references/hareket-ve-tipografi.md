@@ -33,10 +33,10 @@ Her şeye aynı eğriyi ve aynı süreyi vermek klişenin en yaygın biçimidir.
 ## 3. Süre ve kare hesapları
 
 - 30 fps'te 0,1 sn = 3 kare, 0,3 sn = 9 kare, 1 sn = 30 kare.
-- Girişler çıkışlardan uzun olsun. Çıkış, girişin yaklaşık yüzde 60-75'i kadar sürsün.
+- Girişler çıkışlardan uzun olsun. Çıkış, girişin yaklaşık yüzde 60-75'i kadar sürsün. *(HOOK_SISTEMI: giriş ~20 kadr spring, çıxış ~10–12 kadr.)*
 - Sahneler arası hız farkı en az 3 kat. Hep aynı tempo, tempo olmaması demektir.
 - İlk hareket 0. karede başlamasın. 3-9 kare bekle, izleyici ekrana yerleşsin.
-- **Her sahnede en az 1 saniye hiçbir şey kıpırdamasın.** Sahne evreleri: kurulum, nefes, çözülme. Her şeyi kuruluma yığma.
+- **Her sahnede en az 1 saniye hiçbir şey kıpırdamasın.** Sahne evreleri: kurulum, nefes, çözülme. Her şeyi kuruluma yığma. *(HOOK_SISTEMI ilə dəyişib: HIT-dən sonra 15–20 kadr HOLD, idle hərəkət davam edir; heç bir kadr 2 s-dən çox tam sabit qalmır.)*
 - Aynı anda tek dikkat odağı. Sıralamayı önem sırasına göre yap.
 - Olay listesini kare numaralı yaz (başlangıç dahil, bitiş hariç) ve sabit kalan aralıkları da yaz. Prototipte önce en zor 5-8 saniyeyi çıkar, bütün videoyu sonra bitir.
 

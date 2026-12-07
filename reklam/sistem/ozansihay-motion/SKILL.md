@@ -3,6 +3,10 @@ name: "ozansihay-motion"
 description: Claude ile motion graphics, kinetik tipografi, harita animasyonu, explainer, intro, Reels ve Shorts videosu üretirken şablon görünümünden kaçınıp konuya özgü, karar verilmiş bir sanat yönetimi kurar. Kullanıcı video, animasyon, motion, tipografi animasyonu, harita animasyonu, intro, lansman videosu, hareketlendir, Claude Motion ya da MP4 render dediğinde, hatta sadece bir fikri videoya çevirmek istediğinde mutlaka kullan. Brif, üç yön, stil kartı, hareket çizelgesi, klişe testi ve Türkçe tipografi denetimiyle çalışır.
 ---
 
+> **Qeyd (2026-12-07):** Hook (ilk 0–3 s), Ken Burns/nəfəs, pop/elastik (spring), altyazı yeri, təhlükəsiz zona,
+> giriş/çıxış müddəti, LUFS və durğunluq barədə `reklam/sistem/HOOK_SISTEMI.md` üstündür (bölmə 11). Ziddiyyətdə onu tətbiq et.
+
+
 # Motion Yönetmeni
 
 Claude'a "güzel bir animasyon yap" dediğinde çoğu zaman aynı videoyu alırsın: koyu zemin, mor parıltı, aşağıdan kayan başlık, ortalanmış kartlar. Sebep yeteneksizlik değil, kararsızlık. Sen seçmediğin her şeyi (font, renk, eğri, düzen) model istatistiksel ortalamadan seçer. Bu skill o kararları sana geri verir.
@@ -83,7 +87,7 @@ Hareketin üç meşru işi var: dikkat yönlendirmek, ilişki göstermek, deği�
 - Eğriyi kamera fiziğinden seç, her şeye aynı eğriyi ve süreyi verme. Ağır kalkışlı dolly, hızlanarak terk eden çıkış, sıfır easing'li sert kesme farklı karakterlerdir.
 - Her sahnede en az bir saniye hiçbir şey kıpırdamasın. Durgunluk hareketin anlamını verir.
 - Aynı anda tek dikkat odağı. Sıralamayı DOM sırasına göre değil önem sırasına göre yap.
-- Girişler çıkışlardan uzun olsun. İlk hareket 0. karede başlamasın.
+- Girişler çıkışlardan uzun olsun. İlk hareket 0. karede başlamasın. *(HOOK_SISTEMI: hook başlığı 0-cı kadrda hazırdır; ilk görünən hərəkət 3–12-ci kadrda.)*
 - Animasyonu kare numarasının fonksiyonu olarak yaz (`references/kare-saati.md`). Zamana bağlı CSS animasyonu ve `setTimeout` render'da kayar.
 
 Eğri tablosu, süre hesapları ve kamera fiziği: `references/hareket-ve-tipografi.md`.

@@ -19,11 +19,13 @@ Bu videonu hazırla: [SKRİPT NÖMRƏSİ və BAŞLIQ — REKLAM_SKRIPTLERI_v1.md
 İşə başlamazdan əvvəl bunları tam oxu:
 1. REKLAM_QAYDALARI.md — məcburi reklam qaydaları (Q1–Q6, 3 əsas funksiya, CTA).
 2. REKLAM_SKRIPTLERI_v1.md — seçilmiş skriptlər.
-3. reklam/sistem/Claude Animasyon Sistemi.md — iş axını (hekayə → səs → səhnə planı → kod → yoxlama).
-4. reklam/sistem/ozansihay-motion/SKILL.md və references/ — stil kartı, hərəkət, tipografiya,
+3. reklam/sistem/HOOK_SISTEMI.md — ilk 0–3 saniyənin (hook) qaydaları. Hook, açılış, təhlükəsiz zona,
+   giriş/çıxış, spring, altyazı yeri, LUFS və durğunluq barədə BU FAYL ÜSTÜNDÜR (bölmə 11, 13).
+4. reklam/sistem/Claude Animasyon Sistemi.md — iş axını (hekayə → səs → səhnə planı → kod → yoxlama).
+5. reklam/sistem/ozansihay-motion/SKILL.md və references/ — stil kartı, hərəkət, tipografiya,
    klişe testi. Türkcə üçün olan yoxlamaları Azərbaycan dilinə uyğunlaşdır (az-AZ, ə/Ə, İ/ı).
-5. reklam/AGENT_VIDEO_PROMPT.md (bu fayl) — quraşdırma, əmrlər, tələlər, əvvəlki videolar.
-6. Şablon: reklam/remotion/src/sablon/Video.tsx və src/ortak/. Nümunə səhnə planı:
+6. reklam/AGENT_VIDEO_PROMPT.md (bu fayl) — quraşdırma, əmrlər, tələlər, əvvəlki videolar.
+7. Şablon: reklam/remotion/src/sablon/Video.tsx və src/ortak/ (hook.ts, Qatlar.tsx). Nümunə səhnə planı:
    reklam/skript5/sahne_plani.md. (skript1/skript5 Windows şriftləri işlədir — yalnız istinad.)
 
 Addımlar və təsdiq nöqtələri (hər TƏSDİQ-də dayan, istifadəçidən cavab gözlə):
@@ -31,19 +33,26 @@ Addımlar və təsdiq nöqtələri (hər TƏSDİQ-də dayan, istifadəçidən ca
    işlət və şəklə bax (Azərbaycan hərfləri düzgün çıxmalıdır). Alınmasa, xətanı istifadəçiyə de.
 A. Səs mətni (Azərbaycan dili, 20–30 san., ~45–60 söz). İlk cümlə konkret ziddiyyət, ortada
    dönüş, son cümlə ilk cümləni bağlasın, sonra bir cümlə çağırış. Q1–Q6-nı yoxla.
-B. Stil kartı (skill §4) və səhnə planı (hər sətir: "ekranda nə var?") →
-   reklam/skriptN/sahne_plani.md. Aşağıdakı "Videolar" cədvəlindəki bütün videolardan ən azı
+   İlk cümlə = hookun SAY-i. 3 hook yaz (H1 əsas, H2/H3 test): hər biri üçün WRITE başlığı
+   (≤10 söz, səsi sözbəsöz təkrarlamır) və arxetip (HOOK_SISTEMI.md bölmə 4–5). Gövdə eyni qalır.
+B. Stil kartı (skill §4), "Hook 0–3 s" storyboard-u (H1/H2/H3, HOOK_SISTEMI.md bölmə 3) və səhnə
+   planı (hər sətir: "ekranda nə var?") → reklam/skriptN/sahne_plani.md. Aşağıdakı "Videolar" cədvəlindəki bütün videolardan ən azı
    3 oxda fərqlən. → TƏSDİQ (mətn + plan birlikdə).
 C. Səs: ElevenLabs creative_generate_speech, səs "Abbas" (voice_id IVMbfLv3KqUc4qDj6Yif),
    model eleven_v4, generations_count = 1. creative_get_generations ilə full_res_url al.
    public/skriptN/metin.txt yaz (hər sətir səsdəki bir fasiləyə qədər olan cümlə), sonra:
    `node ses.mjs skriptN "<full_res_url>"`. Say uyğun gəlməsə metin.txt-ni düzəlt və təkrarla.
 D. src/sablon → src/skriptN kopyala, VERI/SES yollarını dəyiş, görünüşü stil kartına görə qur.
-   İlk 2–3 sətri kodla: `node kadr.mjs skriptN --kadrlar 30,90,150 --pano`, şəkillərə özün bax,
-   düzəlt, sonra istifadəçiyə göstər. → ÇİZİM DİLİ TƏSDİQİ.
-E. Bütün videonu kodla. `node kadr.mjs skriptN --say 48` ilə yoxla, ən azı iki tur düzəlt.
-F. `node render.mjs skriptN` → cikti/skriptN.mp4. `node kadr.mjs skriptN --klise` → klişe testi.
-G. Təhvil: cikti/skriptN.mp4 + panolar; "Nə etdim" (3–5 qərar və səbəbi), klişe balı, bilinən
+   ƏVVƏL HOOKU kodla (hookH1/H2/H3, SAHNELER cədvəli): `node kadr.mjs skriptN --hookpano` (və
+   `--hook H2`, `--hook H3`) → kadr 0 tam oxunur? ilk hərəkət 3–12-ci kadrda? HOLD var? zona içində?
+   Sonra ilk 2–3 sətri: `node kadr.mjs skriptN --kadrlar 30,90,150 --pano`. Şəkillərə özün bax,
+   düzəlt, sonra istifadəçiyə göstər (hook vərəqləri + pano). → ÇİZİM DİLİ TƏSDİQİ.
+E. Bütün videonu kodla. `node kadr.mjs skriptN --say 40 --zona` ilə yoxla, ən azı iki tur düzəlt.
+   HOOK_SISTEMI.md bölmə 10.3 siyahısını keç, ən böyük 3 vizual qüsuru düzəlt.
+F. `node render.mjs skriptN` → cikti/skriptN.mp4 (səs −14 LUFS, sonda hook QA avtomatik işləyir:
+   ❌ varsa düzəlt). H2/H3: `node render.mjs skriptN --hook H2` → cikti/skriptN_H2.mp4.
+   Üz qabığı: `node kadr.mjs skriptN --uzqabigi` (= 0-cı kadr). `node kadr.mjs skriptN --klise` → klişe testi.
+G. Təhvil: cikti/skriptN.mp4 (+ _H2, _H3) + üz qabığı + panolar + hook QA nəticəsi; "Nə etdim" (3–5 qərar və səbəbi), klişe balı, bilinən
    qüsurlar, doğrulanmayanlar ("səsi eşidə bilmirəm"), stil kartının tək sətirlik xülasəsi,
    xərclənən kredit. Bu fayldakı "Videolar" cədvəlinə sətir əlavə et.
 H. Bulud/telefon sessiyasındasansa: nəticələri commit et və push et (mp4, panolar, kod, plan),
@@ -71,10 +80,13 @@ reklam/
   remotion/
     ses.mjs                    səs yüklə → sükut analizi → setirler.json → kelimeler.json
     zamanlar.mjs               setirler.json + metin.txt → kelimeler.json (ses.mjs çağırır)
-    kadr.mjs                   tək kadr / pano / klişe kadrları / şrift testi (brauzersiz)
-    render.mjs                 tam video: səssiz render + səs (ffmpeg) → cikti/skriptN.mp4
+    kadr.mjs                   tək kadr / pano / hook vərəqi / üz qabığı / klişe / şrift testi (brauzersiz)
+    render.mjs                 tam video: səssiz render + səs −14 LUFS (ffmpeg) + hook QA → cikti/skriptN[_H2].mp4
+    hookqa.mjs                 hook QA: hərəkət < 15 kadr, sabit > 2 s, LUFS/pik
     ortak.mjs                  skriptlər üçün köməkçilər
-    src/ortak/                 fontlar.ts (FONT, useFontlar, olc), zaman.ts (an, kamera, əyrilər), FontTesti
+    src/ortak/                 fontlar.ts (FONT, useFontlar, olc), zaman.ts (an, kamera, əyrilər), FontTesti,
+                               hook.ts (spring presetləri, gir/cix, ZONA, kenBurns, nefes, SAHNELER, --hook),
+                               Qatlar.tsx (Fon, Ton, GrenVinyet, Altyazi, ZonaXetleri)
     src/sablon/                yeni video üçün şablon
     src/pano/                  pano kompozisiyası
     src/skriptN/               index.ts, Video.tsx
@@ -99,16 +111,32 @@ node ses.mjs skriptN "https://elevenlabsusercontent.com/...content.mp3?..."
 node kadr.mjs skriptN --kadrlar 30,90,150 --pano
 ```
 ```bash
-node kadr.mjs skriptN --say 48
+node kadr.mjs skriptN --hookpano
+```
+```bash
+node kadr.mjs skriptN --hook H2 --hookpano
+```
+```bash
+node kadr.mjs skriptN --say 40 --zona
 ```
 ```bash
 node render.mjs skriptN
 ```
 ```bash
+node render.mjs skriptN --hook H2
+```
+```bash
+node kadr.mjs skriptN --uzqabigi
+```
+```bash
+node hookqa.mjs cikti/skriptN.mp4
+```
+```bash
 node kadr.mjs skriptN --klise
 ```
 
-Çıxışlar: `cikti/skriptN_kadrlar.jpg`, `cikti/skriptN_pano.jpg`, `cikti/skriptN_klise.jpg`, `cikti/skriptN.mp4`.
+Çıxışlar: `cikti/skriptN_kadrlar.jpg`, `cikti/skriptN_pano.jpg`, `cikti/skriptN_hook.jpg`, `cikti/skriptN_uz-qabigi.png`,
+`cikti/skriptN_klise.jpg`, `cikti/skriptN.mp4` (H2/H3 üçün adda `_H2`/`_H3`).
 Şəkillərə `Read` aləti ilə bax.
 
 ---
@@ -132,6 +160,7 @@ Hər `Video.tsx`-də `useFontlar()` çağır (render şriftlər yüklənənə q�
 
 - **Tələblər:** sessiyada ElevenLabs connector-u olmalıdır (creative_generate_speech, creative_get_generations). Yoxdursa, dayan və istifadəçiyə de.
 - **Şəbəkə:** `registry.npmjs.org` (npm ci), Remotion-un Chrome Headless Shell yükləməsi (ilk render-də avtomatik), `elevenlabsusercontent.com` (səs). Biri bağlıdırsa, xətanı olduğu kimi istifadəçiyə yaz.
+- **Brauzer:** `kadr.mjs`/`render.mjs` `/opt/pw-browsers`-dakı hazır Chrome Headless Shell-i özü tapır (və ya `REMOTION_BROWSER=/yol`). Yoxdursa Remotion özü yükləyir.
 - **Chrome işləmirsə (Linux kitabxanaları):** `npx remotion browser ensure` işlət. Yenə alınmasa, xəta mətnini göstər.
 - **Render müddəti:** 24 san. video ~3–6 dəq. Arxa planda işlət.
 - **Təhvil:** commit + push. Video GitHub-da açılır. Fayl ölçüsü adətən 5–20 MB-dır.
@@ -148,7 +177,10 @@ Hər `Video.tsx`-də `useFontlar()` çağır (render şriftlər yüklənənə q�
 5. **Söz vaxtları təxminidir:** cümlə sərhədləri ölçülür, cümlə içində sözlər hərf sayına görə paylanır. Hesabatda yaz.
 6. **Mətn eni:** SVG-də sözün yerini `olc()` ilə hesabla, təxmini hərf eni ilə yox.
 7. **Kamera keçidində** yaxın plana girərkən iri obyektlər (baş, əl) bir anlıq kadrı doldura bilər. Panoda yoxla.
-8. **Altyazı zonası:** səs altyazısı y≈1478–1560-dadır. Yaxın planda heç nə onun altına girməsin.
+8. **Altyazı və təhlükəsiz zona (HOOK_SISTEMI.md bölmə 9):** altyazı `top 1150`, x 192–888, 56 px, ≤16 simvol
+   (`Altyazi` komponenti). Vacib hər şey x 96–888, y 288–1248-də. skript1/skript5 köhnə zonadadır (y≈1478) — yalnız istinad.
+9. **Hook QA həddi:** `hookqa.mjs` kadrları 108×192 boz rəngdə müqayisə edir, hədd 0,8 (gren ~0,08 verir).
+   Çox yavaş idle hərəkət (yalnız Ken Burns) "sabit" sayıla bilər — hər 2–4 s-də yeni element/yazı/kamera hərəkəti qoy.
 
 ---
 

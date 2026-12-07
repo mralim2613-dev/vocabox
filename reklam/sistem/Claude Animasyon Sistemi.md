@@ -1,5 +1,9 @@
 # Claude ile Animasyon Video Sistemi
 
+> **Qeyd (2026-12-07):** Hook (ilk 0–3 s), Ken Burns/nəfəs, pop/elastik (spring), altyazı yeri, təhlükəsiz zona,
+> giriş/çıxış müddəti, LUFS və durğunluq barədə `reklam/sistem/HOOK_SISTEMI.md` üstündür (bölmə 11). Ziddiyyətdə onu tətbiq et.
+
+
 Kısa dikey animasyon videoları (30-60 saniye) nasıl yapılır? Bu dosya yöntemi baştan sona anlatıyor. Yanındaki `ornekler` klasöründe bu yöntemle yapılmış 4 video var.
 
 **Fikrin özeti:** Yapay zeka yalnız seste kullanılıyor. Görüntülerin tamamı kod: Claude, sahneleri SVG ile çizip React ile oynatıyor. Görsel üretim modeli de video modeli de yok.

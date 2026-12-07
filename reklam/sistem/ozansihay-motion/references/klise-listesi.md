@@ -31,13 +31,13 @@ Yayından önce videodan 6 kare al (0., 1., 3., 6., 10. saniye ve son kare). Her
 ## Hareket
 - [ ] Her öğe aşağıdan fade + slide-up ile mi giriyor?
 - [ ] Her şeyde aynı eğri ve aynı süre mi?
-- [ ] Back.out pop, bounce ya da elastic var mı?
-- [ ] Arka plan sürekli nefes alıyor mu?
-- [ ] Her görsele Ken Burns zoom mu uygulanmış?
+- [ ] Back.out pop, bounce ya da elastic var mı? *(HOOK_SISTEMI: `back` easing yox; yalnız crisp/energetic/playful spring presetləri, yerində)*
+- [ ] Arka plan sürekli nefes alıyor mu? *(HOOK_SISTEMI: ±1–2% nəfəs və parallaks icazəlidir — klişe sayılmır)*
+- [ ] Her görsele Ken Burns zoom mu uygulanmış? *(HOOK_SISTEMI: yavaş Ken Burns 1→1,08 idle hərəkət kimi tövsiyə olunur; klişe yalnız tək hərəkət odursa)*
 - [ ] Hiç durmayan kareler mi var? (Her sahnede bir saniyelik sessiz durgunluk olmalı.)
 
 ## Altyazı
-- [ ] Kelime kelime pop, sarı aktif kelime ya da emoji mi?
+- [ ] Kelime kelime pop, sarı aktif kelime ya da emoji mi? *(HOOK_SISTEMI: altyazıda deyilən söz yaşıl vurğulu ola bilər; pop və emoji yox)*
 - [ ] Her kelimede renk mi değişiyor?
 
 ## Ses
