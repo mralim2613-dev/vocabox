@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {episodeOrder,selectEpisodeCards} from '../src/episode-decks.mjs';
+const cards=[{id:1,episodeTag:'0102'},{id:2,episodeTag:'0201'},{id:3,episodeTag:'0101'},{id:4,episodeTag:'0101'}];
+test('season precedes episode in chronology',()=>assert.ok(episodeOrder('0201')<episodeOrder('0102')));
+test('auto stays in earliest unseen episode',()=>assert.deepEqual(selectEpisodeCards(cards,{random:()=>0}).map(c=>c.id),[4,3]));
+test('auto advances after first exposure',()=>assert.equal(selectEpisodeCards(cards,{hasSeen:c=>c.id>=3})[0].id,2));
+test('manual starts at selected episode',()=>assert.equal(selectEpisodeCards(cards,{mode:'manual',startTag:'0201'})[0].id,2));
+test('level mode includes seen cards and prioritizes earliest episode',()=>assert.equal(selectEpisodeCards(cards,{mode:'level',hasSeen:()=>true}).length,2));
+test('invalid tags rejected',()=>assert.throws(()=>episodeOrder('0001')));
