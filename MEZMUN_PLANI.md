@@ -166,6 +166,11 @@ Məqsəd: izləyiciyə **niyə** unutduğunu və **niyə** təkrarın işlədiyi
 
 ---
 
+### Plandan kənar
+| # | Seriya · dil · funksiya | Mövzu | Hook (WRITE) | CTA |
+|---|---|---|---|---|
+| **A-1** | B · EN · S1–3 · F1, F2 | ✅ **Hazırdır (video07):** Abituriyent — problem qaydalarda deyil, söz bazasındadır; bütün siniflərin ingilis sözləri hazır dəstlərdə | H1 "Qrammatika ✓ Bəs sözlər?" | "Səviyyəni mesajla yaz, dəstini göstərək" |
+
 ## 4. Story planı (hər gün 3–5 story)
 
 Story-lər isti auditoriya (S4–5) üçündür: reel-i görənləri DM-ə gətirir.

@@ -34,8 +34,10 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 | 4 | video04-leitner | Leitner qutuları (6 qutu, +1/−1) | 4 |
 | 5 | video05-alman-imtahan | Alman dili, imtahana hazırlaşanlar | 18 əvəzinə |
 | 6 | video06-sehvler | Söz öyrənəndə 3 səhv | 6 |
+| 7 | video07-abituriyent | Abituriyent: problem qaydalarda deyil, sözlərdədir (EN, yeni hook sistemi ilə ilk tam video) | plandan kənar |
 
 ## 5. Açıq məsələlər / növbəti addımlar
+- **Abituriyent seqmenti (2026-12-12):** sahib təsdiqlədi ki, dəstlərə bütün siniflərin ingilis sözləri daxildir. Tətbiqdə sinif seçimi ekranı yoxdur, ona görə videoda yalnız səviyyə (CEFR) ekranı göstərilir. Köhnə flow `6hkKJJWx8s3hvNRtbnqr`-ə giriş yoxdur, yeni flow: `nlfgFfazCetgkNxzQkuF`.
 - **Növbəti video:** 7-ci gün (serialdan lüğət) video02 ilə üst-üstə düşür → istifadəçiyə 8-ci günə (Almaniyada ilk həftə 5 söz) keçmək təklif olunub, **cavab gözlənilir**.
 - **video03:** ingiliscə ifadələri Azərbaycan səsi oxuyur — aksent riski. Təklif: ingiliscə hissələri ingilisdilli səslə yaradıb calamaq. Cavab gözlənilir.
 - video02: pleyer saatı saniyədə ~10 s irəliləyir (kiçik qüsur, istəsə düzəldilə bilər, səs krediti tələb etmir).

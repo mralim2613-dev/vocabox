@@ -1,0 +1,6 @@
+video07 — Abituriyent (ingilis dili) — lisenziyalar
+Səsləndirmə: ElevenLabs, model eleven_v4, səs "Abbas - Engaging Delivery" (voice_id IVMbfLv3KqUc4qDj6Yif), tək take (flow nlfgFfazCetgkNxzQkuF, gen PCgAJrBJc1rrBf5XxPNa). Söz vaxtları: TTS hizalaması.
+Fon musiqisi: Epidemic Sound — "No Ice", Dylan Sitts (bəstəkar/prodüser: Dylan Sitts). Trekin əvvəlindən.
+Effektlər (Epidemic Sound): "Objects, Writing, Pen, Check, Singular, Classic"; "Communications, Phonograph, Vinyl, Record Scratch 07"; "Swooshes, Whoosh, Soft Hit, Short"; "User Interface, Click, UI Buttons, Confirm, Dull".
+Şəkillər: Vocabox loqosu (public/favicon.svg) və tətbiqin real ekranları (lokal veb versiya, Playwright 390×844 @3x) — layihənin öz materialları.
+Epidemic Sound materialları hesabın lisenziyası ilə işlənir; paylaşmadan əvvəl kanalın Epidemic Sound hesabına bağlı olduğunu yoxlayın. Musiqi və effekt faylları (dl/) repoya əlavə edilmir.

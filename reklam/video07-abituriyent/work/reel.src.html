@@ -1,0 +1,275 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8">
+<!--
+  video07 — Abituriyent: "Problem qaydalarda deyil, sözlərdədir" (ingilis dili).
+  Şablon: reklam/video-sablon/reel.src.sablon.html (HOOK_SISTEMI.md, 2026-12-04).
+  Üslub: imtahan mətni + laym marker (fosforlu qələm) xətləri; izlənən obyekt = "crucial" sözü.
+  Qaydalar yalnız şərhdə: kadr 0 = üz qabığı, hərəkət <15-ci kadr, HIT-HOLD-BUILD, ≤2 s sabit kadr yoxdur,
+  zona x 96–888 / y 288–1248, altyazı y 1150.
+-->
+<style>
+:root{--p:#204E40;--pd:#15382D;--pl:#EEF2E9;--y:#D8ED9B;--yd:#8FD463;--tx:#172F29;--mu:#6B7872;--gr:#16A34A;--red:#A33C3C}
+html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:#f5f4ef;font-family:Inter,sans-serif;color:var(--tx)}
+#bg{position:absolute;inset:0}
+#world{position:absolute;inset:0;transform-origin:540px 768px}
+.sc{position:absolute;inset:0;display:none}
+.el{position:absolute;will-change:transform,opacity,filter}
+.h{position:absolute;left:192px;right:192px;text-align:center;font-weight:800;letter-spacing:-1.5px;line-height:1.08}
+.card{background:#fff;border-radius:36px;box-shadow:0 18px 50px rgba(32,78,64,.13),0 0 0 2px var(--pl)}
+.pill{border-radius:999px;font-weight:800;font-size:44px;padding:12px 30px;white-space:nowrap}
+.shot{border-radius:28px;box-shadow:0 18px 50px rgba(32,78,64,.16),0 0 0 2px var(--pl);overflow:hidden;background:#fff}
+.shot img{display:block;width:100%}
+/* imtahan vərəqi */
+#qcard{left:120px;top:560px;width:768px;height:520px;overflow:hidden}
+#qcard .rule{position:absolute;left:56px;right:56px;height:2px;background:#E7ECE4}
+#qlab{position:absolute;left:56px;top:40px;font-size:30px;font-weight:700;color:var(--mu);letter-spacing:.5px}
+#qtxt{position:absolute;left:56px;right:40px;top:96px;font-size:68px;font-weight:700;line-height:96px;white-space:nowrap;letter-spacing:-1px;color:var(--tx)}
+#qtxt>span{position:relative;display:inline-block}
+.tk{position:absolute;left:50%;top:-30px;width:46px;height:46px;margin-left:-23px}
+#wd{z-index:2}
+#mk{position:absolute;left:-10px;right:-10px;top:14px;bottom:10px;background:rgba(163,60,60,.22);border-radius:10px;transform-origin:0 50%;z-index:-1}
+#ul{position:absolute;left:0;right:0;bottom:8px;height:0;border-bottom:5px dashed rgba(163,60,60,.55)}
+#qm{position:absolute;left:-34px;top:64px;width:76px;height:76px;border-radius:50%;background:var(--red);color:#fff;font-size:52px;font-weight:800;text-align:center;line-height:76px}
+.opt{position:absolute;left:56px;width:656px;height:62px;display:flex;align-items:center;gap:22px}
+.opt b{width:56px;height:56px;border-radius:14px;background:var(--p);color:#fff!important;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:var(--p)}
+.opt i{display:block;height:18px;border-radius:9px;background:#CBD5C6}
+/* marker vurğusu */
+.mark{position:relative;display:inline-block;z-index:1}
+.mark i{position:absolute;left:-14px;right:-14px;top:18%;bottom:6%;background:var(--y);border-radius:12px;transform-origin:0 50%;z-index:-1}
+.chip{position:absolute;background:#fff;border-radius:999px;box-shadow:0 8px 22px rgba(32,78,64,.12),0 0 0 2px var(--pl);font-weight:700;font-size:36px;padding:12px 26px;white-space:nowrap;color:var(--tx)}
+.chip.hot{background:var(--red);color:#fff;box-shadow:0 10px 26px rgba(163,60,60,.3)}
+/* qutular */
+.bx{position:absolute;top:330px;width:96px;height:96px;border-radius:24px;background:#fff;box-shadow:0 0 0 3px var(--pl),0 10px 24px rgba(32,78,64,.1);font-size:46px;font-weight:800;color:var(--p);display:flex;align-items:center;justify-content:center}
+.tok{position:absolute;top:452px;height:64px;border-radius:999px;font-size:34px;font-weight:800;padding:0 24px;display:flex;align-items:center;white-space:nowrap}
+.stk{position:absolute;left:44px;width:430px;height:8px;border-radius:6px;background:var(--red);transform-origin:0 50%}
+.tap{position:absolute;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px var(--p),0 10px 24px rgba(0,0,0,.18);z-index:5}
+.tap i{position:absolute;inset:16px;border-radius:50%;background:var(--y)}
+#tone{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
+#sweep{position:absolute;inset:0;pointer-events:none}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.04;pointer-events:none}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 820px 1250px at 50% 46%,rgba(0,0,0,0) 62%,rgba(23,47,41,.16) 100%)}
+#cap{position:absolute;left:192px;right:192px;top:1150px;text-align:center;font-weight:800;font-size:56px;line-height:70px;z-index:10}
+#cap b{display:inline-block;padding:0 12px;margin:0 2px;border-radius:14px;text-shadow:0 0 12px #f5f4ef,0 2px 0 #f5f4ef}
+#cap b.on{background:var(--gr);color:#fff;text-shadow:none}
+#prog{position:absolute;left:0;bottom:0;height:10px;background:var(--p);z-index:11}
+</style></head><body>
+<div id="bg"></div>
+<div id="world">
+ <!-- HOOK: imtahan mətni; qrammatika ✓, bir söz hər şeyi dayandırır -->
+ <div class="sc" id="HOOK">
+  <div class="h el" id="hT" style="top:300px;font-size:88px">Qrammatika <span style="color:var(--gr)">✓</span><br><span style="color:var(--red)">Bəs sözlər?</span></div>
+  <div class="card el" id="qcard">
+   <div class="rule" style="top:190px"></div><div class="rule" style="top:286px"></div><div class="rule" style="top:382px"></div>
+   <div id="qlab">Mətni oxu və cavabı seç</div>
+   <div id="qtxt">Good teamwork <span id="g_is">is<svg class="tk" id="tk1" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#16A34A"/><path d="M13 24l7 7 13-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><br><span id="wd"><span id="mk"></span><span id="ul"></span>crucial<span class="el" id="qm">?</span></span> <span id="g_for">for<svg class="tk" id="tk2" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#16A34A"/><path d="M13 24l7 7 13-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span> success.</div>
+   <div class="opt el" id="o1" style="top:420px"><b>A</b><i style="width:300px"></i><b style="margin-left:40px">B</b><i style="width:220px"></i></div>
+  </div>
+ </div>
+ <!-- S2: problem qrammatikada deyil, söz bazasındadır -->
+ <div class="sc" id="S2">
+  <div class="h el" id="g1" style="top:360px"><span class="pill" style="display:inline-block;font-size:60px;background:#fff;color:var(--p);box-shadow:0 0 0 3px var(--pl)">Qrammatika ✓</span></div>
+  <div class="h el" id="g2" style="top:560px;font-size:100px;letter-spacing:-2.5px"><span class="mark"><i id="g2m"></i>Söz bazası</span></div>
+  <div class="h el" id="s2c" style="top:820px"><span class="chip hot" style="position:static;display:inline-block;font-size:52px;padding:16px 40px">crucial</span></div>
+ </div>
+ <!-- S3: bütün siniflərin sözləri → hazır dəst (real ekran) -->
+ <div class="sc" id="S3">
+  <div class="h el" id="s3T" style="top:300px;font-size:80px">Bütün siniflər.<br><span class="mark"><i id="s3m"></i>Hazır dəst.</span></div>
+  <div id="rain"></div>
+  <div class="shot el" id="sel" style="left:188px;top:930px;width:700px"><img src="__IMG_select__"></div>
+ </div>
+ <!-- S4: siyahı yığmırsan → səviyyəni seç (real ekran) -->
+ <div class="sc" id="S4">
+  <div class="card el" id="list" style="left:200px;top:400px;width:680px;height:470px;padding:0">
+   <div style="position:absolute;left:56px;top:44px;font-size:34px;font-weight:800;color:var(--mu)">Söz siyahım</div>
+   <div style="position:absolute;left:56px;top:118px;font-size:46px;line-height:76px;font-weight:600;color:var(--tx)">1. crucial — ?<br>2. achieve — ?<br>3. reliable — ?<br>4. …</div>
+   <div class="stk" id="stk0" style="top:150px"></div><div class="stk" id="stk1" style="top:226px"></div><div class="stk" id="stk2" style="top:302px"></div>
+  </div>
+  <div class="shot el" id="pan" style="left:220px;top:296px;width:640px">
+   <img src="__IMG_setup_all__"><img id="panB" src="__IMG_setup_b2__" style="position:absolute;left:0;top:0">
+  </div>
+  <div class="tap el" id="tap4"><i></i></div>
+ </div>
+ <!-- S5: Leitner — irəli / bir qutu geri (real kart) -->
+ <div class="sc" id="S5">
+  <div id="boxes"></div>
+  <div class="tok el" id="tokG" style="background:var(--p);color:#fff">✓ bildiyin</div>
+  <div class="tok el" id="tokR" style="background:var(--red);color:#fff">crucial</div>
+  <div class="shot el" id="cardS" style="left:335px;top:540px;width:410px">
+   <img src="__IMG_back_c__"><img id="cardW" src="__IMG_wrong_c__" style="position:absolute;left:0;top:0">
+  </div>
+  <div class="el" id="fbz" style="left:220px;top:900px;width:640px;border-radius:24px;background:#fff;box-shadow:0 16px 40px rgba(163,60,60,.25),0 0 0 4px #A33C3C;overflow:hidden"><img src="__IMG_fb__" style="display:block;width:100%"></div>
+  <div class="tap el" id="tap5"><i></i></div>
+ </div>
+ <!-- CTA: mesaj yaz -->
+ <div class="sc" id="CTA">
+  <div class="el" id="logo" style="left:465px;top:320px;width:150px;height:150px">__LOGO__</div>
+  <div class="h el" id="ctaN" style="top:490px;font-size:64px">Vocabox</div>
+  <div class="h el" id="lvT" style="top:580px;font-size:44px;font-weight:700;color:var(--mu)">Səviyyən hansıdır?</div><div id="lv"></div>
+  <div class="el" id="bub" style="left:240px;top:830px;width:600px;height:150px;border-radius:44px 44px 44px 12px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;gap:26px;font-size:62px;font-weight:800;box-shadow:0 18px 44px rgba(32,78,64,.3)">
+   <svg id="plane" width="66" height="66" viewBox="0 0 24 24"><path d="M2.5 11.2 21 3.3l-6.4 17.4-3.2-7.1-8.9-2.4Z" fill="#D8ED9B"/><path d="M11.4 13.6 21 3.3" stroke="#204E40" stroke-width="1.6"/></svg>Mesaj yaz</div>
+  <div class="tap el" id="tapC"><i></i></div>
+ </div>
+</div>
+<div id="tone"></div><div id="sweep"></div>
+<canvas id="grain" width="540" height="960"></canvas><div id="vig"></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+const WORDS=__WORDS__,HOOK='__HOOK__'||'H1',FPS=30,OFF=0.4,LEAD=2/30;
+const TT=Math.ceil((WORDS.at(-1).end+OFF+2)*FPS)/FPS;
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x;
+const eio=x=>x<.5?4*x**3:1-(-2*x+2)**3/2;
+const ein=x=>x*x*x;
+const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const SPRING={crisp:{d:200,k:300,m:1},energetic:{d:14,k:200,m:.8},playful:{d:6,k:180,m:.4}};
+const _sc={};
+function spring(sec,preset='crisp'){if(sec<=0)return 0;const P=SPRING[preset],n=Math.round(sec*FPS*8),key=preset+n;if(_sc[key]!==undefined)return _sc[key];
+ let x=0,v=0;const dt=1/(FPS*8);for(let i=0;i<n;i++){const a=(-P.k*(x-1)-P.d*v)/P.m;v+=a*dt;x+=v*dt}return _sc[key]=x}
+const norm=s=>s.toLowerCase().replace(/[.,?!:;“”"«»…]/g,'');
+function IX(w,n=1){let c=0;for(let i=0;i<WORDS.length;i++)if(norm(WORDS[i].text)===norm(w)&&++c===n)return i;throw Error('söz yoxdur: '+w)}
+const W=(w,n)=>WORDS[IX(w,n)].start+OFF-LEAD, WE=(w,n)=>WORDS[IX(w,n)].end+OFF;
+const ENTER=20/FPS,EXIT=11/FPS;
+function pose(t,a,b,o={}){const {preset='crisp',y=48,s=.9,blur=8,from0=false}=o;
+ const ui=from0?1:cl(spring(t-a,preset),0,1.4), uo=ein(seg(t,b-EXIT,b));
+ const op=from0?1-uo:Math.min(cl((t-a)/(ENTER*.6)),1)*(1-uo);
+ return {op,ty:(1-ui)*y-uo*24,sc:lerp(s,1,ui)*(1-.04*uo),bl:from0?uo*6:(1-cl(ui))*blur+uo*6}}
+function put(el,p,extra=''){el.style.opacity=p.op;el.style.transform=`translateY(${p.ty}px) scale(${p.sc})${extra}`;el.style.filter=p.bl>.05?`blur(${p.bl}px)`:'none'}
+const kb=(t,a,b)=>1+.08*eio(seg(t,a,b));
+const breathe=(t,amp=.015,hz=.5)=>1+amp*Math.sin(t*Math.PI*2*hz);
+const sp=(t,a,p='crisp')=>cl(spring(t-a,p),0,1.3);       // 0→1 spring dəyəri (yerdəyişmə üçün)
+// ---- HADİSƏLƏR: hamısı sözlərdən ----
+const E={
+ tick1:0.2, tick2:0.5,                       // HIT: qrammatika ✓ (6-cı və 15-ci kadr)
+ opts:W('sualı'),                            // BUILD: cavab variantları
+ under:W('amma'), mark:W('söz',1),           // naməlum söz qırmızı marker + "?"
+ stop:W('dayandırır'),                       // hər şey dayanır
+ s2:W('çox'), gDim:W('deyil'), gBig:W('söz',2),
+ s3:W('İndi'), rain:W('məktəbin'), sel:W('ingilis'), pack:W('dəstlərdədir'),
+ s4:W('siyahı'), strike:W('yığmırsan'), pan:W('səviyyəni',1), pick:W('seçib'), go:W('başlayırsan'),
+ s5:W('bildiyin'), up:W('irəli'), hard:W('çətin'), back:W('geri'), again:W('yenə'),
+ cta:W('səviyyəni',2), yaz:W('yaz'), send:W('göstərək')
+};
+E.pivot=E.s2;
+// ---- HOOK ----
+function hook_H1(t,a,b){
+ put($('hT'),pose(t,a,b,{from0:true}),` scale(${breathe(t,.008,.4)})`);            // kadr 0-da hazır
+ const stopU=sp(t,E.stop,'crisp');
+ const shake=t>E.stop&&t<E.stop+.5?Math.sin((t-E.stop)*60)*14*(1-seg(t,E.stop,E.stop+.5)):0;
+ const qp=pose(t,a,b,{from0:true});
+ put($('qcard'),qp,` translateX(${shake}px) rotate(${lerp(0,-1.2,stopU)}deg) scale(${breathe(t,.006,.33)})`);
+ // ✓ işarələri: playful pop
+ [['tk1',E.tick1],['tk2',E.tick2]].forEach(([id,x])=>{const u=spring(t-x,'playful');const el=$(id);
+  el.style.opacity=t<x?0:Math.min(1,(t-x)*8)*(1-.6*stopU);el.style.transform=`translateY(${(1-cl(u))*20}px) scale(${t<x?0:u})`});
+ // variantlar
+ const o=pose(t,E.opts,b,{y:40});o.op*=1-.55*stopU;put($('o1'),o);
+ // naməlum söz: kəsik xətt kadr 0-dan, qırmızı marker "söz"-də
+ $('ul').style.opacity=1-sp(t,E.mark);
+ $('mk').style.transform=`scaleX(${sp(t,E.under,'crisp')*.25+sp(t,E.mark,'crisp')*.75})`;
+ $('mk').style.background=`rgba(163,60,60,${.18+.2*sp(t,E.mark)})`;
+ const q=spring(t-E.mark,'playful');$('qm').style.opacity=t<E.mark?0:1;$('qm').style.transform=`scale(${t<E.mark?0:q}) rotate(${lerp(-25,8,cl(q))}deg)`;
+ // "dayandırır": qalan hər şey solur, yalnız söz qalır
+ $('qtxt').style.color=`rgba(23,47,41,${1-.62*stopU})`;$('wd').style.color='#A33C3C';
+ $('wd').style.transform=`scale(${1+.08*stopU})`;
+}
+function hook_H2(t,a,b){hook_H1(t,a,b)}
+function hook_H3(t,a,b){hook_H1(t,a,b)}
+const HOOKS={H1:hook_H1,H2:hook_H2,H3:hook_H3};
+// ---- S2 ----
+function s2(t,a,b){
+ const g=pose(t,a,b,{preset:'energetic',y:60});const d=sp(t,E.gDim);
+ put($('g1'),{...g,op:g.op*(1-.55*d)},` scale(${1-.18*d})`);
+ put($('g2'),pose(t,E.gBig,b,{preset:'energetic',y:80,s:.8}),` scale(${breathe(t,.01,.5)})`);
+ $('g2m').style.transform=`scaleX(${sp(t,E.gBig+.12)})`;
+ // izlənən obyekt: "crucial" yuxarıdan düşür, sonra yüngül yellənir
+ const c=pose(t,a+.1,b,{preset:'playful',y:-120,s:.7});put($('s2c'),c,` rotate(${Math.sin(t*2.4)*3}deg)`);
+}
+// ---- S3 ----
+const RW=['crucial','achieve','improve','ancient','opportunity','reliable','obvious','significant','essential','encourage','consider','require'];
+const RP=(()=>{const r=mulberry32(7);return RW.map((w,i)=>{const col=i%3,row=(i/3|0);
+ return {w,x0:i%2?-260:1340,y0:560+(i/3|0)*86+(r()-.5)*120,x:[262,500,738][col],y:560+row*86,rot:(r()-.5)*12}})})();
+(()=>{const h=RP.map((p,i)=>`<div class="chip el${i===0?' hot':''}" id="rw${i}">${p.w}</div>`).join('');document.getElementById('rain').innerHTML=h})();
+function s3(t,a,b){
+ put($('s3T'),pose(t,a,b,{preset:'energetic',y:60}));
+ $('s3m').style.transform=`scaleX(${sp(t,E.pack)})`;
+ const span=E.sel-E.rain;
+ RP.forEach((p,i)=>{const st=i===0?a:E.rain+i*span/RP.length*.9, u=sp(t,st,'energetic'), pk=sp(t,E.pack,'crisp');
+  const el=$('rw'+i);const x=lerp(p.x0,p.x,u),y=lerp(p.y0,p.y,u);
+  const tx=lerp(x,500+((i%3)-1)*60,pk), ty=lerp(y,960,pk);
+  el.style.left=(tx-el.offsetWidth/2)+'px';el.style.top=ty+'px';
+  el.style.opacity=(t<st?0:1)*(1-pk*.95)*(1-ein(seg(t,b-EXIT,b)));
+  el.style.transform=`rotate(${p.rot*(1-u*.6)}deg) scale(${1-.5*pk})`});
+ put($('sel'),pose(t,E.sel,b,{preset:'crisp',y:90}),` scale(${1+.04*sp(t,E.pack,'playful')-.04*sp(t,E.pack+.25)})`);
+}
+// ---- S4 ----
+function s4(t,a,b){
+ const lp=pose(t,a,E.pan+.15,{preset:'crisp',y:60});put($('list'),lp,` rotate(${-2+Math.sin(t)*.5}deg)`);
+ [0,1,2].forEach(k=>$('stk'+k).style.transform=`scaleX(${sp(t,E.strike+k*.1)})`);
+ put($('pan'),pose(t,E.pan,b,{preset:'crisp',y:80}),` scale(${breathe(t,.006,.4)})`);
+ $('panB').style.opacity=sp(t,E.pick+.05);
+ // toxunma: "Dil səviyyəsi" → "Məşqə başla"
+ const tp=$('tap4');const P1=[355,674],P2=[379,1054];const m=eio(seg(t,E.pick+.25,E.go-.05));
+ const x=lerp(P1[0],P2[0],m),y=lerp(P1[1],P2[1],m);
+ const press=Math.max(seg(t,E.pick-.1,E.pick)*(1-seg(t,E.pick,E.pick+.2)),seg(t,E.go-.1,E.go)*(1-seg(t,E.go,E.go+.2)));
+ const vis=t>E.pan+.3?cl((t-E.pan-.3)*5):0;
+ tp.style.left=x+'px';tp.style.top=y+'px';tp.style.opacity=vis*(1-ein(seg(t,b-EXIT,b)));
+ tp.style.transform=`scale(${(1-.18*press)*lerp(.6,1,cl(spring(t-E.pan-.3,'playful')))})`;tp.firstChild.style.opacity=.3+.7*press;
+}
+// ---- S5 ----
+const BX=[...Array(6)].map((_,i)=>222+i*108);
+(()=>{document.getElementById('boxes').innerHTML=BX.map((x,i)=>`<div class="bx el" id="bx${i+1}" style="left:${x}px">${i+1}</div>`).join('')})();
+function s5(t,a,b){
+ BX.forEach((x,i)=>{const p=pose(t,a+i*.1,b,{preset:'energetic',y:50});const el=$('bx'+(i+1));put(el,p);
+  const hl=(i===2?1:0)*(1-sp(t,E.back))+(i===3?sp(t,E.up)*(1-sp(t,E.hard)):0)+(i===1?sp(t,E.back):0);
+  el.style.boxShadow=`0 0 0 ${3+4*hl}px ${i===1&&t>E.back?'#A33C3C':hl>.01?'#204E40':'#EEF2E9'},0 10px 24px rgba(32,78,64,.1)`});
+ const cx=k=>BX[k-1]+48;
+ // yaşıl: 3 → 4 (irəli)
+ const g=$('tokG');const gu=sp(t,E.up,'energetic');const gx=lerp(cx(3),cx(4),gu),hop=-80*Math.sin(Math.PI*cl(seg(t,E.up,E.up+.45)));
+ g.style.left=(gx-g.offsetWidth/2)+'px';const gp=pose(t,E.s5+.2,E.hard+.1,{preset:'energetic',y:40});put(g,{...gp,ty:gp.ty+hop});
+ // qırmızı: 3 → 2 (bir qutu geri)
+ const r=$('tokR');const ru=sp(t,E.back,'energetic');const rx=lerp(cx(3),cx(2),ru),hop2=-80*Math.sin(Math.PI*cl(seg(t,E.back,E.back+.45)));
+ r.style.left=(rx-r.offsetWidth/2)+'px';const rp=pose(t,E.hard,b,{preset:'energetic',y:40});put(r,{...rp,ty:rp.ty+hop2});
+ // real kart: səhv → "Qutu 3 → 2"; "yenə" → kart yenidən qarşına
+ const again=spring(t-E.again,'playful');const pulse=t>E.again?(1+.05*Math.sin(cl(seg(t,E.again,E.again+.5))*Math.PI)):1;
+ put($('cardS'),pose(t,a+.15,b,{preset:'crisp',y:90}),` scale(${pulse*breathe(t,.006,.4)})`);
+ $('cardW').style.opacity=sp(t,E.hard+.2);
+ put($('fbz'),pose(t,E.hard+.35,b,{preset:'energetic',y:40,s:.6}),` rotate(-2deg) scale(${breathe(t,.01,.6)})`);
+ const tp=$('tap5');const press=seg(t,E.hard-.1,E.hard)*(1-seg(t,E.hard,E.hard+.2));
+ tp.style.left='457px';tp.style.top='996px';
+ tp.style.opacity=(t>E.hard-.5?cl((t-E.hard+.5)*5):0)*(1-seg(t,E.hard+.4,E.hard+.6));
+ tp.style.transform=`scale(${(1-.18*press)*lerp(.6,1,cl(spring(t-E.hard+.5,'playful')))})`;tp.firstChild.style.opacity=.3+.7*press;
+}
+// ---- CTA ----
+const LV=['A2','B1','B2','C1'];
+(()=>{document.getElementById('lv').innerHTML=LV.map((l,i)=>`<div class="pill el" id="lv${i}" style="left:${168+i*190}px;top:670px;background:${l==='B1'?'var(--y)':'#fff'};color:var(--tx);box-shadow:0 0 0 3px var(--pl)">${l}</div>`).join('')})();
+function cta(t,a,b){
+ put($('logo'),pose(t,a,b+1,{preset:'energetic',y:60}),` scale(${breathe(t,.012,.5)})`);
+ put($('ctaN'),pose(t,a+.1,b+1,{preset:'energetic',y:50}));
+ put($('lvT'),pose(t,a+.2,b+1,{preset:'crisp',y:40}));
+ LV.forEach((l,i)=>put($('lv'+i),pose(t,a+.25+i*.12,b+1,{preset:'energetic',y:60,s:.7})));
+ put($('bub'),pose(t,E.yaz-.3,b+1,{preset:'energetic',y:90,s:.8}),` scale(${1-.06*seg(t,E.send-.1,E.send)*(1-seg(t,E.send,E.send+.25))})`);
+ const fly=sp(t,E.send,'energetic');$('plane').style.transform=`translate(${10*Math.sin(t*3)+fly*6}px,${-fly*6}px) rotate(${-8*fly}deg)`;
+ const tp=$('tapC');const press=seg(t,E.send-.1,E.send)*(1-seg(t,E.send,E.send+.2));
+ tp.style.left='815px';tp.style.top='965px';tp.style.opacity=(t>E.send-.5?cl((t-E.send+.5)*5):0);
+ tp.style.transform=`scale(${(1-.18*press)*lerp(.6,1,cl(spring(t-E.send+.5,'playful')))})`;tp.firstChild.style.opacity=.3+.7*press;
+}
+const SCENES=[['HOOK',0,E.s2,(t,a,b)=>HOOKS[HOOK](t,a,b)],['S2',E.s2,E.s3,s2],['S3',E.s3,E.s4,s3],['S4',E.s4,E.s5,s4],['S5',E.s5,E.cta,s5],['CTA',E.cta,TT+1,cta]];
+function bg(t){const x=50+3*Math.sin(t*.31),y=42+2.5*Math.cos(t*.23);
+ $('bg').style.background=`radial-gradient(ellipse 950px 760px at ${x}% ${y}%, var(--pl), #fff 72%)`}
+function tone(t){const up=eio(seg(t,E.under,E.stop+.3)),down=1-eio(seg(t,E.pivot-.1,E.pivot+.3));
+ $('tone').style.background=`rgba(163,60,60,${.09*up*down})`;
+ const s=seg(t,E.pivot-.1,E.pivot+.5);$('sweep').style.background=s>0&&s<1?`linear-gradient(115deg,transparent ${s*130-30}%,rgba(216,237,155,.28) ${s*130-15}%,transparent ${s*130}%)`:'none'}
+const gctx=$('grain').getContext('2d'),gimg=gctx.createImageData(540,960);
+function grain(f){const r=mulberry32(f*7919+13),d=gimg.data;for(let i=0;i<d.length;i+=4){const v=r()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gctx.putImageData(gimg,0,0)}
+const CH=[];{let c=[];const L=a=>a.reduce((s,i)=>s+WORDS[i].text.length+1,0);
+ WORDS.forEach((w,i)=>{if(c.length&&L(c)+w.text.length>16){CH.push(c);c=[]}c.push(i);if(c.length===3||/[.,?!:]$/.test(w.text)||i===WORDS.length-1){CH.push(c);c=[]}})}
+function caption(t){const el=$('cap');let k=-1;CH.forEach((c,j)=>{if(t>=WORDS[c[0]].start+OFF-.02)k=j});
+ if(k<0)return el.innerHTML='';const last=WORDS[CH[k].at(-1)],nx=CH[k+1];
+ if(t>last.end+OFF+.6&&(!nx||t<WORDS[nx[0]].start+OFF-.02))return el.innerHTML='';
+ const h=CH[k].map(i=>{const w=WORDS[i];return `<b${t>=w.start+OFF&&t<w.end+OFF?' class="on"':''}>${w.text}</b>`}).join('');if(el.innerHTML!==h)el.innerHTML=h}
+function render(t){const f=Math.round(t*FPS);
+ bg(t);
+ const cur=SCENES.filter(s=>t>=s[1]).at(-1);$('world').style.transform=`scale(${kb(t,cur[1],cur[2])})`;
+ for(const [id,a,b,fn] of SCENES){const on=t>=a&&t<b;$(id).style.display=on?'block':'none';if(on)fn(t,a,b)}
+ tone(t);grain(f);caption(t);
+ $('prog').style.width=(1080*(1-4**-cl(t/TT))/(1-1/4))+'px'}
+window.render=render;window.E=E;window.TT=TT;
+</script></body></html>
