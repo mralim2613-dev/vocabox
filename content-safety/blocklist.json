@@ -1,0 +1,184 @@
+{
+  "about": "Vocabox kataloq dəstləri (Dəstləri kəşf et) üçün avtomatik filtr. Yalnız birmənalı ifadələr burada saxlanılır; çoxmənalı sözlərə (weed, joint, high, pot, crack...) agent təlimata uyğun özü qərar verir. İstifadəçinin öz dəstlərinə tətbiq olunmur. Nümunələr böyük-kiçik hərfə həssas deyil və söz sərhədi ilə yoxlanılır.",
+  "fields": [
+    "en",
+    "az",
+    "definition",
+    "example"
+  ],
+  "categories": {
+    "profanity": {
+      "name": "Söyüş və kobud ifadələr",
+      "patterns": [
+        "f+u+c+k\\w*",
+        "motherf\\w*",
+        "sh[i1]t\\w*",
+        "bullshit\\w*",
+        "bitch\\w*",
+        "bastards?",
+        "ass(es|hole|holes)?",
+        "jackass(es)?",
+        "dumbass\\w*",
+        "dick(s|head)?",
+        "piss(ed|es|ing)?",
+        "crap(py)?",
+        "damn(ed|it)?",
+        "goddamn\\w*",
+        "bloody hell",
+        "what the hell",
+        "go to hell",
+        "hell of a",
+        "screw (you|him|her|them)",
+        "son of a \\w+",
+        "wtf",
+        "kurwa"
+      ],
+      "az": [
+        "söyüş",
+        "lənətə gəlmiş"
+      ]
+    },
+    "sexual": {
+      "name": "Cinsi məzmun",
+      "patterns": [
+        "sex(y|ier|iest|ual|ually|uality)?",
+        "porn\\w*",
+        "nud(e|es|ity|ist)",
+        "naked",
+        "erotic\\w*",
+        "orgasm\\w*",
+        "condoms?",
+        "horny",
+        "hookers?",
+        "prostitut\\w*",
+        "strippers?",
+        "strip clubs?",
+        "lap dances?",
+        "one-night stands?",
+        "sle(ep|eps|pt|eping) with",
+        "boobs?",
+        "virgin(s|ity)?",
+        "kinky",
+        "seduc\\w*",
+        "lingerie",
+        "foreplay",
+        "masturbat\\w*",
+        "genital\\w*",
+        "penis(es)?",
+        "vagina\\w*"
+      ],
+      "az": [
+        "cinsi əlaqə",
+        "seks",
+        "çılpaq",
+        "fahişə",
+        "prezervativ"
+      ]
+    },
+    "drugs": {
+      "name": "Narkotik və narkotik jarqonu, sərxoşluq jarqonu",
+      "patterns": [
+        "marijuana",
+        "cannabis",
+        "doobies?",
+        "reefers?",
+        "cocaine",
+        "heroin",
+        "meth(amphetamine)?",
+        "lsd",
+        "stoned",
+        "get(ting)? high",
+        "got high",
+        "high on",
+        "drug dealers?",
+        "narcotics?",
+        "overdos\\w*",
+        "wasted drunk",
+        "hammered",
+        "hangovers?",
+        "hungover"
+      ],
+      "az": [
+        "marixuana",
+        "narkotik",
+        "kokain",
+        "heroin",
+        "tiryək",
+        "nəşə"
+      ]
+    },
+    "slurs": {
+      "name": "Təhqiramiz və ayrı-seçkilik ifadələri",
+      "patterns": [
+        "nigg\\w*",
+        "fag(s|got|gots)?",
+        "homos?",
+        "dykes?",
+        "trann(y|ies)",
+        "retard(s|ed)?",
+        "spics?",
+        "chinks?",
+        "kikes?",
+        "wetbacks?",
+        "midgets?",
+        "gyp(ped)?",
+        "sluts?",
+        "whores?",
+        "skanks?"
+      ],
+      "az": [
+        "qəhbə"
+      ]
+    },
+    "self_harm": {
+      "name": "İntihar və özünə zərər",
+      "patterns": [
+        "suicid\\w*",
+        "kill (my|your|him|her|them|our)sel(f|ves)",
+        "hang (my|your|him|her|them)sel(f|ves)",
+        "slit (my|your|his|her|their) wrists?",
+        "self-harm\\w*",
+        "cut(ting)? (my|your|him|her)self"
+      ],
+      "az": [
+        "intihar",
+        "özünü öldür"
+      ]
+    },
+    "graphic_violence": {
+      "name": "Ağır zorakılıq, işgəncə və qan-qadan",
+      "patterns": [
+        "tortur\\w*",
+        "dismember\\w*",
+        "decapitat\\w*",
+        "behead\\w*",
+        "mutilat\\w*",
+        "disembowel\\w*",
+        "gore",
+        "gory",
+        "massacre\\w*",
+        "rap(e|ed|es|ist|ists|ing)",
+        "molest\\w*"
+      ],
+      "az": [
+        "işgəncə",
+        "zorlama",
+        "qətliam",
+        "başını kəs"
+      ]
+    }
+  },
+  "allow": {
+    "about": "Neytral sözlər: izahında və ya nümunəsində filtr sözü keçsə də kart saxlanılır (məs. 'a young person of either sex'). Yalnız sözün özü təhlükəsizdirsə əlavə et.",
+    "terms": [
+      "child",
+      "the sex of the baby",
+      "sexist",
+      "gay",
+      "lesbian",
+      "lesbianism",
+      "homosexual",
+      "monogamy"
+    ]
+  }
+}

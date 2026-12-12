@@ -76,3 +76,16 @@ test('content compiler preserves source and first episode across batches',()=>{
   assert.equal(b.episodeTag,'0201');
   assert.throws(()=>compileEpisodeCards([['invalid',[{...source,episodeTag:101}]]]),/BBSS/);
 });
+
+import {unsafeCategory} from '../scripts/build-discover-decks.mjs';
+test('safety filter blocks listed categories, keeps neutral words, and no catalog card is unsafe',()=>{
+  assert.equal(unsafeCategory({en:'doobie',az:'x',example:'x'}),'drugs');
+  assert.equal(unsafeCategory({en:'what the hell',az:'x',example:'x'}),'profanity');
+  assert.equal(unsafeCategory({en:'nice',az:'x',example:'She said the hell of a party was fun.'}),'profanity');
+  assert.equal(unsafeCategory({en:'child',az:'uşaq',definition:'a young person of either sex',example:'x'}),null);
+  assert.equal(unsafeCategory({en:'weed',az:'alaq otu',definition:'A wild plant.',example:'We pulled weeds.'}),null);
+  assert.equal(unsafeCategory({en:'assistant',az:'köməkçi',example:'The class assistant helped me.'}),null);
+  for(const entry of discoverEntries)
+    for(const card of JSON.parse(readFileSync('public/catalog/films/'+entry.file,'utf8')).items)
+      assert.equal(unsafeCategory(card),null,entry.id+': '+card.en);
+});

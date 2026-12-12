@@ -6,13 +6,37 @@ export const discoverEntries = [
   {
     id:'zootopia-2016', deckId:'film-zootopia-2016', deckName:'Zootopia (2016)', file:'zootopia-2016.json',
     language:'en', category:'cartoon', label:'Cizgi filmi', title:'Zootopia (2016)', level:'A2–B2',
-    cards:323, words:138, phrases:185, cover:'', color:['#4f8fd6','#1d3f7a'], emoji:'🦊',
+    cards:323, words:138, phrases:185, cover:'covers/zootopia-2016.webp', color:['#4f8fd6','#1d3f7a'], emoji:'🦊',
     description:'Polis və dedektiv lüğəti, gündəlik danışıq ifadələri. Personajlar aydın və tempdə danışır.'
+  },
+  {
+    id:'inside-out-2015', deckId:'film-inside-out-2015', deckName:'Inside Out (2015)', file:'inside-out-2015.json',
+    language:'en', category:'cartoon', label:'Cizgi filmi', title:'Inside Out (2015)', level:'A2–B1',
+    cards:591, words:479, phrases:112, cover:'covers/inside-out-2015.webp', color:['#f2b134','#d0453a'], emoji:'😊',
+    description:'Hisslər və emosiyalar lüğəti: bunu başqa yerdə tapmaq çətindir. Uşaq və böyük üçün eyni dərəcədə maraqlı.'
+  },
+  {
+    id:'kung-fu-panda-2008', deckId:'film-kung-fu-panda-2008', deckName:'Kung Fu Panda (2008)', file:'kung-fu-panda-2008.json',
+    language:'en', category:'cartoon', label:'Cizgi filmi', title:'Kung Fu Panda (2008)', level:'A2–B1',
+    cards:390, words:325, phrases:65, cover:'covers/kung-fu-panda-2008.webp', color:['#e0a040','#7a3d12'], emoji:'🐼',
+    description:'Danışıq aydın, cümlələr qısadır. Motivasiya və “özünə inan” ifadələri ilə doludur.'
+  },
+  {
+    id:'shrek-2001', deckId:'film-shrek-2001', deckName:'Shrek (2001)', file:'shrek-2001.json',
+    language:'en', category:'cartoon', label:'Cizgi filmi', title:'Shrek (2001)', level:'B1',
+    cards:683, words:566, phrases:117, cover:'covers/shrek-2001.webp', color:['#8cbf3f','#2f5a1c'], emoji:'🧅',
+    description:'Danışıq aydın və gündəlikdir, çoxlu idiom və zarafat var. Danışıq dilini tutmaq üçün ideal.'
+  },
+  {
+    id:'harry-potter-1-2001', deckId:'film-harry-potter-1-2001', deckName:'Harry Potter və Fəlsəfə Daşı (2001)', file:'harry-potter-1-2001.json',
+    language:'en', category:'film', label:'Film', title:'Harry Potter və Fəlsəfə Daşı (2001)', level:'B1–B2',
+    cards:575, words:488, phrases:87, cover:'covers/harry-potter-1-2001.webp', color:['#5a2a2a','#1b1d3a'], emoji:'⚡',
+    description:'Britaniya ingiliscəsi ilə tanışlıq. Məktəb həyatı, sehr və dostluq sözləri; seriyanın davamına körpü.'
   },
   {
     id:'friends-s01', deckId:'film-friends-s01', deckName:'Friends · 1-ci sezon', file:'friends-s01.json',
     language:'en', category:'series', label:'Serial · 24 bölüm', title:'Friends · 1-ci sezon', level:'B1–B2',
-    cards:2982, words:1461, phrases:1521, cover:'', color:['#7b4bb3','#3a1f63'], emoji:'☕',
+    cards:2946, words:1436, phrases:1510, cover:'covers/friends-s01.webp', color:['#7b4bb3','#3a1f63'], emoji:'☕',
     description:'Gündəlik danışıq ingiliscəsi üçün klassik. Kartlar bölüm-bölüm açılır, izlədiyin bölümlə birgə öyrən.'
   }
 ];
@@ -28,7 +52,7 @@ const css = `.discover-intro{margin:4px 0 0;color:var(--muted,#6b7872)}
 .discover-card{background:var(--paper,#fff);border:1px solid var(--line,#e2e7e1);border-radius:18px;display:flex;gap:14px;padding:12px}
 .discover-cover{flex:0 0 84px;height:126px;border-radius:10px;position:relative;display:grid;place-items:center;font-size:38px;overflow:hidden;background:#204e40}
 .discover-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.discover-cover .lvl{position:absolute;bottom:6px;left:6px;right:6px;text-align:center;background:rgba(255,255,255,.92);color:#172f29;font-size:11px;font-weight:700;padding:2px 4px;border-radius:99px}
+.discover-level{font-size:12px;font-weight:600;color:#476348}
 .discover-body{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
 .discover-body .pill{align-self:flex-start;font-size:11px;padding:2px 9px}
 .discover-body h2{margin:0;font-size:16px;line-height:1.25}
@@ -55,12 +79,11 @@ function ensureStyle() {
   document.head.append(el('style', {id:'discoverStyle', textContent:css}));
 }
 
-function cover(entry) {
+function cover(entry, base) {
   const box = el('div', {className:'discover-cover'});
   box.style.background = 'linear-gradient(160deg,'+entry.color[0]+','+entry.color[1]+')';
-  if (entry.cover) box.append(el('img', {src:entry.cover, alt:entry.title+' afişası', loading:'lazy'}));
+  if (entry.cover) box.append(el('img', {src:base+'catalog/films/'+entry.cover, alt:entry.title+' afişası', loading:'lazy'}));
   else box.append(entry.emoji);
-  box.append(el('span', {className:'lvl', textContent:entry.level}));
   return box;
 }
 
@@ -103,10 +126,11 @@ export function drawDiscovery(chips, grid, opts) {
     const add = el('button', {type:'button', className:installed ? 'done' : 'primary', disabled:installed,
       textContent:installed ? '✓ Dəstlərimdədir' : 'Əlavə et'});
     if (!installed) add.onclick = async () => { add.disabled = true; add.textContent = 'Əlavə olunur...'; await opts.add(entry); };
-    grid.append(el('article', {className:'discover-card'}, cover(entry), el('div', {className:'discover-body'},
+    grid.append(el('article', {className:'discover-card'}, cover(entry, opts.base), el('div', {className:'discover-body'},
       el('span', {className:'pill', textContent:entry.label}),
       el('h2', {textContent:entry.title}),
       el('div', {className:'discover-stats', textContent:entry.cards+' kart · '+entry.words+' söz · '+entry.phrases+' ifadə'}),
+      el('div', {className:'discover-level', textContent:'Tövsiyə olunan səviyyə: '+entry.level}),
       el('p', {className:'discover-rec', textContent:entry.description}),
       el('div', {className:'discover-actions'}, el('button', {type:'button', textContent:'Bax', onclick:() => preview(entry, opts)}), add))));
   }

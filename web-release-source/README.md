@@ -13,6 +13,8 @@ the existing web account, mobile menu and saved-card patches; it updates the ser
 entry asset. If the base web release changes, deliberately rebase the build hooks instead of replacing the web assets
 with the native build. Test a branch preview before updating the production branch.
 
+Content rules for AI agents (selection, card fields, safety categories, copyright): `docs/AI_DEST_TELIMATI.md`.
+
 Ready-made decks are listed in `discoverEntries` (`src/episode-discovery.mjs`). Their cards are served from
 `catalog/films/<file>` and are added to a user's decks only when they tap "Əlavə et" (deck id `film-<id>`, stable card
 ids, so progress and cloud sync survive republishing). To publish or update a deck, add/adjust its entry, then run

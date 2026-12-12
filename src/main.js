@@ -76,7 +76,7 @@ function matchesBand(i,b){return b==='all'||b==='custom'&&!i.studyOrder||Number(
 function pool(){return cards().filter(i=>matchesBand(i,$('wordBand').value)&&matchesCefr(i,$('cefr').value)&&matchesBox(i,$('box').value)&&($('kind').value==='all'||i.type===$('kind').value))}
 function episodePool(){const list=pool();return practiceEpisodePool(list,{box:$('box').value,startTag:$('episodeStart').value,progress,tagged:cards().some(i=>i.episodeTag)});}
 function renderEpisodeSelector(){updateEpisodeSelector($('episodeStart'),$('episodeField'),cards());}
-function renderDiscover(){drawDiscovery($('discoverChips'),$('discoverGrid'),{language:language(),isInstalled:id=>state.decks.some(d=>d.id===id),load:entry=>loadDiscoverDeck(entry,import.meta.env.BASE_URL),add:addDiscoverDeck});}
+function renderDiscover(){drawDiscovery($('discoverChips'),$('discoverGrid'),{language:language(),base:import.meta.env.BASE_URL,isInstalled:id=>state.decks.some(d=>d.id===id),load:entry=>loadDiscoverDeck(entry,import.meta.env.BASE_URL),add:addDiscoverDeck});}
 async function addDiscoverDeck(entry){
   if(session){toast('Əvvəl məşqi bitir.');return renderDiscover()}
   if(catalogBusy||!canChange())return renderDiscover();

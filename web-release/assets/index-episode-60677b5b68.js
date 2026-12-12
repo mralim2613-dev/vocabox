@@ -90,7 +90,7 @@ function chooseCardFront(item, level, random = Math.random) {
   return choices[Math.floor(random() * choices.length)];
 }
 function allowsPractice(card,box){const progress=he(card.id);return !reviewedOnLocalDay(progress.last)&&(progress.level<6||box==="6")}function cefrAvailable(){return ir()?.kind==="core"&&S.selectedDeck!=="ru-core"}function neutralBadge(progress){return progress.level!==3?"":progress.reviews?" · Yenidən neytral":" · Toxunulmamış"}function xn(c,h){const _=he(c.id);return h==="all"||h==="active"&&_.level<6||h==="weak"&&_.level<=2||h==="new"&&_.level===3&&!_.reviews||h==="neutral"&&_.level===3&&_.reviews>0||Number(h)===_.level}function jn(c,h){return h==="all"||h==="custom"&&!c.studyOrder||Number(h)===Math.ceil(c.studyOrder/1e3)}function unsequencedPool(){return Ee().filter(c=>allowsPractice(c,u("box").value)&&jn(c,u("wordBand").value)&&(!cefrAvailable()||qr(c,u("cefr").value))&&xn(c,u("box").value)&&(u("kind").value==="all"||c.type===u("kind").value))}function zr(){return practiceEpisodePool(unsequencedPool(),{box:u("box").value,startTag:u("episodeStart").value,progress:he,tagged:Ee().some(item=>item.episodeTag)});}
-function renderDiscover(){drawDiscovery(u("discoverChips"),u("discoverGrid"),{language:G(),isInstalled:id=>S.decks.some(deck=>deck.id===id),load:entry=>loadDiscoverDeck(entry,"/"),add:addDiscoverDeck});}
+function renderDiscover(){drawDiscovery(u("discoverChips"),u("discoverGrid"),{language:G(),base:"/",isInstalled:id=>S.decks.some(deck=>deck.id===id),load:entry=>loadDiscoverDeck(entry,"/"),add:addDiscoverDeck});}
 async function addDiscoverDeck(entry){
   if(O){B("Əvvəl məşqi bitir.");return renderDiscover()}
   if(d||!se())return renderDiscover();

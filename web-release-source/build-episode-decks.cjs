@@ -31,7 +31,7 @@ j('J=z.deckId+"|"+z.type+"|"+m(z.term)','J=z.deckId+"|"+episodeCardKey(z,m)');
 j('E[L]={level:I.level,reviews:I.reviews,correct:I.correct,last:I.last}','E[L]={level:I.level,reviews:I.reviews,correct:I.correct,last:I.last,...(safeSeenAt(I.seenAt)?{seenAt:I.seenAt}:{})}');
 j('function zr(){','function unsequencedPool(){');
 j('function ar(){const c=zr().length;',`function zr(){return practiceEpisodePool(unsequencedPool(),{box:u("box").value,startTag:u("episodeStart").value,progress:he,tagged:Ee().some(item=>item.episodeTag)});}
-function renderDiscover(){drawDiscovery(u("discoverChips"),u("discoverGrid"),{language:G(),isInstalled:id=>S.decks.some(deck=>deck.id===id),load:entry=>loadDiscoverDeck(entry,"/"),add:addDiscoverDeck});}
+function renderDiscover(){drawDiscovery(u("discoverChips"),u("discoverGrid"),{language:G(),base:"/",isInstalled:id=>S.decks.some(deck=>deck.id===id),load:entry=>loadDiscoverDeck(entry,"/"),add:addDiscoverDeck});}
 async function addDiscoverDeck(entry){
   if(O){B("Əvvəl məşqi bitir.");return renderDiscover()}
   if(d||!se())return renderDiscover();
