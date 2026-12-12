@@ -34,9 +34,11 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 | 4 | video04-leitner | Leitner qutuları (6 qutu, +1/−1) | 4 |
 | 5 | video05-alman-imtahan | Alman dili, imtahana hazırlaşanlar | 18 əvəzinə |
 | 6 | video06-sehvler | Söz öyrənəndə 3 səhv | 6 |
+| 7 | video07-film-lugeti | Filmdən öz lüğətin (istifadəçinin mətni; yeni hook sistemi ilə ilk tam video, qaranlıq → açıq işıq dönüşü) | 7 |
 
 ## 5. Açıq məsələlər / növbəti addımlar
-- **Növbəti video:** 7-ci gün (serialdan lüğət) video02 ilə üst-üstə düşür → istifadəçiyə 8-ci günə (Almaniyada ilk həftə 5 söz) keçmək təklif olunub, **cavab gözlənilir**.
+- **Növbəti video:** 7-ci gün video07 ilə hazırdır. Növbəti: 8-ci gün (Almaniyada ilk həftə 5 söz). video07 üçün səsin dinlənib təsdiqi gözlənilir ("AI" oxunuşu).
+- ElevenLabs: köhnə flow (6hkKJJWx8s3hvNRtbnqr) artıq əlçatan deyil, video07 yeni flow-dadır: zG1WB2UjVgQgCVsOuxzO.
 - **video03:** ingiliscə ifadələri Azərbaycan səsi oxuyur — aksent riski. Təklif: ingiliscə hissələri ingilisdilli səslə yaradıb calamaq. Cavab gözlənilir.
 - video02: pleyer saatı saniyədə ~10 s irəliləyir (kiçik qüsur, istəsə düzəldilə bilər, səs krediti tələb etmir).
 - Rus dili üçün story sorğusu mətni hazırlamaq təklif olunub.

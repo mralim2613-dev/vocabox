@@ -1,0 +1,7 @@
+Səsləndirmə: ElevenLabs, model eleven_v4, səs "Abbas - Engaging Delivery" (voice_id IVMbfLv3KqUc4qDj6Yif), tək take (generation KeyZ3r460Tx7ZdldxZ98). Flow: zG1WB2UjVgQgCVsOuxzO (köhnə flow-a giriş yox idi, yenisi yaradıldı)
+Söz vaxtları: ElevenLabs TTS söz düzülüşü (eleven_v4 cavabı)
+Fon musiqisi: Epidemic Sound — "sångtrast", bomull (bəstəkarlar: Izak Mannberg, Mattias Westergren). Trekin əvvəlindən başlayır.
+Effektlər (Epidemic Sound): "Communications, Camera, Smena Symbol, Wind Film Lever, Resonance"; "User Interface, Click, Pops, Glass, UI, Pops"; "User Interface, Motion, Whoosh, Minimize, Short"; "User Interface, Alert, Notifications, Notification, Vintage, Sent"
+Şrift: Inter / Inter Display (SIL OFL)
+Şəkillər: Vocabox loqosu və tətbiqin real ekran görüntüləri (lokal veb versiya, Playwright). Kino ekranı, film lenti və ikonlar kodla çəkilib (sxematik). Altyazı cümlələri uydurmadır, real filmdən deyil.
+Epidemic Sound materialları hesabın lisenziyası ilə işlənir; paylaşmadan əvvəl kanalın hesaba bağlı olduğunu yoxlayın. dl/ repoya əlavə edilmir.

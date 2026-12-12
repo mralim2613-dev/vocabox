@@ -1,0 +1,380 @@
+[
+ {
+  "i": 0,
+  "text": "Dil",
+  "start": 0.208,
+  "end": 0.24
+ },
+ {
+  "i": 1,
+  "text": "öyrənmək",
+  "start": 0.28,
+  "end": 0.64
+ },
+ {
+  "i": 2,
+  "text": "üçün",
+  "start": 0.72,
+  "end": 0.96
+ },
+ {
+  "i": 3,
+  "text": "hamı",
+  "start": 1.04,
+  "end": 1.44
+ },
+ {
+  "i": 4,
+  "text": "eyni",
+  "start": 1.52,
+  "end": 1.68
+ },
+ {
+  "i": 5,
+  "text": "şeyi",
+  "start": 1.76,
+  "end": 2
+ },
+ {
+  "i": 6,
+  "text": "deyir:",
+  "start": 2.04,
+  "end": 2.56
+ },
+ {
+  "i": 7,
+  "text": "kinoya",
+  "start": 2.64,
+  "end": 2.96
+ },
+ {
+  "i": 8,
+  "text": "bax,",
+  "start": 3.04,
+  "end": 3.36
+ },
+ {
+  "i": 9,
+  "text": "cizgi",
+  "start": 3.413,
+  "end": 3.6
+ },
+ {
+  "i": 10,
+  "text": "filmə",
+  "start": 3.68,
+  "end": 4
+ },
+ {
+  "i": 11,
+  "text": "bax,",
+  "start": 4.08,
+  "end": 4.4
+ },
+ {
+  "i": 12,
+  "text": "kitab",
+  "start": 4.48,
+  "end": 4.64
+ },
+ {
+  "i": 13,
+  "text": "oxu.",
+  "start": 4.72,
+  "end": 5.28
+ },
+ {
+  "i": 14,
+  "text": "Amma",
+  "start": 5.36,
+  "end": 5.52
+ },
+ {
+  "i": 15,
+  "text": "bu",
+  "start": 5.6,
+  "end": 5.68
+ },
+ {
+  "i": 16,
+  "text": "təkbaşına",
+  "start": 5.707,
+  "end": 6.24
+ },
+ {
+  "i": 17,
+  "text": "yetmir.",
+  "start": 6.32,
+  "end": 6.96
+ },
+ {
+  "i": 18,
+  "text": "Bilmədiyin",
+  "start": 7,
+  "end": 7.52
+ },
+ {
+  "i": 19,
+  "text": "sözü",
+  "start": 7.573,
+  "end": 7.84
+ },
+ {
+  "i": 20,
+  "text": "tapmalı,",
+  "start": 7.92,
+  "end": 8.64
+ },
+ {
+  "i": 21,
+  "text": "qeyd",
+  "start": 8.693,
+  "end": 8.88
+ },
+ {
+  "i": 22,
+  "text": "etməli,",
+  "start": 8.96,
+  "end": 9.52
+ },
+ {
+  "i": 23,
+  "text": "işlətməli,",
+  "start": 9.6,
+  "end": 10.48
+ },
+ {
+  "i": 24,
+  "text": "sonra",
+  "start": 10.56,
+  "end": 10.8
+ },
+ {
+  "i": 25,
+  "text": "da",
+  "start": 10.88,
+  "end": 10.96
+ },
+ {
+  "i": 26,
+  "text": "təkrarlamalısan.",
+  "start": 10.987,
+  "end": 12.16
+ },
+ {
+  "i": 27,
+  "text": "Sözü",
+  "start": 12.2,
+  "end": 12.44
+ },
+ {
+  "i": 28,
+  "text": "axtarmağa",
+  "start": 12.48,
+  "end": 12.96
+ },
+ {
+  "i": 29,
+  "text": "sərf",
+  "start": 13.04,
+  "end": 13.2
+ },
+ {
+  "i": 30,
+  "text": "etdiyimiz",
+  "start": 13.28,
+  "end": 13.68
+ },
+ {
+  "i": 31,
+  "text": "vaxtı",
+  "start": 13.72,
+  "end": 14
+ },
+ {
+  "i": 32,
+  "text": "da",
+  "start": 14.08,
+  "end": 14.16
+ },
+ {
+  "i": 33,
+  "text": "dil",
+  "start": 14.213,
+  "end": 14.32
+ },
+ {
+  "i": 34,
+  "text": "öyrənmək",
+  "start": 14.36,
+  "end": 14.72
+ },
+ {
+  "i": 35,
+  "text": "sanırıq.",
+  "start": 14.8,
+  "end": 15.52
+ },
+ {
+  "i": 36,
+  "text": "Vocabox-u",
+  "start": 15.6,
+  "end": 16.24
+ },
+ {
+  "i": 37,
+  "text": "buna",
+  "start": 16.28,
+  "end": 16.48
+ },
+ {
+  "i": 38,
+  "text": "görə",
+  "start": 16.56,
+  "end": 16.72
+ },
+ {
+  "i": 39,
+  "text": "qurdum.",
+  "start": 16.8,
+  "end": 17.36
+ },
+ {
+  "i": 40,
+  "text": "Filmin",
+  "start": 17.44,
+  "end": 17.68
+ },
+ {
+  "i": 41,
+  "text": "altyazısını",
+  "start": 17.76,
+  "end": 18.48
+ },
+ {
+  "i": 42,
+  "text": "öz",
+  "start": 18.64,
+  "end": 18.8
+ },
+ {
+  "i": 43,
+  "text": "AI",
+  "start": 18.88,
+  "end": 19.2
+ },
+ {
+  "i": 44,
+  "text": "köməkçimə",
+  "start": 19.24,
+  "end": 19.68
+ },
+ {
+  "i": 45,
+  "text": "göndərirəm,",
+  "start": 19.76,
+  "end": 20.48
+ },
+ {
+  "i": 46,
+  "text": "o",
+  "start": 20.52,
+  "end": 20.56
+ },
+ {
+  "i": 47,
+  "text": "filmin",
+  "start": 20.64,
+  "end": 20.96
+ },
+ {
+  "i": 48,
+  "text": "sözləri",
+  "start": 20.987,
+  "end": 21.44
+ },
+ {
+  "i": 49,
+  "text": "dəst",
+  "start": 21.52,
+  "end": 21.76
+ },
+ {
+  "i": 50,
+  "text": "kimi",
+  "start": 21.813,
+  "end": 21.92
+ },
+ {
+  "i": 51,
+  "text": "lüğətimə",
+  "start": 22,
+  "end": 22.4
+ },
+ {
+  "i": 52,
+  "text": "düşür",
+  "start": 22.44,
+  "end": 22.8
+ },
+ {
+  "i": 53,
+  "text": "və",
+  "start": 22.84,
+  "end": 23.04
+ },
+ {
+  "i": 54,
+  "text": "qutularda",
+  "start": 23.093,
+  "end": 23.6
+ },
+ {
+  "i": 55,
+  "text": "təkrar",
+  "start": 23.627,
+  "end": 23.92
+ },
+ {
+  "i": 56,
+  "text": "olunur.",
+  "start": 24,
+  "end": 24.64
+ },
+ {
+  "i": 57,
+  "text": "Hansı",
+  "start": 24.709,
+  "end": 24.92
+ },
+ {
+  "i": 58,
+  "text": "filmlə",
+  "start": 24.96,
+  "end": 25.24
+ },
+ {
+  "i": 59,
+  "text": "başlamaq",
+  "start": 25.28,
+  "end": 25.64
+ },
+ {
+  "i": 60,
+  "text": "istəyirsən?",
+  "start": 25.68,
+  "end": 26.4
+ },
+ {
+  "i": 61,
+  "text": "Mesajla",
+  "start": 26.48,
+  "end": 26.8
+ },
+ {
+  "i": 62,
+  "text": "yaz.",
+  "start": 26.84,
+  "end": 27.28
+ }
+]
