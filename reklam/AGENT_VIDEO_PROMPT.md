@@ -170,6 +170,7 @@ Hər `Video.tsx`-də `useFontlar()` çağır (render şriftlər yüklənənə q�
 | 2 | Skript 5 · İngilis · serial | `reklam/remotion/cikti/skript5.mp4` | 800 (2 variant) | Gecə otağı, televizor işığı, personaj yox (yalnız əllər), Bahnschrift + Ink Free, qeyd sarısı vurğu, neytral cümlə altyazısı, damğa böyük yazı. İmza: altyazıdakı "inevitable" sözü. Klişe balı 2. |
 | 3 | Quiz 1 · İngilis · "hansı şəkil?" | `reklam/remotion/cikti/quiz1.mp4` | 176 (1 variant) | Dinlə-seç quiz formatı: iki oxşar SVG otaq (pişik stulun üstündə/altında), risoqraf (kağız + mavi + flüoresan çəhrayı), Fraunces + Plex Mono + Caveat, sükutda 3-2-1. İmza: "under" xəttin altına düşür. Plan: `reklam/quiz1/sahne_plani.md`. |
 | 4 | Quiz 2–11 (seriya) | `reklam/remotion/cikti/quiz2.mp4` … `quiz11.mp4` | 1 751 (10 × 1 variant) | Quiz 1 ilə eyni stil, ümumi mühərrik (`src/quizlar/motor.tsx`). 10 səhnə: behind, empty, three, between, sleeping, pink, short, inside, closed, above. Siyahı: `reklam/quizlar/README.md`. |
+| 5 | "Hansı şəkildən danışıram?" (seriya, 5) | `reklam/remotion/cikti/danis1.mp4` … `danis5.mp4` | 801 (5 ingiliscə təsvir + 1 ortaq az sonluq) | İstifadəçinin göndərdiyi istinad videonun ssenarisi: ingiliscə 5 cümləlik təsvir (Daniel səsi), iki oxşar peşə şəkli (SVG insan fiquru `src/quizlar/insan.tsx`), cavab açılmır — "şərhlərdə yaz". Mühərrik: `src/quizlar/danis.tsx`. Siyahı: `reklam/danis/README.md`. |
 
 **Növbəti video:** yuxarıdakılardan ən azı 3 oxda fərqlən (şrift, palitra, kadraj, imza öğə, zaman). Eyni şrift və imza öğə ardıcıl iki videoda təkrar olunmasın.
 
