@@ -1,0 +1,12 @@
+[
+ {"id":"quiz2","cavab":"A","s1":"There is a bench in the park.","s2":"The sun is shining.","s3":"And the dog... is behind the tree.","soz":"behind","tercume":"arxasında","az":"İt ağacın arxasındadır."},
+ {"id":"quiz3","cavab":"B","s1":"There is a plate with bread.","s2":"The lamp is on.","s3":"And the glass... is empty.","soz":"empty","tercume":"boş","az":"Stəkan boşdur."},
+ {"id":"quiz4","cavab":"A","s1":"There is a plant on the shelf.","s2":"The clock is on the wall.","s3":"And there are... three books.","soz":"three","tercume":"üç","az":"Rəfdə üç kitab var."},
+ {"id":"quiz5","cavab":"B","s1":"There are two boxes on the floor.","s2":"There is a star on the wall.","s3":"And the ball... is between the boxes.","soz":"between","tercume":"arasında","az":"Top qutuların arasındadır."},
+ {"id":"quiz6","cavab":"A","s1":"The moon is in the window.","s2":"There is a book on the floor.","s3":"And the boy... is sleeping.","soz":"sleeping","tercume":"yatır","az":"Oğlan yatır."},
+ {"id":"quiz7","cavab":"B","s1":"It is raining.","s2":"There is a street lamp.","s3":"And the umbrella... is pink.","soz":"pink","tercume":"çəhrayı","az":"Çətir çəhrayıdır."},
+ {"id":"quiz8","cavab":"A","s1":"There is a small house.","s2":"There are two clouds in the sky.","s3":"And the tree... is short.","soz":"short","tercume":"alçaq","az":"Ağac alçaqdır."},
+ {"id":"quiz9","cavab":"B","s1":"There is a cage on the table.","s2":"The window is closed.","s3":"And the bird... is inside the cage.","soz":"inside","tercume":"içində","az":"Quş qəfəsin içindədir."},
+ {"id":"quiz10","cavab":"A","s1":"There is a coat on the hook.","s2":"There are shoes by the door.","s3":"And the door... is closed.","soz":"closed","tercume":"bağlı","az":"Qapı bağlıdır."},
+ {"id":"quiz11","cavab":"B","s1":"There is a sofa in the room.","s2":"There is a plant next to the sofa.","s3":"And the picture... is above the sofa.","soz":"above","tercume":"yuxarısında","az":"Şəkil divanın yuxarısındadır."}
+]
