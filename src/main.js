@@ -1,5 +1,5 @@
 import {episodeOrder,practiceEpisodePool,safeSeenAt,episodeCardKey,firstEpisode} from './episode-decks.mjs';
-import {demoDeck,drawDiscovery,installEpisodeDemo,updateEpisodeSelector} from './episode-discovery.mjs';
+import {drawDiscovery,installCatalogDeck,loadDiscoverDeck,updateEpisodeSelector} from './episode-discovery.mjs';
 import {exportTextFile,clearTemporaryExports} from "./lib/file-export.js";
 import {confirmAction} from './lib/confirm-action.js';
 import {catalogMetadata, catalogLanguages, loadCatalog} from './lib/catalog.js';
@@ -76,16 +76,18 @@ function matchesBand(i,b){return b==='all'||b==='custom'&&!i.studyOrder||Number(
 function pool(){return cards().filter(i=>matchesBand(i,$('wordBand').value)&&matchesCefr(i,$('cefr').value)&&matchesBox(i,$('box').value)&&($('kind').value==='all'||i.type===$('kind').value))}
 function episodePool(){const list=pool();return practiceEpisodePool(list,{box:$('box').value,startTag:$('episodeStart').value,progress,tagged:cards().some(i=>i.episodeTag)});}
 function renderEpisodeSelector(){updateEpisodeSelector($('episodeStart'),$('episodeField'),cards());}
-function renderDiscover(){drawDiscovery($('discoverGrid'),$('discoverCategory').value,openEpisodeDemo);}
-async function openEpisodeDemo(){
-  if(session||catalogBusy||!canChange())return;
-  if(activeUserLanguage && activeUserLanguage!=='en')return toast('Bu demo ingilis dili üçündür.');
-  try {
-    const next=clone(state);
-    if(installEpisodeDemo(next,validateItem)&&!commit(next))return;
-    await changeScope('en',demoDeck.id);
-    if(state.selectedDeck===demoDeck.id)showTab('study');
-  }catch(e){toast(e.message);}
+function renderDiscover(){drawDiscovery($('discoverChips'),$('discoverGrid'),{language:language(),isInstalled:id=>state.decks.some(d=>d.id===id),load:entry=>loadDiscoverDeck(entry,import.meta.env.BASE_URL),add:addDiscoverDeck});}
+async function addDiscoverDeck(entry){
+  if(session){toast('Əvvəl məşqi bitir.');return renderDiscover()}
+  if(catalogBusy||!canChange())return renderDiscover();
+  if(activeUserLanguage&&activeUserLanguage!==entry.language){toast('Bu dəst '+LANGS[entry.language]+' üçündür.');return renderDiscover()}
+  try{
+    const data=await loadDiscoverDeck(entry,import.meta.env.BASE_URL),next=clone(state);
+    if(installCatalogDeck(next,entry,data,validateItem,norm)&&!commit(next))return renderDiscover();
+    toast('“'+entry.deckName+'” dəstlərinə əlavə olundu.');
+    await changeScope(entry.language,entry.deckId);
+  }catch(e){toast(e.message)}
+  renderDiscover();
 }
 function rememberEpisodeCard(item){
   if(!item.episodeTag)return;
@@ -265,7 +267,7 @@ function withBundledDecks(value){
 }
 function renderLicenses(){$('licenses').innerHTML=(state.licenses||[]).map(l=>'<details><summary>'+esc(l.resource)+'</summary><pre>'+esc(l.text)+'</pre><p>'+esc(l.url)+'</p></details>').join('')}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tab)showTab(b.dataset.tab);if(b.dataset.close)$(b.dataset.close).close();if(b.dataset.box){if(session)return toast('Əvvəl məşqi bitir.');$('box').value=b.dataset.box;renderStats();showTab('study')}if(b.dataset.edit)editCard(b.dataset.edit);if(b.dataset.delete)removeCard(b.dataset.delete);if(b.dataset.rename)newDeck(b.dataset.rename);if(b.dataset.openDeck){changeScope(language(),b.dataset.openDeck).then(()=>showTab('study'))}if(b.dataset.deleteDeck){if(!canChange()||session)return;const d=state.decks.find(d=>d.id===b.dataset.deleteDeck);if(!d||d.kind==='core'||!await confirmAction('“'+d.name+'” dəsti, kartları və irəliləyişi silinsin?'))return;const next=clone(state),ids=new Set(next.items.filter(i=>i.deckId===d.id).map(i=>i.id));next.decks=next.decks.filter(x=>x.id!==d.id);next.items=next.items.filter(i=>!ids.has(i.id));for(const id of ids)delete next.progress[id];if(next.selectedDeck===d.id)next.selectedDeck=next.decks.find(x=>x.language===language())?.id||'';if(commit(next)){clearImport();render()}}if(b.dataset.choice!==undefined)choose(Number(b.dataset.choice));if(b.id==='reveal')reveal();if(b.id==='wrong')grade(false);if(b.id==='right')grade(true);if(b.id==='nextCard')nextCard();if(b.id==='again'){$('result').hidden=true;$('setup').hidden=false;renderStats()}});
-$('language').onchange=e=>changeScope(e.target.value);$('deck').onchange=e=>changeScope(language(),e.target.value);for(const id of ['cefr','wordBand','box','kind','size','episodeStart'])$(id).onchange=renderStats;$('discoverCategory').onchange=renderDiscover;$('start').onclick=start;$('endSession').onclick=finish;$('goImport').onclick=()=>showTab('import');$('newDeck').onclick=()=>newDeck();$('newImportDeck').onclick=()=>newDeck(null,true);$('addCard').onclick=()=>editCard();$('editType').onchange=()=>{$('editDefinition').required=$('editType').value==='word'};
+$('language').onchange=e=>changeScope(e.target.value);$('deck').onchange=e=>changeScope(language(),e.target.value);for(const id of ['cefr','wordBand','box','kind','size','episodeStart'])$(id).onchange=renderStats;$('start').onclick=start;$('endSession').onclick=finish;$('goImport').onclick=()=>showTab('import');$('newDeck').onclick=()=>newDeck();$('newImportDeck').onclick=()=>newDeck(null,true);$('addCard').onclick=()=>editCard();$('editType').onchange=()=>{$('editDefinition').required=$('editType').value==='word'};
 $('deckForm').onsubmit=e=>{e.preventDefault();if(!canChange())return;const name=$('deckName').value.trim();if(!name||name.length>100)return;if(state.decks.some(d=>d.language===language()&&d.id!==renaming&&norm(d.name)===norm(name))){$('deckError').textContent='Bu adda dəst artıq var.';return}const next=clone(state);let id=renaming;if(renaming)next.decks.find(d=>d.id===renaming).name=name;else{if(next.decks.length>=500){$('deckError').textContent='Dəst limiti 500-dür.';return}id=uid();next.decks.push({id,name,language:language(),kind:'custom'});next.selectedDeck=id}if(commit(next)){$('deckDialog').close();clearImport();render();if(importAfterDeck){$('importTarget').value=id;showTab('import')}}};
 $('editForm').onsubmit=e=>{e.preventDefault();if(!canChange())return;try{const original=state.items.find(i=>i.id===editing),i=validateItem({id:editing||undefined,type:$('editType').value,term:$('editTerm').value,translation:$('editTranslation').value,definition:$('editDefinition').value,example:$('editExample').value,cefrLevels:$('editCefr').value,source:original?.source||'',cefrSource:original?.cefrSource||'',bookRank:original?.bookRank||0,sourcePage:original?.sourcePage||0,studyOrder:original?.studyOrder||0,episodeTag:original?.episodeTag||'',exampleSource:original?.exampleSource||''},state.selectedDeck,language());if(state.items.some(x=>x.id!==editing&&x.deckId===i.deckId&&episodeCardKey(x,norm)===episodeCardKey(i,norm)))throw Error('Bu kart artıq dəstdə var.');const next=clone(state);if(editing)next.items=next.items.map(x=>x.id===editing?i:x);else{if(next.items.length>=50000)throw Error('Kart limiti 50 000-dir.');next.items.push(i)}if(commit(next)){$('editor').close();render();toast('Kart saxlanıldı.')}}catch(e){$('editError').textContent=e.message}};
 $('search').oninput=()=>{page=1;renderList()};$('listCefr').onchange=()=>{page=1;renderList()};$('prev').onclick=()=>{page--;renderList()};$('next').onclick=()=>{page++;renderList()};$('preview').onclick=preview;$('apply').onclick=applyImport;$('importText').oninput=clearImport;$('importTarget').onchange=clearImport;$('importFile').onchange=async e=>{try{const text=await readFile(e.target.files[0]);$('importText').value=text;preview()}catch(err){toast(err.message)}e.target.value=''};

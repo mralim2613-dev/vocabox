@@ -31,16 +31,18 @@ j('J=z.deckId+"|"+z.type+"|"+m(z.term)','J=z.deckId+"|"+episodeCardKey(z,m)');
 j('E[L]={level:I.level,reviews:I.reviews,correct:I.correct,last:I.last}','E[L]={level:I.level,reviews:I.reviews,correct:I.correct,last:I.last,...(safeSeenAt(I.seenAt)?{seenAt:I.seenAt}:{})}');
 j('function zr(){','function unsequencedPool(){');
 j('function ar(){const c=zr().length;',`function zr(){return practiceEpisodePool(unsequencedPool(),{box:u("box").value,startTag:u("episodeStart").value,progress:he,tagged:Ee().some(item=>item.episodeTag)});}
-function renderDiscover(){drawDiscovery(u("discoverGrid"),u("discoverCategory").value,openEpisodeDemo);}
-async function openEpisodeDemo(){
-  if(O||d||!se())return;
-  if(i&&i!=="en")return B("Bu demo ingilis dili üçündür.");
+function renderDiscover(){drawDiscovery(u("discoverChips"),u("discoverGrid"),{language:G(),isInstalled:id=>S.decks.some(deck=>deck.id===id),load:entry=>loadDiscoverDeck(entry,"/"),add:addDiscoverDeck});}
+async function addDiscoverDeck(entry){
+  if(O){B("Əvvəl məşqi bitir.");return renderDiscover()}
+  if(d||!se())return renderDiscover();
+  if(i&&i!==entry.language){B("Bu dəst "+({en:"ingilis dili",ru:"rus dili",de:"alman dili",es:"ispan dili"}[entry.language]||entry.language)+" üçündür.");return renderDiscover()}
   try{
-    const next=w(S);
-    if(installEpisodeDemo(next,rt)&&!ye(next))return;
-    await or("en",demoDeck.id);
-    if(S.selectedDeck===demoDeck.id)Ne("study");
+    const data=await loadDiscoverDeck(entry,"/"),next=w(S);
+    if(installCatalogDeck(next,entry,data,rt,m)&&!ye(next))return renderDiscover();
+    B("“"+entry.deckName+"” dəstlərinə əlavə olundu.");
+    await or(entry.language,entry.deckId);
   }catch(error){B(error.message);}
+  renderDiscover();
 }
 function rememberEpisodeCard(item){
   if(!item.episodeTag)return;
@@ -67,13 +69,13 @@ replaceRegion('function Yr(){','async function Ct(',part=>part
   .replace('cefrSource:y.cefrSource}', 'cefrSource:y.cefrSource,episodeTag:y.episodeTag||k.episodeTag,exampleSource:y.exampleSource||k.exampleSource}'));
 j('id:ee||void 0,type:u("editType")','id:ee||void 0,episodeTag:h?.episodeTag,exampleSource:h?.exampleSource,type:u("editType")');
 j('y.type===_.type&&m(y.term)===m(_.term)','episodeCardKey(y,m)===episodeCardKey(_,m)');
-j('["cefr","wordBand","box","kind","size"])u(c).onchange=nt;', '["cefr","wordBand","box","kind","size","episodeStart"])u(c).onchange=nt;u("discoverCategory").onchange=renderDiscover;');
+j('["cefr","wordBand","box","kind","size"])u(c).onchange=nt;', '["cefr","wordBand","box","kind","size","episodeStart"])u(c).onchange=nt;');
 const modules = ['episode-decks','episode-discovery'];
 const moduleSources=modules.map(name=>readFileSync('src/'+name+'.mjs','utf8'));
 const digest=createHash('sha256').update(js).update(moduleSources.join('\n')).digest('hex').slice(0,10);
 const newAsset='/assets/index-episode-'+digest+'.js';
 js='import {episodeOrder,practiceEpisodePool,safeSeenAt,episodeCardKey,firstEpisode} from "./episode-decks.mjs";\n'+
-   'import {demoDeck,drawDiscovery,installEpisodeDemo,updateEpisodeSelector} from "./episode-discovery.mjs";\n'+js;
+   'import {drawDiscovery,installCatalogDeck,loadDiscoverDeck,updateEpisodeSelector} from "./episode-discovery.mjs";\n'+js;
 const root=readFileSync('index.html','utf8');
 const field=root.match(/<div class="field" id="episodeField".*?<\/select><\/div>/)?.[0];
 const section=root.match(/<section id="tab-discover".*?<\/section>/)?.[0];

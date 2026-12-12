@@ -5,6 +5,14 @@ from playwright.sync_api import expect, sync_playwright
 
 url = os.getenv('VOCABOX_TEST_URL', 'http://127.0.0.1:8765/')
 snapshot = None
+fixture = [dict(zip(['type','en','az','definition','example','episodeTag'],row),id='film-friends-s01-%04d'%(i+1),
+                source='Friends',exampleSource='Vocabox üçün yazılmış orijinal cümlə') for i,row in enumerate([
+    ['word','roommate','ev yoldaşı','A person who shares a home with you.','My roommate made coffee for us.','0101'],
+    ['phrase','make yourself at home','özünü evindəki kimi hiss et','','Come in and make yourself at home.','0101'],
+    ['word','unpack','çantadakı əşyaları çıxarmaq','To take things out of a bag or a box.','I will unpack my suitcase after lunch.','0201'],
+    ['phrase','give me a hand','mənə kömək et','','Could you give me a hand with these boxes?','0201'],
+    ['word','reunion','yenidən görüş','An event where people meet again after a long time.','We planned a small reunion for Saturday.','0102'],
+    ['phrase','catch up','son xəbərləri bölüşmək','','Let’s get coffee and catch up.','0102']])]
 errors = []
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'), args=['--no-sandbox'])
@@ -12,6 +20,8 @@ with sync_playwright() as p:
         context = browser.new_context(viewport={'width':390,'height':844}, has_touch=True,
                                       is_mobile=True,service_workers='block' if account else 'allow')
         context.route('https://**', lambda r:r.abort())
+        # Small fixture instead of the full Friends deck, so episode order is easy to assert.
+        context.route('**/catalog/films/friends-s01.json', lambda r:r.fulfill(content_type='application/json',body=json.dumps({'items':fixture,'licenses':[]})))
         if account:
             def storage(route):
                 route.fulfill(content_type='text/javascript',body=
@@ -35,11 +45,19 @@ with sync_playwright() as p:
 
     def demo(page):
         menu(page,'discover')
-        expect(page.get_by_role('heading',name='Friends')).to_be_visible()
-        page.locator('#discoverCategory').select_option('film')
-        expect(page.locator('#discoverGrid')).to_contain_text('hələ hazır dəst yoxdur')
-        page.locator('#discoverCategory').select_option('series')
-        page.get_by_role('button',name='Dəsti sına').tap()
+        grid=page.locator('#discoverGrid')
+        expect(grid.get_by_role('heading',name='Zootopia (2016)')).to_be_visible()
+        page.locator('#discoverChips').get_by_role('button',name='Filmlər',exact=True).tap()
+        expect(grid).to_contain_text('hələ hazır dəst yoxdur')
+        page.locator('#discoverChips').get_by_role('button',name='Seriallar').tap()
+        card=grid.locator('.discover-card',has_text='Friends')
+        card.get_by_role('button',name='Bax').tap()
+        expect(page.locator('#discoverPreview')).to_contain_text('roommate')
+        page.locator('#discoverPreview').get_by_role('button',name='Bağla').tap()
+        if card.get_by_role('button',name='Əlavə et').count():
+            card.get_by_role('button',name='Əlavə et').tap()
+        expect(card.get_by_role('button',name='✓ Dəstlərimdədir')).to_be_visible()
+        menu(page,'study')
         expect(page.locator('#episodeStart')).to_be_visible()
         expect(page.locator('#episodeStart option')).to_have_count(4)
 
@@ -93,7 +111,7 @@ with sync_playwright() as p:
     fourth,page=open_context(account=True)
     demo(page)
     menu(page,'import')
-    page.locator('#importTarget').select_option('episode-demo-en-v1')
+    page.locator('#importTarget').select_option('film-friends-s01')
     rows=[{'type':'phrase','en':'drop by','az':'baş çəkmək','definition':'must not appear',
            'example':'Could you drop by tonight?','episodeTag':'0102','exampleSource':'QA · later'},
           {'type':'phrase','en':'drop by','az':'baş çəkmək','definition':'must not appear',
@@ -107,4 +125,4 @@ with sync_playwright() as p:
     assert (imported['episodeTag'],imported['exampleSource'],imported['definition'])==('0201','QA · earlier','')
     fourth.close()
     assert not errors, errors
-    print('PASS: 390px hamburger, catalog, first exposure before grading, mock account restore, level order, manual start, episode JSON import, offline reload')
+    print('PASS: 390px hamburger, discover add/preview, first exposure before grading, mock account restore, level order, manual start, episode JSON import, offline reload')

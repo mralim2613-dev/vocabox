@@ -13,12 +13,11 @@ the existing web account, mobile menu and saved-card patches; it updates the ser
 entry asset. If the base web release changes, deliberately rebase the build hooks instead of replacing the web assets
 with the native build. Test a branch preview before updating the production branch.
 
-The Friends entry does not claim any verified episode cards. The separate runnable demo uses original sentences with
-test tags and is not Friends dialogue. For real content, prepare one JSON batch per episode from supplied, publishable
-source material. Include `type`, `en`, `az`, `definition` (words only), `example`, `exampleSource`, `source`, and
-`episodeTag` (four-character string, BBSS). Exclude scene directions. Use one consistent Azerbaijani translation for the
-same sense across batches; a distinct sense can use a different translation. Compile batches with
-`node scripts/compile-episode-cards.mjs output.json ep1.json ep2.json`. The compiler keeps the first occurrence
-and its matching sentence/source, ordered by season then episode. Import the checked JSON into a separate English
-deck via “Mətn → lüğət”; if the import exceeds the app's per-file limit, split the compiled array into batches.
-Do not check full scripts/subtitles into GitHub.
+Ready-made decks are listed in `discoverEntries` (`src/episode-discovery.mjs`). Their cards are served from
+`catalog/films/<file>` and are added to a user's decks only when they tap "Əlavə et" (deck id `film-<id>`, stable card
+ids, so progress and cloud sync survive republishing). To publish or update a deck, add/adjust its entry, then run
+`node scripts/build-discover-decks.mjs <entry-id> source.json`. It drops repeated cards, assigns ids, writes both
+`public/catalog/films/` and `web-release/catalog/films/`, and warns if the counts in the entry need updating.
+Then run `node web-release-source/build-episode-decks.cjs` and `npm test`. Source card files use the fields
+`type`, `en`, `az`, `definition` (required for words), `example`, `exampleSource`, `source`, and optional `episodeTag`
+(BBSS) for series. Do not check full scripts/subtitles into GitHub.

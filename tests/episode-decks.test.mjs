@@ -10,7 +10,10 @@ test('level mode includes seen cards and prioritizes earliest episode',()=>asser
 test('invalid tags rejected',()=>assert.throws(()=>episodeOrder('0001')));
 
 import {practiceEpisodePool,episodeCardKey,firstEpisode} from '../src/episode-decks.mjs';
-import {demoRows,installEpisodeDemo} from '../src/episode-discovery.mjs';
+import {discoverEntries,installCatalogDeck,sampleCards} from '../src/episode-discovery.mjs';
+import {buildDiscoverDeck} from '../scripts/build-discover-decks.mjs';
+import {readFileSync} from 'node:fs';
+const demoRows=[{type:'word',en:'roommate',az:'ev yoldaşı',definition:'A person who shares a home with you.',example:'My roommate made coffee.',exampleSource:'Vocabox test',source:'Vocabox test',episodeTag:'0101'}];
 
 test('display-only progress advances without grading; legacy reviews also count',()=>{
   const progress=id=>({3:{seenAt:1,reviews:0},4:{reviews:1}}[id]||{});
@@ -31,13 +34,34 @@ test('same sense is deduplicated by occurrence; distinct translations are separa
   assert.notEqual(episodeCardKey(card,normalize),episodeCardKey(other,normalize));
   assert.equal(firstEpisode(card,earlier),earlier);
 });
-test('demo installation is idempotent and uses clearly labeled original examples',()=>{
-  const state={decks:[],items:[]};
-  const validate=(row,deckId,language)=>({...row,deckId,language});
-  assert.equal(installEpisodeDemo(state,validate),true);
-  assert.equal(installEpisodeDemo(state,validate),false);
-  assert.equal(state.items.length,demoRows.length);
-  for(const card of state.items)assert.equal(Boolean(card.definition),card.type==='word');
+test('catalog deck is added only on request, once, with a unique name and licenses',()=>{
+  const entry=discoverEntries.find(e=>e.id==='friends-s01');
+  const state={decks:[{id:'mine',name:'Friends · 1-ci sezon',language:'en',kind:'custom'}],items:[],licenses:[]};
+  const validate=(row,deckId,language)=>({...row,term:row.en,translation:row.az,deckId,language});
+  const data={items:[demoRows[0],{...demoRows[0],id:'dup'}],licenses:[{resource:'WordNet',text:'x',url:''}]};
+  assert.equal(installCatalogDeck(state,entry,data,validate,v=>v.toLowerCase()),true);
+  assert.equal(installCatalogDeck(state,entry,data,validate,v=>v.toLowerCase()),false);
+  assert.equal(state.decks[1].name,'Friends · 1-ci sezon (2)');
+  assert.equal(state.items.length,1);
+  assert.equal(state.licenses.length,1);
+});
+test('published catalog files match the discover entries and have stable unique ids',()=>{
+  for(const entry of discoverEntries){
+    const {items}=JSON.parse(readFileSync('public/catalog/films/'+entry.file,'utf8'));
+    assert.equal(items.length,entry.cards,entry.id);
+    assert.equal(items.filter(i=>i.type==='word').length,entry.words,entry.id);
+    assert.equal(items.length-entry.words,entry.phrases,entry.id);
+    assert.equal(new Set(items.map(i=>i.id)).size,items.length);
+    assert.ok(items.every(i=>i.id.startsWith(entry.deckId+'-')));
+    assert.equal(readFileSync('web-release/catalog/films/'+entry.file,'utf8'),readFileSync('public/catalog/films/'+entry.file,'utf8'));
+  }
+});
+test('deck builder drops repeats and requires definitions for words',()=>{
+  const entry=discoverEntries[0];
+  const {items,skipped}=buildDiscoverDeck(entry,[demoRows[0],{...demoRows[0],en:'Roommate '}]);
+  assert.equal(items.length,1);assert.equal(skipped,1);assert.equal(items[0].id,entry.deckId+'-0001');
+  assert.throws(()=>buildDiscoverDeck(entry,[{...demoRows[0],definition:''}]),/izah/);
+  assert.equal(sampleCards([1,2,3,4,5,6,7,8,9,10,11,12],3).length,3);
 });
 
 import {compileEpisodeCards} from '../scripts/compile-episode-cards.mjs';
