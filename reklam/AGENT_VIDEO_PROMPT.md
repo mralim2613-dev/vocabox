@@ -132,6 +132,7 @@ Hər `Video.tsx`-də `useFontlar()` çağır (render şriftlər yüklənənə q�
 
 - **Tələblər:** sessiyada ElevenLabs connector-u olmalıdır (creative_generate_speech, creative_get_generations). Yoxdursa, dayan və istifadəçiyə de.
 - **Şəbəkə:** `registry.npmjs.org` (npm ci), Remotion-un Chrome Headless Shell yükləməsi (ilk render-də avtomatik), `elevenlabsusercontent.com` (səs). Biri bağlıdırsa, xətanı olduğu kimi istifadəçiyə yaz.
+- **Remotion brauzeri yükləyə bilmirsə (`ENOTFOUND remotion.media`):** `REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell` təyin et; `kadr.mjs` və `render.mjs` onu işlədir.
 - **Chrome işləmirsə (Linux kitabxanaları):** `npx remotion browser ensure` işlət. Yenə alınmasa, xəta mətnini göstər.
 - **Render müddəti:** 24 san. video ~3–6 dəq. Arxa planda işlət.
 - **Təhvil:** commit + push. Video GitHub-da açılır. Fayl ölçüsü adətən 5–20 MB-dır.
@@ -167,6 +168,7 @@ Hər `Video.tsx`-də `useFontlar()` çağır (render şriftlər yüklənənə q�
 | 0 | Skript 1 (ilk sınaq, canvas) | `reklam/skript1/vocabox_skript1.mp4` | 746 (2 variant) | Kinetik tipografiya, tünd yaşıl fon. Sistemdən əvvəl; arxiv. |
 | 1 | Skript 1 · İngilis · iş | `reklam/remotion/cikti/skript1.mp4` | eyni səs | Kağız toxuması, əl çizgisi xarakter (iş masası), Segoe Print + Segoe UI, krem + Vocabox yaşılı/laym, söz-söz vurğulu altyazı. İmza: e-poçtdakı boşluq "improve" ilə dolur. |
 | 2 | Skript 5 · İngilis · serial | `reklam/remotion/cikti/skript5.mp4` | 800 (2 variant) | Gecə otağı, televizor işığı, personaj yox (yalnız əllər), Bahnschrift + Ink Free, qeyd sarısı vurğu, neytral cümlə altyazısı, damğa böyük yazı. İmza: altyazıdakı "inevitable" sözü. Klişe balı 2. |
+| 3 | Quiz 1 · İngilis · "hansı şəkil?" | `reklam/remotion/cikti/quiz1.mp4` | 176 (1 variant) | Dinlə-seç quiz formatı: iki oxşar SVG otaq (pişik stulun üstündə/altında), risoqraf (kağız + mavi + flüoresan çəhrayı), Fraunces + Plex Mono + Caveat, sükutda 3-2-1. İmza: "under" xəttin altına düşür. Plan: `reklam/quiz1/sahne_plani.md`. |
 
 **Növbəti video:** yuxarıdakılardan ən azı 3 oxda fərqlən (şrift, palitra, kadraj, imza öğə, zaman). Eyni şrift və imza öğə ardıcıl iki videoda təkrar olunmasın.
 
