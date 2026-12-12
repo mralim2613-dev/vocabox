@@ -1,0 +1,301 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8">
+<!--
+  video07 "Uğursuzluq hekayəsi" — HOOK_SISTEMI.md-yə uyğun.
+  İzlənən obyekt: laym nöqtə. Əvvəl dairədə fırlanır (dövr), sonra dairə düz xəttə açılır (Vocabox), sonda mesaj balonuna uçur.
+  Palitra: problem hissəsi boz daş tonu → "Anladım" sözündə brend açıq yaşıl tonuna keçid (qat 4).
+  Qaydalar şərhdə qalır, kadra yazılmır. Bütün animasiya render(t)-dən; hadisələr sözlərdən (W).
+-->
+<style>
+:root{--p:#204E40;--pd:#15382D;--pl:#EEF2E9;--y:#D8ED9B;--yd:#8FD463;--tx:#172F29;--mu:#6B7872;--gr:#16A34A;--red:#A33C3C;--st:#8E8B82}
+html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:#efede8;font-family:Inter,sans-serif;color:var(--tx)}
+#bg{position:absolute;inset:0}
+#world{position:absolute;inset:0;transform-origin:540px 768px}
+.sc{position:absolute;inset:0;display:none}
+.el{position:absolute;will-change:transform,opacity,filter}
+.h{position:absolute;left:192px;right:192px;text-align:center;font-weight:800;letter-spacing:-1.5px;line-height:1.08}
+.card{background:#fff;border-radius:36px;overflow:hidden;box-shadow:0 18px 50px rgba(32,78,64,.13),0 0 0 2px var(--pl)}
+.card img{display:block;width:100%}
+.pill{border-radius:999px;font-weight:800;font-size:44px;padding:12px 30px;white-space:nowrap}
+.chip{border-radius:999px;font-weight:800;font-size:40px;padding:14px 30px;white-space:nowrap;background:#fff;color:var(--tx);box-shadow:0 10px 30px rgba(23,47,41,.12),0 0 0 3px #d9d6ce;transform-origin:50% 50%}
+svg{position:absolute;left:0;top:0;overflow:visible}
+#tone{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
+#sweep{position:absolute;inset:0;pointer-events:none}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.04;pointer-events:none}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 820px 1250px at 50% 46%,rgba(0,0,0,0) 62%,rgba(23,47,41,.16) 100%)}
+#cap{position:absolute;left:192px;right:192px;top:1150px;text-align:center;font-weight:800;font-size:56px;line-height:70px;z-index:10}
+#cap b{display:inline-block;padding:0 12px;margin:0 2px;border-radius:14px;text-shadow:0 0 12px #f3f2ee,0 2px 0 #f3f2ee}
+#cap b.on{background:var(--gr);color:#fff;text-shadow:none}
+#prog{position:absolute;left:0;bottom:0;height:10px;background:var(--p);z-index:11}
+.strike{position:absolute;height:14px;border-radius:7px;background:var(--red);transform-origin:0 50%}
+</style></head><body>
+<div id="bg"></div>
+<div id="world">
+ <!-- Dairə qatı: HOOK, CYCLE, HARDER səhnələrində paylaşılır -->
+ <svg id="ringsvg" width="1080" height="1920" viewBox="0 0 1080 1920" style="display:none">
+  <g id="ghosts"></g>
+  <circle id="ring" cx="540" cy="870" r="210" fill="none" stroke="#5f5c55" stroke-width="10" stroke-linecap="round"/>
+  <circle id="trail" cx="540" cy="870" r="210" fill="none" stroke="#b9cf72" stroke-width="10" stroke-linecap="round" opacity="0"/>
+ </svg>
+ <div class="sc" id="HOOK">
+  <div class="el" id="hookT" style="left:150px;right:150px;top:300px;text-align:center">
+   <div style="font-weight:800;font-size:150px;letter-spacing:-5px;line-height:1">10 il.</div>
+   <div style="font-weight:800;font-size:58px;letter-spacing:-1.2px;line-height:1.12;margin-top:14px;color:#3d3a35">Eyni dairə.<br>Hər dəfə daha <span style="color:var(--red)">çətin.</span></div>
+  </div>
+ </div>
+ <div class="sc" id="CYCLE">
+  <div class="chip el" id="stQ" style="font-size:34px;padding:12px 26px">Qərar</div>
+  <div class="chip el" id="stU" style="font-size:34px;padding:12px 26px">Yeni üsul</div>
+  <div class="chip el" id="stP" style="font-size:34px;padding:12px 26px">Plan</div>
+ </div>
+ <div class="sc" id="HARDER">
+  <div class="h el" id="hardT" style="top:320px;font-size:76px;color:#3d3a35">Yenə başdan.</div>
+ </div>
+ <div class="sc" id="INSIGHT">
+  <div class="h el" id="inP" style="top:310px;font-size:48px;color:var(--mu);font-weight:700;letter-spacing:0">Problem</div>
+  <div class="el" id="inD" style="left:0;right:0;top:372px;text-align:center"><span id="inDw" style="position:relative;display:inline-block;font-weight:800;font-size:130px;letter-spacing:-4px;line-height:1.05">dil<div class="strike" id="inS" style="left:-20px;right:-20px;top:62px"></div></span></div>
+  <div class="el" id="inH" style="left:0;right:0;top:540px;text-align:center"><span style="position:relative;display:inline-block;font-weight:800;font-size:124px;letter-spacing:-4px;line-height:1.05;padding:0 26px"><i id="inHb" style="position:absolute;left:0;right:0;top:18px;bottom:6px;background:var(--y);border-radius:22px;transform-origin:0 50%;z-index:-1"></i>hazırlıq</span></div>
+  <div class="h el" id="inF" style="top:700px;font-size:58px;color:var(--p)">= sürtünmə</div>
+  <div class="el" id="inRow" style="left:0;right:0;top:880px;display:flex;justify-content:center;gap:22px">
+   <div class="chip" id="rQ">Qərar</div><div class="chip" id="rU">Yeni üsul</div><div class="chip" id="rP">Plan</div>
+  </div>
+ </div>
+ <div class="sc" id="BUILT">
+  <img class="el" id="bLogo" src="__IMG_logo__" style="left:430px;top:420px;width:220px;height:220px">
+  <div class="h el" id="bName" style="top:670px;font-size:96px;letter-spacing:-3px">Vocabox</div>
+  <div class="h el" id="bSub" style="top:790px;font-size:34px;color:var(--mu);font-weight:600;letter-spacing:0">qurucunun öz hekayəsi</div>
+ </div>
+ <div class="sc" id="READY">
+  <div class="card el" id="rTop" style="left:180px;top:330px;width:680px"><img src="__IMG_top__"></div>
+  <div class="card el" id="rLvl" style="left:180px;top:640px;width:620px"><img src="__IMG_lvl__"></div>
+  <div class="pill el" id="rP1" style="left:150px;top:560px;background:var(--y);color:var(--tx)">Hazır dəstlər</div>
+  <div class="pill el" id="rP2" style="left:640px;top:610px;background:var(--p);color:#fff">A1–C2</div>
+ </div>
+ <div class="sc" id="BOX">
+  <div class="card el" id="xR" style="left:135px;top:330px;width:520px"><img src="__IMG_fb_right__"></div>
+  <div class="card el" id="xW" style="left:340px;top:600px;width:520px"><img src="__IMG_fb_wrong__"></div>
+  <div class="pill el" id="xP1" style="left:560px;top:335px;background:var(--y);color:var(--tx)">+1 →</div>
+  <div class="pill el" id="xP2" style="left:150px;top:840px;background:var(--tx);color:#fff">← −1</div>
+ </div>
+ <div class="sc" id="GO">
+  <div class="el" id="gT" style="left:0;right:0;top:330px;text-align:center"><span style="position:relative;display:inline-block;font-weight:800;font-size:120px;letter-spacing:-4px;line-height:1.05;color:#3d3a35">Plan<div class="strike" id="gS" style="left:-24px;right:-24px;top:58px"></div></span></div>
+  <div class="chip el" id="gA" style="background:var(--y)">Aç</div>
+  <div class="chip el" id="gC" style="background:var(--p);color:#fff;box-shadow:0 10px 30px rgba(23,47,41,.18)">Çalış</div>
+ </div>
+ <div class="sc" id="CTA">
+  <div class="el" id="cRow" style="left:0;right:0;top:340px;display:flex;justify-content:center;gap:20px">
+   <div class="chip" id="c1">İngilis</div><div class="chip" id="c2">Rus</div><div class="chip" id="c3">Alman</div>
+  </div>
+  <div class="el" id="cBal" style="left:250px;top:560px;width:580px;height:170px;background:var(--p);color:#fff;border-radius:85px 85px 85px 24px;display:flex;align-items:center;justify-content:center;gap:26px;font-weight:800;font-size:66px;box-shadow:0 22px 50px rgba(32,78,64,.28)">
+   <svg width="74" height="74" viewBox="0 0 24 24" style="position:static" fill="none"><path d="M21.5 2.5 10.4 13.6M21.5 2.5l-7 19-4.1-7.9-7.9-4.1 19-7z" stroke="#D8ED9B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>Mesaj yaz</div>
+  <div class="el" id="cLogo" style="left:330px;top:860px;display:flex;align-items:center;gap:22px"><img src="__IMG_logo__" style="width:110px;height:110px"><div style="font-weight:800;font-size:74px;letter-spacing:-2px">Vocabox</div></div>
+ </div>
+ <!-- düz xətt (BUILT, GO, CTA) və izlənən nöqtə (hamısı) -->
+ <svg id="linesvg" width="1080" height="1920" viewBox="0 0 1080 1920"><line id="track" x1="130" y1="960" x2="950" y2="960" stroke="#204E40" stroke-width="10" stroke-linecap="round"/><g id="chev"></g></svg>
+ <svg id="dotsvg" width="1080" height="1920" viewBox="0 0 1080 1920"><circle id="dot" cx="540" cy="620" r="26" fill="#D8ED9B" stroke="#172F29" stroke-width="7"/></svg>
+</div>
+<div id="tone"></div><div id="sweep"></div>
+<canvas id="grain" width="540" height="960"></canvas><div id="vig"></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+const WORDS=__WORDS__,HOOK='__HOOK__'||'H1',FPS=30,OFF=0.4,LEAD=2/30;
+const TT=Math.ceil((WORDS.at(-1).end+OFF+2)*FPS)/FPS;
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x;
+const eio=x=>x<.5?4*x**3:1-(-2*x+2)**3/2, ein=x=>x*x*x, eout=x=>1-(1-x)**3;
+const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const SPRING={crisp:{d:35,k:300,m:1},energetic:{d:14,k:200,m:.8},playful:{d:6,k:180,m:.4}};
+const _sc={};
+function spring(sec,preset='crisp'){if(sec<=0)return 0;const P=SPRING[preset],n=Math.round(sec*FPS*8),key=preset+n;if(_sc[key]!==undefined)return _sc[key];
+ let x=0,v=0;const dt=1/(FPS*8);for(let i=0;i<n;i++){const a=(-P.k*(x-1)-P.d*v)/P.m;v+=a*dt;x+=v*dt}return _sc[key]=x}
+const norm=s=>s.toLowerCase().replace(/[.,?!:;“”"«»…]/g,'');
+function IX(w,n=1){let c=0;for(let i=0;i<WORDS.length;i++)if(norm(WORDS[i].text)===norm(w)&&++c===n)return i;throw Error('söz yoxdur: '+w)}
+const W=(w,n)=>WORDS[IX(w,n)].start+OFF-LEAD, WE=(w,n)=>WORDS[IX(w,n)].end+OFF;
+const ENTER=20/FPS,EXIT=11/FPS;
+function pose(t,a,b,o={}){const {preset='crisp',y=48,s=.9,blur=8,from0=false}=o;
+ const ui=from0?1:cl(spring(t-a,preset),0,1.4), uo=ein(seg(t,b-EXIT,b));
+ const op=from0?1-uo:Math.min(cl((t-a)/(ENTER*.6)),1)*(1-uo);
+ return {op,ty:(1-ui)*y-uo*24,sc:lerp(s,1,ui)*(1-.04*uo),bl:from0?uo*6:(1-cl(ui))*blur*(1-seg(t,a,a+ENTER))+uo*6}}
+function put(el,p,extra=''){el.style.opacity=p.op;el.style.transform=`translateY(${p.ty}px) scale(${p.sc})${extra}`;el.style.filter=p.bl>.05?`blur(${p.bl}px)`:'none'}
+const kb=(t,a,b)=>1+.08*eio(seg(t,a,b));
+const breathe=(t,amp=.015,hz=.5)=>1+amp*Math.sin(t*Math.PI*2*hz);
+// ---- HADİSƏLƏR (sözlərdən) ----
+const E={
+ hit:0.2,                         // ilk hərəkət: 6-cı kadr (dairə çəkilir, nöqtə yola düşür)
+ cycle:W('qərar')-.25,            // dövr səhnəsi (stansiyalar)
+ harder:W('və')-.1,               // hər dəfə daha çətin
+ insight:W('anladım')-.05,        // pivot: boz → brend
+ built:W('ona')-.05,
+ ready:W('sözlər')-.1,
+ box:W('bildiyin')-.1,
+ go:W('plan',2)-.1,
+ cta:W('hansı')-.1
+};
+E.pivot=E.insight+.15;
+// ---- dairə həndəsəsi ----
+const C={x:540,y:870},R0=210;let R=R0;
+const pt=(deg,r=R)=>({x:C.x+r*Math.cos(deg*Math.PI/180),y:C.y+r*Math.sin(deg*Math.PI/180)});
+// nöqtənin bucağı: stansiyalarda (söz anında) dayanır, aralarında yumşaq hərəkət
+const KEYS=[[E.hit,-90],[W('qərar')+.08,270],[W('üsul')+.08,395],[W('plan')+.08,505],[W('gedir…')+.5,505+360],[W('gəlmir')+.1,505+360+70]];
+const hookU=t=>1-(1-seg(t,E.hit,3.3))**2.5;   // dairə nöqtənin arxasınca çəkilir
+function dotAngle(t){if(t<=KEYS[1][0])return -90+360*hookU(t);for(let i=1;i<KEYS.length;i++)if(t<=KEYS[i][0]){const [a,x]=KEYS[i-1],[b,y]=KEYS[i];return lerp(x,y,eio(seg(t,a,b)))}return KEYS.at(-1)[1]}
+const ST=[['stQ',270,'qərar'],['stU',35,'üsul'],['stP',145,'plan']];
+function ringStyle(k){$('ring').setAttribute('stroke',k)}
+function setRing(r,sw,col){R=r;for(const id of ['ring','trail'])$(id).setAttribute('r',r);$('ring').setAttribute('stroke-width',sw);$('trail').setAttribute('stroke-width',sw);if(col)ringStyle(col)}
+function drawRing(u){const L=2*Math.PI*R;$('ring').setAttribute('stroke-dasharray',L);$('ring').setAttribute('stroke-dashoffset',L*(1-u));$('ring').setAttribute('transform',`rotate(-90 ${C.x} ${C.y})`)}
+// xəyal dairələr (10 il = 10 dairə, içəri doğru)
+{const g=$('ghosts');for(let i=0;i<10;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',C.x);c.setAttribute('cy',C.y);c.setAttribute('r',R0-15*(i+1));c.setAttribute('fill','none');c.setAttribute('stroke','#5f5c55');c.setAttribute('stroke-width',3);c.id='g'+i;g.appendChild(c)}}
+{const g=$('chev');for(let i=0;i<6;i++){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M-10,-16 L8,0 L-10,16');p.setAttribute('fill','none');p.setAttribute('stroke','#8FD463');p.setAttribute('stroke-width',7);p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');p.id='cv'+i;g.appendChild(p)}}
+let DOT={x:540,y:620,s:1,op:1,fill:'#D8ED9B'};
+function placeDot(){const d=$('dot');d.setAttribute('cx',DOT.x);d.setAttribute('cy',DOT.y);d.setAttribute('r',26*DOT.s);d.style.opacity=DOT.op;d.setAttribute('fill',DOT.fill)}
+// ---- HOOK (0 → qərar): Terminal / öz-özünə çəkilən sübut ----
+function hook_H1(t,a,b){
+ setRing(R0,10,'#5f5c55');
+ put($('hookT'),pose(t,a,b,{from0:true}),` scale(${breathe(t,.008,.4)})`);       // kadr 0-da hazır
+ // kadr 0: zəif dairə artıq görünür; HIT (6-cı kadr): tünd xətt öz-özünə çəkilir
+ drawRing(hookU(t));
+ // BUILD 1,0–3,0 s: 10 xəyal dairə bir-bir içəri doğru (10 il)
+ for(let i=0;i<10;i++){const u=cl(spring(t-(1.0+i*.2),'crisp'));$('g'+i).style.opacity=.10+.22*u;$('g'+i).setAttribute('stroke-width',3)}
+}
+function hook_H2(t,a,b){hook_H1(t,a,b)}
+function hook_H3(t,a,b){hook_H1(t,a,b)}
+const HOOKS={H1:hook_H1,H2:hook_H2,H3:hook_H3};
+function ghostsBase(t){for(let i=0;i<10;i++){$('g'+i).style.opacity=.10;}}
+// ---- CYCLE: qərar → üsul → plan → həftələr → dayanır, düşür ----
+function cycle(t,a,b){
+ setRing(R0,10,'#5f5c55');drawRing(1);
+ for(let i=0;i<10;i++)$('g'+i).style.opacity=.32*(1-seg(t,a,a+.6))+.10;
+ for(const [id,deg,w] of ST){const p=pt(deg,R0-88),el=$(id),u=pose(t,W(w),b,{preset:'playful',y:30,s:.6});
+  const dim=seg(t,W('gəlmir')-.2,W('gəlmir')+.4);
+  el.style.left=(p.x-el.offsetWidth/2)+'px';el.style.top=(p.y-el.offsetHeight/2)+'px';
+  put(el,u,` scale(${1-.06*dim})`);el.style.background=dim>0?`rgb(${lerp(255,232,dim)},${lerp(255,229,dim)},${lerp(255,222,dim)})`:'#fff';el.style.color=dim>.5?'#7a776f':'var(--tx)'}
+ // nöqtənin izi: həftələr boyu dairə laym rənglə dolur, sonra sönür
+ const lap=seg(t,W('plan')+.08,W('gedir…')+.5),fade=seg(t,W('sonra'),W('gəlmir')+.3);
+ const L=2*Math.PI*R;$('trail').setAttribute('stroke-dasharray',`${L*lap} ${L}`);$('trail').setAttribute('transform',`rotate(${145} ${C.x} ${C.y})`);$('trail').style.opacity=.9*(1-fade)*(lap>0?1:0);
+}
+// ---- HARDER: dairə hər başlanğıcda kiçilir və qalınlaşır, nöqtə yavaşlayır ----
+const HR=[[W('hər',2),178,16],[W('başlanğıc'),144,24],[W('əvvəlkindən'),110,34]];
+function harderRing(t){let r=R0,sw=10;for(const [ts,rr,ww] of HR){const u=cl(spring(t-ts,'crisp'));r=lerp(r,rr,u);sw=lerp(sw,ww,u)}return [r,sw]}
+function harderAngle(t){const a=E.harder,dt=1/60;let th=-90;for(let x=a;x<t;x+=dt){const v=lerp(300,30,eout(seg(x,a+.3,W('çətin')+.2)));th+=v*dt}return th}
+function harder(t,a,b){
+ put($('hardT'),pose(t,W('hər',2),b,{preset:'energetic',y:60,s:.85}));
+ const [r,sw]=harderRing(t);const dark=seg(t,a,W('çətin')+.3);setRing(r,sw,`rgb(${lerp(95,58,dark)},${lerp(92,54,dark)},${lerp(85,48,dark)})`);drawRing(1);
+ for(let i=0;i<10;i++)$('g'+i).style.opacity=.10*(1-seg(t,a,a+.5));
+ $('trail').style.opacity=0;
+}
+// ---- INSIGHT: problem dil deyil, hazırlıqdır ----
+function insight(t,a,b){
+ put($('inP'),pose(t,W('problem'),b,{y:30}));
+ put($('inD'),pose(t,W('dil',2),b,{preset:'energetic',y:60,s:.8}));
+ $('inS').style.transform=`scaleX(${cl(spring(t-W('deyil'),'crisp'))})`;
+ $('inDw').style.color=seg(t,W('deyil'),W('deyil')+.3)>.5?'#9b978d':'var(--tx)';
+ put($('inH'),pose(t,W('hazırlıqdır'),b,{preset:'energetic',y:80,s:.8}));
+ $('inHb').style.transform=`scaleX(${cl(spring(t-W('hazırlıqdır')-.12,'crisp'))})`;
+ put($('inF'),pose(t,W('hazırlıqdır')+.35,b,{y:30}));
+ // üç stansiya dairədən bir sıraya yığılır (sürtünmənin tərkibi)
+ put($('inRow'),pose(t,a+.05,b,{y:-40,s:.8}));
+ const heavy=seg(t,W('hazırlıqdır')+.1,W('hazırlıqdır')+.5);
+ for(const [i,id] of ['rQ','rU','rP'].entries()){const el=$(id);el.style.background=`rgb(${lerp(255,236,heavy)},${lerp(255,225,heavy)},${lerp(255,218,heavy)})`;
+  el.style.transform=`translateY(${Math.sin(t*2.2+i)*4}px) rotate(${heavy*(i-1)*3}deg)`}
+}
+// ---- BUILT: Ona görə Vocabox-u qurdum ----
+function built(t,a,b){
+ put($('bLogo'),pose(t,W('vocabox-u'),b,{preset:'energetic',y:90,s:.6}),` scale(${breathe(t,.01,.5)})`);
+ put($('bName'),pose(t,W('vocabox-u')+.15,b,{y:40}));
+ put($('bSub'),pose(t,W('qurdum')+.05,b,{y:24}));
+}
+// ---- READY: hazır dəstlər, səviyyəyə görə ----
+function ready(t,a,b){
+ put($('rTop'),pose(t,W('sözlər'),b,{y:70,s:.92}),` rotate(${-1.2+.6*Math.sin(t*.7)}deg)`);
+ put($('rP1'),pose(t,W('hazırdır'),b,{preset:'energetic',y:40,s:.7}),` rotate(-4deg)`);
+ put($('rLvl'),pose(t,W('səviyyəyə'),b,{y:90,s:.92}),` rotate(${1.2+.6*Math.sin(t*.8+1)}deg)`);
+ put($('rP2'),pose(t,W('düzülüb'),b,{preset:'energetic',y:40,s:.7}),` rotate(3deg)`);
+}
+// ---- BOX: bildiyin irəli, çətini geri ----
+function box(t,a,b){
+ put($('xR'),pose(t,W('bildiyin'),b,{y:70,s:.92}),` rotate(-1.5deg)`);
+ put($('xP1'),pose(t,W('irəli'),b,{preset:'energetic',y:30,s:.6}),` translateX(${18*eout(seg(t,W('irəli')+.2,W('irəli')+.8))}px) rotate(4deg)`);
+ put($('xW'),pose(t,W('çətini'),b,{y:90,s:.92}),` rotate(1.5deg)`);
+ put($('xP2'),pose(t,W('yenə'),b,{preset:'energetic',y:30,s:.6}),` translateX(${-18*eout(seg(t,W('yenə')+.2,W('yenə')+.8))}px) rotate(-4deg)`);
+}
+// ---- GO: plan yox — aç, çalış ----
+const GX={a:330,c:720,y:960};
+function go(t,a,b){
+ put($('gT'),pose(t,a,b,{preset:'energetic',y:60,s:.85}));
+ $('gS').style.transform=`scaleX(${cl(spring(t-W('qurmursan'),'crisp'))})`;
+ for(const [id,x,w] of [['gA',GX.a,'açırsan'],['gC',GX.c,'çalışırsan']]){const el=$(id);el.style.left=(x-el.offsetWidth/2)+'px';el.style.top=(GX.y-130)+'px';put(el,pose(t,W(w),b,{preset:'playful',y:40,s:.6}))}
+}
+// ---- CTA ----
+function cta(t,a,b){
+ put($('cRow'),pose(t,a,b+1,{y:30,s:1}));
+ const cw=[['c1',W('hansı')],['c2',W('dili')],['c3',W('öyrənirsən?')]];
+ for(const [id,ts] of cw)put($(id),pose(t,ts,b+1,{preset:'playful',y:40,s:.6}));
+ put($('cBal'),pose(t,W('mesajla'),b+1,{preset:'energetic',y:80,s:.7}),` scale(${breathe(t,.012,.6)})`);
+ put($('cLogo'),pose(t,W('yaz')+.1,b+1,{y:40}));
+}
+const SCENES=[['HOOK',0,E.cycle,(t,a,b)=>HOOKS[HOOK](t,a,b)],['CYCLE',E.cycle,E.harder,cycle],['HARDER',E.harder,E.insight,harder],
+ ['INSIGHT',E.insight,E.built,insight],['BUILT',E.built,E.ready,built],['READY',E.ready,E.box,ready],['BOX',E.box,E.go,box],['GO',E.go,E.cta,go],['CTA',E.cta,TT+1,cta]];
+// ---- paylaşılan qatlar: dairə, xətt, nöqtə ----
+function shared(t){
+ // dairə svg: HOOK–HARDER, INSIGHT girişində sürətlə çıxır
+ const rOn=t<E.insight+EXIT;$('ringsvg').style.display=rOn?'block':'none';
+ if(t<E.harder)setRing(R0,10,'#5f5c55');
+ if(rOn){const u=ein(seg(t,E.insight-.02,E.insight+EXIT));$('ringsvg').style.opacity=1-u;$('ringsvg').style.transform=`scale(${1-.25*u})`;$('ringsvg').style.transformOrigin=`${C.x}px ${C.y}px`}
+ // kadr 0-da zəif dairə (üz qabığı) — tünd xətt onun üstündə çəkilir
+ // düz xətt: "qurdum"da çəkilir, GO-da əsas yol, CTA-da sönür
+ const lu=cl(spring(t-W('ona'),'crisp')),lo=seg(t,E.ready-.05,E.ready+EXIT),li=cl(spring(t-E.go,'crisp')),lc=seg(t,E.cta+.3,E.cta+.3+EXIT);
+ let lineU=0,lineOp=0;if(t<E.ready+EXIT&&t>=E.built){lineU=lu;lineOp=1-ein(lo)}else if(t>=E.go){lineU=li;lineOp=1-ein(lc)}
+ const tr=$('track');tr.setAttribute('x2',130+820*lineU);tr.style.opacity=lineOp;$('linesvg').style.display=lineOp>0?'block':'none';
+ for(let i=0;i<6;i++){const x=130+((t*160+i*140)%840);const cv=$('cv'+i);cv.setAttribute('transform',`translate(${x},${GX.y})`);cv.style.opacity=(t>=E.go&&t<E.cta+.6?.9:0)*lineOp*(x<130+820*lineU-30?1:0)*seg(t,E.go+.3,E.go+.8)}
+ // izlənən nöqtə
+ DOT={x:540,y:620,s:1,op:1,fill:'#D8ED9B'};
+ if(t<E.harder){
+  const th=dotAngle(t);let p=pt(th);
+  const fall=t-(W('gəlmir')+.1);
+  if(fall>0){const fy=Math.min(1,fall/.55);p={x:p.x-60*fy,y:p.y+lerp(0,1105-p.y,fy*fy)};if(fall>.55){const u=fall-.55;p.y=1105-70*4*cl(u/.35)*(1-cl(u/.35))}DOT.fill='#b9b5aa'}
+  DOT.x=p.x;DOT.y=p.y;
+  if(t>=E.harder-.25)DOT.op=1-seg(t,E.harder-.25,E.harder);
+ } else if(t<E.insight){
+  const [r]=harderRing(t);const th=harderAngle(t)+(t>W('çətin')?4*Math.sin(t*46):0);const p=pt(th,r);DOT.x=p.x;DOT.y=p.y;DOT.op=seg(t,E.harder,E.harder+.25);DOT.fill='#c9c3a4';
+ } else if(t<E.built){
+  // nöqtə "hazırlıq" sırasının altında sıxılıb qalır
+  DOT.x=540;DOT.y=1030+3*Math.sin(t*9);DOT.op=seg(t,E.insight+.1,E.insight+.4);DOT.fill='#c9c3a4';DOT.s=.8+.2*cl(spring(t-E.insight-.1,'playful'));
+ } else if(t<E.ready){
+  // nöqtə düz xəttə enir və irəli yuvarlanır
+  const u=eio(seg(t,W('ona')+.2,W('qurdum')+.3));DOT.x=lerp(150,540,u);DOT.y=GX.y-26-8*Math.abs(Math.sin(u*Math.PI*3))*(1-u);DOT.fill='#D8ED9B';
+  DOT.op=(1-ein(seg(t,E.ready-.05,E.ready+EXIT)))*seg(t,E.built,E.built+.2);
+ } else if(t<E.go){DOT.op=0}
+ else if(t<E.cta){
+  // GO: aç → çalış stansiyaları boyunca
+  const ka=W('açırsan'),kc=W('çalışırsan');let x;
+  if(t<ka)x=lerp(150,GX.a,eio(seg(t,E.go+.2,ka)));else if(t<kc)x=lerp(GX.a,GX.c,eio(seg(t,ka+.1,kc)));else x=lerp(GX.c,890,eout(seg(t,kc+.1,E.cta+.2)));
+  DOT.x=x;DOT.y=GX.y-26;DOT.op=seg(t,E.go+.1,E.go+.35);
+ } else {
+  // CTA: nöqtə qövs boyu mesaj balonuna uçur və orada yox olur
+  const u=eio(seg(t,E.cta+.1,W('mesajla')+.15));const x0=890,y0=GX.y-26,x1=330,y1=645;
+  DOT.x=lerp(x0,x1,u);DOT.y=lerp(y0,y1,u)-260*4*u*(1-u);DOT.s=1-.5*u;DOT.op=1-seg(t,W('mesajla')+.05,W('mesajla')+.25);
+ }
+ placeDot();
+}
+// ---- qatlar ----
+function bg(t){const k=eio(seg(t,E.pivot-.2,E.pivot+.4)),x=50+3*Math.sin(t*.31),y=42+2.5*Math.cos(t*.23);
+ const c1=[lerp(226,238,k),lerp(223,242,k),lerp(215,233,k)],c2=[lerp(242,255,k),lerp(240,255,k),lerp(235,255,k)];
+ $('bg').style.background=`radial-gradient(ellipse 950px 760px at ${x}% ${y}%, rgb(${c1}), rgb(${c2}) 72%)`}
+function tone(t){const u=1-eio(seg(t,E.pivot-.2,E.pivot+.3));
+ $('tone').style.background=`rgba(120,112,98,${.07*u})`;
+ const s=seg(t,E.pivot-.15,E.pivot+.45);$('sweep').style.background=s>0&&s<1?`linear-gradient(115deg,transparent ${s*130-30}%,rgba(255,255,255,.28) ${s*130-15}%,transparent ${s*130}%)`:'none'}
+const gctx=$('grain').getContext('2d'),gimg=gctx.createImageData(540,960);
+function grain(f){const r=mulberry32(f*7919+13),d=gimg.data;for(let i=0;i<d.length;i+=4){const v=r()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gctx.putImageData(gimg,0,0)}
+const CH=[];{let c=[];const L=a=>a.reduce((s,i)=>s+WORDS[i].text.length+1,0);
+ WORDS.forEach((w,i)=>{if(c.length&&L(c)+w.text.length>16){CH.push(c);c=[]}c.push(i);if(c.length===3||/[.,?!:…]$/.test(w.text)||i===WORDS.length-1){CH.push(c);c=[]}})}
+function caption(t){const el=$('cap');let k=-1;CH.forEach((c,j)=>{if(t>=WORDS[c[0]].start+OFF-.02)k=j});
+ if(k<0)return el.innerHTML='';const last=WORDS[CH[k].at(-1)],nx=CH[k+1];
+ if(t>last.end+OFF+.6&&(!nx||t<WORDS[nx[0]].start+OFF-.02))return el.innerHTML='';
+ const h=CH[k].map(i=>{const w=WORDS[i];return `<b${t>=w.start+OFF&&t<w.end+OFF?' class="on"':''}>${w.text}</b>`}).join('');if(el.innerHTML!==h)el.innerHTML=h}
+function render(t){const f=Math.round(t*FPS);
+ bg(t);
+ const cur=SCENES.filter(s=>t>=s[1]).at(-1);$('world').style.transform=`scale(${kb(t,cur[1],cur[2])})`;
+ for(const [id,a,b,fn] of SCENES){const on=t>=a&&t<b;$(id).style.display=on?'block':'none';if(on)fn(t,a,b)}
+ shared(t);tone(t);grain(f);caption(t);
+ $('prog').style.width=(1080*(1-4**-cl(t/TT))/(1-1/4))+'px'}
+window.render=render;window.E=E;window.TT=TT;
+</script></body></html>

@@ -1,0 +1,368 @@
+[
+ {
+  "i": 0,
+  "text": "On",
+  "start": 0.08,
+  "end": 0.24
+ },
+ {
+  "i": 1,
+  "text": "ildir",
+  "start": 0.36,
+  "end": 0.56
+ },
+ {
+  "i": 2,
+  "text": "dil",
+  "start": 0.64,
+  "end": 0.72
+ },
+ {
+  "i": 3,
+  "text": "öyrənirəm.",
+  "start": 0.8,
+  "end": 1.68
+ },
+ {
+  "i": 4,
+  "text": "Hər",
+  "start": 1.76,
+  "end": 1.92
+ },
+ {
+  "i": 5,
+  "text": "dəfə",
+  "start": 2,
+  "end": 2.24
+ },
+ {
+  "i": 6,
+  "text": "eyni",
+  "start": 2.32,
+  "end": 2.48
+ },
+ {
+  "i": 7,
+  "text": "dövr:",
+  "start": 2.56,
+  "end": 3.2
+ },
+ {
+  "i": 8,
+  "text": "qərar",
+  "start": 3.24,
+  "end": 3.52
+ },
+ {
+  "i": 9,
+  "text": "verirəm,",
+  "start": 3.6,
+  "end": 4.32
+ },
+ {
+  "i": 10,
+  "text": "yeni",
+  "start": 4.36,
+  "end": 4.56
+ },
+ {
+  "i": 11,
+  "text": "üsul",
+  "start": 4.64,
+  "end": 4.8
+ },
+ {
+  "i": 12,
+  "text": "axtarıram,",
+  "start": 4.88,
+  "end": 5.76
+ },
+ {
+  "i": 13,
+  "text": "plan",
+  "start": 5.88,
+  "end": 6
+ },
+ {
+  "i": 14,
+  "text": "qururam.",
+  "start": 6.08,
+  "end": 7.04
+ },
+ {
+  "i": 15,
+  "text": "Bir",
+  "start": 7.067,
+  "end": 7.12
+ },
+ {
+  "i": 16,
+  "text": "neçə",
+  "start": 7.2,
+  "end": 7.4
+ },
+ {
+  "i": 17,
+  "text": "həftə",
+  "start": 7.44,
+  "end": 7.68
+ },
+ {
+  "i": 18,
+  "text": "gedir…",
+  "start": 7.8,
+  "end": 8.64
+ },
+ {
+  "i": 19,
+  "text": "sonra",
+  "start": 8.76,
+  "end": 8.96
+ },
+ {
+  "i": 20,
+  "text": "davamı",
+  "start": 9.04,
+  "end": 9.36
+ },
+ {
+  "i": 21,
+  "text": "gəlmir.",
+  "start": 9.44,
+  "end": 10.24
+ },
+ {
+  "i": 22,
+  "text": "Və",
+  "start": 10.293,
+  "end": 10.4
+ },
+ {
+  "i": 23,
+  "text": "hər",
+  "start": 10.48,
+  "end": 10.64
+ },
+ {
+  "i": 24,
+  "text": "yeni",
+  "start": 10.72,
+  "end": 10.88
+ },
+ {
+  "i": 25,
+  "text": "başlanğıc",
+  "start": 10.96,
+  "end": 11.6
+ },
+ {
+  "i": 26,
+  "text": "əvvəlkindən",
+  "start": 11.68,
+  "end": 12.24
+ },
+ {
+  "i": 27,
+  "text": "çətin",
+  "start": 12.32,
+  "end": 12.56
+ },
+ {
+  "i": 28,
+  "text": "olur.",
+  "start": 12.64,
+  "end": 13.28
+ },
+ {
+  "i": 29,
+  "text": "Anladım:",
+  "start": 13.36,
+  "end": 14.08
+ },
+ {
+  "i": 30,
+  "text": "problem",
+  "start": 14.28,
+  "end": 14.48
+ },
+ {
+  "i": 31,
+  "text": "dil",
+  "start": 14.56,
+  "end": 14.72
+ },
+ {
+  "i": 32,
+  "text": "deyil,",
+  "start": 14.8,
+  "end": 15.36
+ },
+ {
+  "i": 33,
+  "text": "hazırlıqdır.",
+  "start": 15.44,
+  "end": 16.4
+ },
+ {
+  "i": 34,
+  "text": "Ona",
+  "start": 16.48,
+  "end": 16.64
+ },
+ {
+  "i": 35,
+  "text": "görə",
+  "start": 16.68,
+  "end": 16.88
+ },
+ {
+  "i": 36,
+  "text": "Vocabox-u",
+  "start": 16.92,
+  "end": 17.44
+ },
+ {
+  "i": 37,
+  "text": "qurdum.",
+  "start": 17.52,
+  "end": 18.16
+ },
+ {
+  "i": 38,
+  "text": "Sözlər",
+  "start": 18.2,
+  "end": 18.56
+ },
+ {
+  "i": 39,
+  "text": "hazırdır,",
+  "start": 18.64,
+  "end": 19.28
+ },
+ {
+  "i": 40,
+  "text": "səviyyəyə",
+  "start": 19.32,
+  "end": 19.76
+ },
+ {
+  "i": 41,
+  "text": "görə",
+  "start": 19.84,
+  "end": 20
+ },
+ {
+  "i": 42,
+  "text": "düzülüb.",
+  "start": 20.08,
+  "end": 20.72
+ },
+ {
+  "i": 43,
+  "text": "Bildiyin",
+  "start": 20.76,
+  "end": 21.12
+ },
+ {
+  "i": 44,
+  "text": "söz",
+  "start": 21.2,
+  "end": 21.44
+ },
+ {
+  "i": 45,
+  "text": "irəli",
+  "start": 21.52,
+  "end": 21.76
+ },
+ {
+  "i": 46,
+  "text": "gedir,",
+  "start": 21.84,
+  "end": 22.32
+ },
+ {
+  "i": 47,
+  "text": "çətini",
+  "start": 22.36,
+  "end": 22.8
+ },
+ {
+  "i": 48,
+  "text": "yenə",
+  "start": 22.88,
+  "end": 23.04
+ },
+ {
+  "i": 49,
+  "text": "qarşına",
+  "start": 23.08,
+  "end": 23.44
+ },
+ {
+  "i": 50,
+  "text": "çıxır.",
+  "start": 23.52,
+  "end": 24
+ },
+ {
+  "i": 51,
+  "text": "Plan",
+  "start": 24.12,
+  "end": 24.24
+ },
+ {
+  "i": 52,
+  "text": "qurmursan,",
+  "start": 24.28,
+  "end": 25.04
+ },
+ {
+  "i": 53,
+  "text": "açırsan",
+  "start": 25.12,
+  "end": 25.68
+ },
+ {
+  "i": 54,
+  "text": "və",
+  "start": 25.76,
+  "end": 25.84
+ },
+ {
+  "i": 55,
+  "text": "çalışırsan.",
+  "start": 25.92,
+  "end": 26.8
+ },
+ {
+  "i": 56,
+  "text": "Hansı",
+  "start": 26.88,
+  "end": 27.12
+ },
+ {
+  "i": 57,
+  "text": "dili",
+  "start": 27.16,
+  "end": 27.28
+ },
+ {
+  "i": 58,
+  "text": "öyrənirsən?",
+  "start": 27.36,
+  "end": 28.16
+ },
+ {
+  "i": 59,
+  "text": "Mesajla",
+  "start": 28.24,
+  "end": 28.56
+ },
+ {
+  "i": 60,
+  "text": "yaz.",
+  "start": 28.6,
+  "end": 29.04
+ }
+]

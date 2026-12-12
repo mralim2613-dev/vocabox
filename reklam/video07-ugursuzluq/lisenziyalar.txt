@@ -1,0 +1,7 @@
+video07 — lisenziyalar
+Səsləndirmə: ElevenLabs, model eleven_v4, səs "Abbas" (voice_id IVMbfLv3KqUc4qDj6Yif), tək take. Mətn: Vocabox təsisçisinin taslağı əsasında.
+Fon musiqisi: Epidemic Sound — "Fighting for You", Trevor Kowalski (bəstəkar və prodüser: Trevor Kowalski).
+Effektlər (Epidemic Sound): "User Interface, Click, UI Buttons, Bubbly, Option"; "Swooshes, Whoosh, Soft Hit, Short"; "Toys, Misc, Ball, Small, Hard, Drop On Wooden Floor"; "Marker Pen, Draw Line On Cardboard Sheet 02"; "Musical, Chime, Twinkle, Wood, Positive, Short 02".
+Şəkillər: Vocabox loqosu (public/favicon.svg) və tətbiqin real ekran görüntüləri (lokal veb versiya, Playwright). Layihənin öz materiallarıdır.
+Şrift: Inter (SIL Open Font License).
+Epidemic Sound materialları hesabın lisenziyası ilə işlənir. Paylaşmadan əvvəl kanalın Epidemic Sound hesabına bağlı olduğunu yoxlayın. Musiqi və effekt faylları (dl/) repoya əlavə edilmir.

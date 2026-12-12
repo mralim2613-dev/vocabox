@@ -34,6 +34,7 @@ Vocabox-un **marketinq və satış şöbəsi** kimi işləyirsən: strategiya, m
 | 4 | video04-leitner | Leitner qutuları (6 qutu, +1/−1) | 4 |
 | 5 | video05-alman-imtahan | Alman dili, imtahana hazırlaşanlar | 18 əvəzinə |
 | 6 | video06-sehvler | Söz öyrənəndə 3 səhv | 6 |
+| 7 | video07-ugursuzluq | Uğursuzluq hekayəsi: 10 il, eyni dövr → hazırlıq sürtünmədir (təsisçinin taslağı; yeni hook sistemi, H1) | 9 |
 
 ## 5. Açıq məsələlər / növbəti addımlar
 - **Növbəti video:** 7-ci gün (serialdan lüğət) video02 ilə üst-üstə düşür → istifadəçiyə 8-ci günə (Almaniyada ilk həftə 5 söz) keçmək təklif olunub, **cavab gözlənilir**.
