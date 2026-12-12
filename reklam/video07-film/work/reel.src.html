@@ -1,0 +1,251 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8">
+<!--
+  video07 "Filmə bugünkü səviyyənlə" — HOOK_SISTEMI.md-yə uyğun (şablon: reklam/video-sablon/reel.src.sablon.html).
+  Konsept: izlənən obyekt = kino ekranı (16:9). Hook qaranlıq zalda başlayır, 2,0 s-də işıq yanır (pivot: zal → brend işığı).
+  Ekran → altyazı sözləri tanış olur (laym) → ✓ cümlələr → ekran loqoya çevrilir → real ekranlar → DM CTA.
+  Qaydalar yalnız şərhdə: kadr 0 = üz qabığı; ilk hərəkət 6-cı kadr; ≤2 s sabit yox; zona x 96–888 / y 288–1248; altyazı y 1150.
+-->
+<style>
+:root{--p:#204E40;--pd:#15382D;--pl:#EEF2E9;--y:#D8ED9B;--yd:#8FD463;--tx:#172F29;--mu:#6B7872;--gr:#16A34A;--cream:#F6F1E7}
+html,body{width:1080px;height:1920px;margin:0;overflow:hidden;background:var(--cream);font-family:Inter,sans-serif;color:var(--tx)}
+#bg{position:absolute;inset:0}
+#world{position:absolute;inset:0;transform-origin:540px 768px}
+.sc{position:absolute;inset:0;display:none}
+.el{position:absolute;will-change:transform,opacity,filter}
+.h{position:absolute;left:192px;right:192px;text-align:center;font-family:'Inter Display',Inter,sans-serif;font-weight:800;letter-spacing:-1.5px;line-height:1.06}
+.card{background:#fff;border-radius:36px;box-shadow:0 18px 50px rgba(32,78,64,.13),0 0 0 2px var(--pl);overflow:hidden}
+.card img{display:block;width:100%}
+.pill{border-radius:999px;font-weight:800;font-size:44px;padding:12px 30px;white-space:nowrap}
+.chip{display:inline-block;border-radius:999px;font-weight:800;font-size:40px;padding:12px 28px;background:#fff;box-shadow:0 0 0 3px var(--pl),0 10px 26px rgba(32,78,64,.12)}
+/* kino ekranı (izlənən obyekt) */
+#scr{left:120px;top:596px;width:768px;height:432px;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgba(10,25,20,.35),0 0 0 6px #0d1b17}
+#scr svg{position:absolute;inset:0}
+#sub{position:absolute;left:30px;right:30px;bottom:34px;text-align:center;font-weight:700;font-size:38px;line-height:52px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+#sub span{display:inline-block;padding:0 6px;margin:0 1px;border-radius:10px}
+#sub span.k{background:var(--y);color:var(--tx);text-shadow:none}
+#play{left:440px;top:740px;width:128px;height:128px}
+#lvl{left:470px;top:548px}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--gr);color:#fff;font-weight:900;font-size:40px;display:flex;align-items:center;justify-content:center}
+#sweep{position:absolute;inset:0;pointer-events:none}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.045;pointer-events:none}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 820px 1250px at 50% 46%,rgba(0,0,0,0) 60%,rgba(23,47,41,.18) 100%)}
+#cap{position:absolute;left:192px;right:192px;top:1150px;text-align:center;font-weight:800;font-size:56px;line-height:70px;z-index:10}
+#cap b{display:inline-block;padding:0 12px;margin:0 2px;border-radius:14px;color:var(--cc,#172F29);text-shadow:0 0 12px var(--cs,#F6F1E7),0 2px 0 var(--cs,#F6F1E7)}
+#cap b.on{background:var(--gr);color:#fff;text-shadow:none}
+#prog{position:absolute;left:0;bottom:0;height:10px;background:var(--yd);z-index:11}
+</style></head><body>
+<div id="bg"></div>
+<div id="world">
+ <!-- HOOK + HƏVƏS + İNAM: başlıqlar səhnədə, ekran ortaq qatdadır -->
+ <div class="sc" id="HOOK">
+  <div class="h el" id="hookT" style="top:318px;font-size:68px"></div>
+ </div>
+ <div class="sc" id="HEV">
+  <div class="h el" id="hevT" style="top:330px;font-size:84px">Tanış söz =<br><span style="color:var(--p)">həvəs</span></div>
+  <div class="pill el" id="hevP" style="left:560px;top:1048px;background:var(--y);color:var(--tx)">Həvəs ↑</div>
+ </div>
+ <div class="sc" id="INAM">
+  <div class="h el" id="inT" style="top:330px;font-size:84px">Hər cümlə —<br><span style="color:var(--p)">bir az inam</span></div>
+  <div class="el" id="inL" style="left:170px;top:1046px;display:flex;gap:14px"></div>
+  <div class="pill el" id="inP" style="left:560px;top:1048px;background:var(--p);color:#fff">İnam ↑</div>
+ </div>
+ <!-- ortaq kino ekranı -->
+ <div class="el" id="scr">
+  <svg viewBox="0 0 768 432" width="768" height="432">
+   <defs>
+    <linearGradient id="sky7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4a52"/><stop offset=".55" stop-color="#e9a66b"/><stop offset="1" stop-color="#f4cf8e"/></linearGradient>
+   </defs>
+   <rect width="768" height="432" fill="url(#sky7)"/>
+   <circle id="sun" cx="520" cy="250" r="62" fill="#ffe7b0"/>
+   <path id="h1" d="M-60 300 Q120 220 300 290 T660 270 T900 300 V440 H-60Z" fill="#2d5b4c"/>
+   <path id="h2" d="M-60 340 Q160 290 360 340 T820 330 V440 H-60Z" fill="#172F29"/>
+   <g id="ppl" fill="#0d1b17"><circle cx="300" cy="300" r="13"/><rect x="288" y="312" width="24" height="44" rx="10"/><circle cx="340" cy="304" r="12"/><rect x="329" y="315" width="22" height="41" rx="10"/></g>
+   <rect id="dim" width="768" height="432" fill="#05100d"/>
+  </svg>
+  <div id="sub"></div>
+ </div>
+ <div class="el" id="play"><svg viewBox="0 0 128 128" width="128" height="128"><circle cx="64" cy="64" r="62" fill="rgba(255,255,255,.92)"/><path d="M50 38 L92 64 L50 90Z" fill="#172F29"/></svg></div>
+ <div class="pill el" id="lvl" style="background:var(--y);color:var(--tx);font-size:38px">Sənin səviyyən</div>
+
+ <div class="sc" id="LOGO">
+  <div class="el" id="logoI" style="left:390px;top:470px;width:300px;height:300px">__LOGO__</div>
+  <div class="h el" id="logoT" style="top:810px;font-size:110px;letter-spacing:-3px">Vocabox</div>
+ </div>
+ <div class="sc" id="DEST">
+  <div class="h el" id="deT" style="top:318px;font-size:72px">Hazır dəstlər,<br><span style="color:var(--p)">səviyyənə görə</span></div
+  ><div class="card el" id="deI" style="left:210px;top:500px;width:660px"><img src="__IMG_top__"></div>
+  <div class="el" id="deC" style="left:120px;top:1050px;width:768px;display:flex;justify-content:center;gap:12px"></div>
+ </div>
+ <div class="sc" id="TEXT">
+  <div class="h el" id="txT" style="top:318px;font-size:72px">Filmdəki sözlər →<br><span style="color:var(--p)">öz kartların</span></div>
+  <div class="card el" id="txA" style="left:150px;top:520px;width:600px"><img src="__IMG_prompt__"></div>
+  <div class="card el" id="txB" style="left:300px;top:480px;width:500px"><img src="__IMG_preview__"></div>
+  <div class="pill el" id="txW" style="left:130px;top:1010px;background:var(--y);color:var(--tx)">figure it out</div>
+ </div>
+ <div class="sc" id="BOX">
+  <div class="h el" id="bxT" style="top:318px;font-size:72px">Çətin söz<br><span style="color:var(--p)">yenə qarşında</span></div>
+  <div class="card el" id="bxI" style="left:250px;top:490px;width:470px"><img src="__IMG_boxes__"></div>
+  <div class="el" id="bxH" style="left:262px;top:0;width:446px;height:66px;border-radius:18px;box-shadow:0 0 0 5px var(--yd)"></div>
+  <div class="pill el" id="bxC" style="left:0;top:0;background:var(--p);color:#fff;font-size:38px">cliffhanger</div>
+ </div>
+ <div class="sc" id="CTA">
+  <div class="h el" id="ctT" style="top:330px;font-size:88px">Dilini<br><span style="color:var(--p)">mesajla yaz</span></div>
+  <div class="el" id="ctC" style="left:120px;top:600px;width:768px;display:flex;justify-content:center;gap:16px"><span class="chip">İngilis</span><span class="chip">Rus</span><span class="chip">Alman</span></div>
+  <div class="el" id="ctB" style="left:250px;top:760px;width:580px;height:150px;border-radius:44px 44px 44px 12px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;gap:24px;font-weight:800;font-size:60px;box-shadow:0 20px 50px rgba(32,78,64,.3)">
+   <svg width="64" height="64" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z" fill="none" stroke="#D8ED9B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>Mesaj yaz</div>
+  <div class="el" id="ctL" style="left:470px;top:960px;width:140px;height:140px"><img src="__IMG_logo__" style="width:140px;height:140px;display:block"></div>
+  <div class="el" id="ctP" style="left:735px;top:845px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 6px var(--p)"></div>
+ </div>
+</div>
+<div id="sweep"></div>
+<canvas id="grain" width="540" height="960"></canvas><div id="vig"></div>
+<div id="cap"></div><div id="prog"></div>
+<script>
+const WORDS=__WORDS__,HOOK='__HOOK__'||'H1',FPS=30,OFF=0.4,LEAD=2/30;
+const TT=Math.ceil((WORDS.at(-1).end+OFF+2)*FPS)/FPS;
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x;
+const eio=x=>x<.5?4*x**3:1-(-2*x+2)**3/2, ein=x=>x*x*x;
+const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const SPRING={crisp:{d:200,k:300,m:1},energetic:{d:14,k:200,m:.8},playful:{d:6,k:180,m:.4}};
+const _sc={};
+function spring(sec,preset='crisp'){if(sec<=0)return 0;const P=SPRING[preset],n=Math.round(sec*FPS*8),key=preset+n;if(_sc[key]!==undefined)return _sc[key];
+ let x=0,v=0;const dt=1/(FPS*8);for(let i=0;i<n;i++){const a=(-P.k*(x-1)-P.d*v)/P.m;v+=a*dt;x+=v*dt}return _sc[key]=x}
+const norm=s=>s.toLowerCase().replace(/[.,?!:;“”"«»…]/g,'');
+function IX(w,n=1){let c=0;for(let i=0;i<WORDS.length;i++)if(norm(WORDS[i].text)===norm(w)&&++c===n)return i;throw Error('söz yoxdur: '+w)}
+const W=(w,n)=>WORDS[IX(w,n)].start+OFF-LEAD, WE=(w,n)=>WORDS[IX(w,n)].end+OFF;
+const ENTER=20/FPS,EXIT=11/FPS;
+function pose(t,a,b,o={}){const {preset='crisp',y=48,s=.9,blur=8,from0=false}=o;
+ if(!from0&&t<a)return {op:0,ty:y,sc:s,bl:blur};
+ const ui=from0?1:cl(spring(t-a,preset),0,1.4), uo=ein(seg(t,b-EXIT,b));
+ const op=from0?1-uo:Math.min(cl((t-a)/(ENTER*.6)),1)*(1-uo);
+ return {op,ty:(1-ui)*y-uo*24,sc:lerp(s,1,ui)*(1-.04*uo),bl:from0?uo*6:(1-cl(ui))*blur+uo*6}}
+function put(el,p,extra=''){el.style.opacity=p.op;el.style.transform=`translateY(${p.ty}px) scale(${p.sc})${extra}`;el.style.filter=p.bl>.05?`blur(${p.bl}px)`:'none'}
+const kb=(t,a,b)=>1+.08*eio(seg(t,a,b));
+const breathe=(t,amp=.015,hz=.5)=>1+amp*Math.sin(t*Math.PI*2*hz);
+// ---- HADİSƏLƏR (sözlərdən) ----
+const E={
+ hit:0.2,                       // play düyməsi (6-cı kadr)
+ build:1.0,                     // altyazı sözləri açılır
+ pivot:2.0,                     // zalın işığı yanır
+ lvl:W('bugünkü'),
+ hev:W('Hər'), tanis:W('tanış'), hevP:W('həvəsinizi'),
+ inam:W('Başa'), c1:W('düşdüyünüz'), c2:W('cümlə'), inP:W('inamınızı'), c3:W('artırır',2),
+ logo:W('Vocabox-u'),
+ dest:W('Səviyyənizə'), hazir:W('hazır'),
+ text:W('Filmdə'), ai:W('AI'), kart:W('kartlarınıza'),
+ box:W('Leitner'), cetin:W('çətin'), qayt:W('qaytarır'),
+ cta:W('Hansı'), msg:W('Mesajla')
+};
+// ---- HOOK variantları ----
+const HT={H1:'Bugünkü səviyyənlə<br><span style="color:var(--y)" id="hkA">filmə</span> baxa bilsəydin?',
+          H2:'Film. Altyazı.<br><span style="color:var(--y)" id="hkA">Və tanış sözlər.</span>',
+          H3:'Altyazıda <span style="color:var(--y)" id="hkA">tanış</span><br>sözlər çoxalır'};
+function hookBase(t,a,b){const T=$('hookT');if(!T.dataset.v){T.innerHTML=HT[HOOK];T.dataset.v=1}
+ const u=eio(seg(t,E.pivot-.25,E.pivot+.35));
+ T.style.color=`rgb(${lerp(255,23,u)},${lerp(255,47,u)},${lerp(255,41,u)})`;
+ const A=$('hkA');if(A)A.style.color=u>.5?'var(--p)':'var(--y)';
+ put(T,pose(t,a,b,{from0:true}),` scale(${breathe(t,.008,.4)})`);}
+function hook_H1(t,a,b){hookBase(t,a,b)}
+function hook_H2(t,a,b){hookBase(t,a,b)}
+function hook_H3(t,a,b){hookBase(t,a,b)}
+const HOOKS={H1:hook_H1,H2:hook_H2,H3:hook_H3};
+// ---- ortaq kino ekranı: 0 → loqo ----
+const L1=['I\'ve','been','waiting','for','this','moment.'];
+const L2=['We','can','figure','it','out.'],L3=['Don\'t','give','up','now.'];
+function screen(t){const S=$('scr'),end=E.logo+.35;
+ if(t>=end){S.style.display='none';$('play').style.display='none';$('lvl').style.display='none';return}
+ S.style.display='block';
+ // giriş: kadr 0-da hazırdır; HIT-də yüngül "zərbə"; loqoya keçid: kiçilib loqonun yerinə uçur
+ const hit=spring(t-E.hit,'energetic'),go=eio(seg(t,E.logo-.05,end));
+ const sc=(1+.035*Math.sin(Math.PI*cl(hit,0,1))*(1-cl(t-E.hit-.5)))*breathe(t,.006,.35)*lerp(1,.36,go);
+ S.style.transform=`translate(${lerp(0,36,go)}px,${lerp(0,-(812-620),go)}px) scale(${sc})`;S.style.opacity=1-seg(t,end-.12,end);
+ S.style.borderRadius=lerp(30,90,go)+'px';
+ // ekran işığı: kadr 0 tutqun, play-dən sonra açılır
+ $('dim').setAttribute('opacity',lerp(.55,0,eio(seg(t,E.hit,E.hit+.6))));
+ // parallaks (idle)
+ $('h1').setAttribute('transform',`translate(${-14*Math.sin(t*.5)} 0)`);
+ $('h2').setAttribute('transform',`translate(${-26*Math.sin(t*.5)} 0)`);
+ $('ppl').setAttribute('transform',`translate(${-26*Math.sin(t*.5)+t*3} 0)`);
+ $('sun').setAttribute('cy',250-8*seg(t,0,8));
+ // play düyməsi: kadr 0-da var, HIT-də sıxılır və yox olur (playful)
+ const pu=spring(t-E.hit,'playful'),P=$('play');
+ P.style.display=t<E.hit+.5?'block':'none';
+ P.style.opacity=1-seg(t,E.hit+.12,E.hit+.4);P.style.transform=`scale(${t<E.hit?1:lerp(1,.82,cl(pu))*(1+.6*seg(t,E.hit+.15,E.hit+.45))})`;
+ // altyazı xətti
+ let line=L1,ks=[];
+ if(t<E.inam){const n=cl(Math.floor((t-E.build)/(4/FPS))+1,0,L1.length);
+   ks=L1.map((w,i)=>t>=E.tanis+i*.16);line=L1.slice(0,n);}
+ else if(t<E.c3-.6){line=L2;ks=L2.map((w,i)=>t>=E.c1+i*.1)}
+ else {line=L3;ks=L3.map((w,i)=>t>=E.c3+i*.08-.25)}
+ const h=line.map((w,i)=>`<span${t>=E.hev&&ks[i]?' class="k"':''}>${w}</span>`).join('');
+ if($('sub').innerHTML!==h)$('sub').innerHTML=h;
+ // "Sənin səviyyən" nişanı
+ const lv=$('lvl');lv.style.display=t>=E.lvl&&t<E.hev?'block':'none';
+ if(t>=E.lvl&&t<E.hev)put(lv,pose(t,E.lvl,E.hev,{preset:'energetic',y:40,s:.6}),` rotate(${lerp(-8,-3,cl(spring(t-E.lvl,'energetic')))}deg)`);
+}
+// ---- GÖVDƏ ----
+function hev(t,a,b){put($('hevT'),pose(t,a,b,{preset:'energetic',y:60,s:.85}));
+ put($('hevP'),pose(t,E.hevP,b,{preset:'energetic',y:40,s:.5}),` rotate(-4deg) scale(${breathe(t,.02,.8)})`)}
+function inam(t,a,b){put($('inT'),pose(t,a,b,{preset:'energetic',y:60,s:.85}));
+ const L=$('inL');const ts=[E.c1,E.c2,E.c3];
+ const h=ts.map((x,i)=>`<div class="tick" style="opacity:${t>=x?1:0};transform:scale(${t>=x?cl(spring(t-x,'playful'),0,1.3):0})">✓</div>`).join('');L.innerHTML=h;
+ put(L,pose(t,a,b,{y:0,s:1}));
+ put($('inP'),pose(t,E.inP,b,{preset:'energetic',y:40,s:.5}),` rotate(-4deg) scale(${breathe(t,.02,.8)})`)}
+function logo(t,a,b){const p=pose(t,a+.12,b,{preset:'energetic',y:40,s:.5});put($('logoI'),p,` rotate(${lerp(-12,0,cl(spring(t-a-.12,'energetic')))}deg)`);
+ put($('logoT'),pose(t,a+.3,b,{preset:'crisp',y:50,s:.9}))}
+function dest(t,a,b){put($('deT'),pose(t,a,b,{preset:'energetic',y:60,s:.85}));
+ put($('deI'),pose(t,a+.1,b,{y:80,s:.92}),` translateY(${-10*seg(t,a,b)}px)`);
+ const C=$('deC');const lv=['A1','A2','B1','B2','C1','C2'];
+ C.innerHTML=lv.map((x,i)=>{const s=E.hazir+i*.12;const u=t>=s?cl(spring(t-s,'energetic'),0,1.3):0;const on=i===2&&t>s+.5;
+   return `<span class="chip" style="font-size:36px;padding:10px 22px;opacity:${cl(u*1.5)};transform:translateY(${(1-u)*30}px) scale(${lerp(.6,1,u)});${on?'background:var(--p);color:#fff;box-shadow:none':''}">${x}</span>`}).join('');
+ put(C,pose(t,a,b,{y:0,s:1}))}
+function text(t,a,b){put($('txT'),pose(t,a,b,{preset:'energetic',y:60,s:.85}));
+ // "figure it out" sözü filmin altyazısından gəlir və prompt kartına uçur
+ const w=$('txW'),wu=spring(t-a-.1,'energetic'),fly=eio(seg(t,E.ai-.1,E.ai+.5));
+ put(w,pose(t,a+.1,E.kart,{preset:'energetic',y:40,s:.6}),` translate(${lerp(0,260,fly)}px,${lerp(0,-300,fly)}px) scale(${lerp(1,.7,fly)}) rotate(${lerp(-5,0,fly)}deg)`);
+ put($('txA'),pose(t,a+.25,E.kart+.4,{y:80,s:.92}),` rotate(${lerp(-3,-1,seg(t,a,E.kart))}deg)`);
+ put($('txB'),pose(t,E.kart,b,{y:120,s:.9}),` rotate(${lerp(4,1.5,seg(t,E.kart,b))}deg)`)}
+// boxes.png içində sıraların nisbi y-ləri (1..6)
+const ROW=[.215,.335,.455,.575,.695,.815];
+function box(t,a,b){put($('bxT'),pose(t,a,b,{preset:'energetic',y:60,s:.85}));
+ const I=$('bxI');put(I,pose(t,a+.1,b,{y:80,s:.92}));
+ const ih=470*1374/1062,y0=490,ry=i=>y0+ih*ROW[i]-33;
+ const H=$('bxH');H.style.top=ry(1)+'px';put(H,pose(t,E.cetin,b,{preset:'playful',y:0,s:.8,blur:0}));
+ // kart: 4-cü qutudan sıçrayaraq 2-ci qutuya qayıdır (izah üçün sxematik)
+ const C=$('bxC'),j=seg(t,E.qayt-.35,E.qayt+.35),hop=-4*120*j*(1-j);
+ const y=lerp(ry(3),ry(1),eio(j))+hop,x=lerp(560,540,j);
+ C.style.left=x+'px';C.style.top=y+'px';put(C,pose(t,E.cetin+.15,b,{preset:'energetic',y:30,s:.6}),` rotate(${lerp(6,-4,j)}deg)`)}
+function cta(t,a,b){put($('ctT'),pose(t,a,b+1,{preset:'energetic',y:60,s:.85}));
+ put($('ctC'),pose(t,a+.15,b+1,{preset:'crisp',y:50,s:.9}));
+ const B=$('ctB');put(B,pose(t,E.msg,b+1,{preset:'energetic',y:70,s:.6}),` scale(${t>E.msg+1.2?breathe(t,.02,.9):1})`);
+ put($('ctL'),pose(t,E.msg+.35,b+1,{preset:'crisp',y:40,s:.8}));
+ const P=$('ctP'),tp=E.msg+.75,pu=t>=tp?cl(spring(t-tp,'playful'),0,1.3):0;
+ P.style.opacity=t<tp-.3?0:cl((t-tp+.3)/.2)*(1-seg(t,tp+.9,tp+1.2));
+ P.style.transform=`translate(${lerp(60,0,seg(t,tp-.3,tp))}px,${lerp(60,0,seg(t,tp-.3,tp))}px) scale(${lerp(1,.82,cl(pu))})`;
+ P.style.background=t>=tp?'rgba(216,237,155,.95)':'rgba(255,255,255,.85)'}
+const SCENES=[['HOOK',0,E.hev,(t,a,b)=>HOOKS[HOOK](t,a,b)],['HEV',E.hev,E.inam,hev],['INAM',E.inam,E.logo,inam],['LOGO',E.logo,E.dest,logo],
+ ['DEST',E.dest,E.text,dest],['TEXT',E.text,E.box,text],['BOX',E.box,E.cta,box],['CTA',E.cta,TT+1,cta]];
+// ---- qatlar ----
+function bg(t){const x=50+3*Math.sin(t*.31),y=42+2.5*Math.cos(t*.23),u=eio(seg(t,E.pivot-.25,E.pivot+.35));
+ const a=`rgb(${lerp(29,238,u)},${lerp(58,242,u)},${lerp(49,233,u)})`,c=`rgb(${lerp(10,246,u)},${lerp(22,241,u)},${lerp(19,231,u)})`;
+ $('bg').style.background=`radial-gradient(ellipse 950px 760px at ${x}% ${y}%, ${a}, ${c} 72%)`;
+ document.body.style.setProperty('--cs',u>.5?'#F6F1E7':'#0a1613');document.body.style.setProperty('--cc',u>.5?'#172F29':'#ffffff')}
+function sweep(t){const s=seg(t,E.pivot-.15,E.pivot+.55);
+ $('sweep').style.background=s>0&&s<1?`linear-gradient(115deg,transparent ${s*130-30}%,rgba(255,240,200,.28) ${s*130-15}%,transparent ${s*130}%)`:'none'}
+const gctx=$('grain').getContext('2d'),gimg=gctx.createImageData(540,960);
+function grain(f){const r=mulberry32(f*7919+13),d=gimg.data;for(let i=0;i<d.length;i+=4){const v=r()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gctx.putImageData(gimg,0,0)}
+const CH=[];{let c=[];const L=a=>a.reduce((s,i)=>s+WORDS[i].text.length+1,0);
+ WORDS.forEach((w,i)=>{if(c.length&&L(c)+w.text.length>16){CH.push(c);c=[]}c.push(i);if(c.length===3||/[.,?!:]$/.test(w.text)||i===WORDS.length-1){CH.push(c);c=[]}})}
+function caption(t){const el=$('cap');let k=-1;CH.forEach((c,j)=>{if(t>=WORDS[c[0]].start+OFF-.02)k=j});
+ if(k<0)return el.innerHTML='';const last=WORDS[CH[k].at(-1)],nx=CH[k+1];
+ if(t>last.end+OFF+.6&&(!nx||t<WORDS[nx[0]].start+OFF-.02))return el.innerHTML='';
+ const h=CH[k].map(i=>{const w=WORDS[i];return `<b${t>=w.start+OFF&&t<w.end+OFF?' class="on"':''}>${w.text}</b>`}).join('');if(el.innerHTML!==h)el.innerHTML=h}
+function render(t){const f=Math.round(t*FPS);
+ bg(t);
+ const cur=SCENES.filter(s=>t>=s[1]).at(-1);$('world').style.transform=`scale(${kb(t,cur[1],cur[2])})`;
+ for(const [id,a,b,fn] of SCENES){const on=t>=a&&t<b;$(id).style.display=on?'block':'none';if(on)fn(t,a,b)}
+ screen(t);sweep(t);grain(f);caption(t);
+ $('prog').style.width=(1080*(1-4**-cl(t/TT))/(1-1/4))+'px'}
+window.render=render;window.E=E;window.TT=TT;
+</script></body></html>

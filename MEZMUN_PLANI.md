@@ -261,7 +261,7 @@ Hər gün sıfırdan çəkmək 20 günü yarımçıq qoydurur. Həftədə **2 ç
 **A — Tanış an:** Lüğət dəftərinin son səhifəsi boşdur · Tətbiq yükləyib 3-cü gün buraxmaq · Rus qonşu ilə liftdə söhbət · Almanca "der/die/das" qarşısında donmaq · Səsli mesajı 5 dəfə dinləmək · Müsahibədə "how to say…" anı.
 **B — Dərs:** Səfərdə lazım olan 5 ifadə (EN) · Restoranda 5 ifadə (RU) · Ev axtaranda 5 söz (DE) · E-poçtun sonunda yazılan 5 ifadə · "make" və "do" ilə 5 birləşmə · Telefonda danışarkən 5 ifadə (RU).
 **C — Necə işləyir:** "Zəiflər (1–2)" məşqi · 3 məşq rejimi · Öz dəstini yaratmaq · Rus dilində tezlik sırası (1–1 000) · Bulud sinxronizasiyası (telefonu dəyişəndə) · Ehtiyat nüsxə.
-**D — Hekayə:** İlk istifadəçinin mesajı · Tətbiqin ilk versiyasındakı xəta və dərsi · Niyə Azərbaycan dilində izah · Bir günüm (təsisçi + kod + kontent).
+**D — Hekayə:** ✅ **Hazırdır (video07-film):** Qurucu mesajı — "Bugünkü səviyyənlə filmə baxa bilsəydin?" (F1+F3+F2, istifadəçinin öz mətni əsasında) · İlk istifadəçinin mesajı · Tətbiqin ilk versiyasındakı xəta və dərsi · Niyə Azərbaycan dilində izah · Bir günüm (təsisçi + kod + kontent).
 **E — Aykırı:** "Söz siyahısı yığmaq vaxt itkisidir" · "Bildiyin sözü təkrar etmə" · "Dəftəri saxla, təkrarı qutulara burax" · "Motivasiya yox, sistem".
 **F — Sual:** "Hansı səviyyədən başlayım?" · "Telefon dəyişsə sözlərim itir?" · "Öz sözlərimi əlavə edə bilərəm?" · "Fransız dili var?" (yox — şəxsi dəst yaratmaq olar).
 
