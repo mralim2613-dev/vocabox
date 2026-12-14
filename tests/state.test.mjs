@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {episodeOrder,episodeCardKey,safeSeenAt} from '../src/episode-decks.mjs';
 import {repairBundledDuplicates,normalizeTerm} from '../src/lib/state-migrations.js';
 import {stampChanges,mergeCloudState} from '../src/lib/cloud-state.js';
 
@@ -13,7 +14,7 @@ const uid=()=>crypto.randomUUID(),norm=normalizeTerm,clone=x=>structuredClone(x)
 const loadedLanguages=new Set(['en','ru','de','es']);
 const INITIAL=structuredClone(seed); INITIAL.items=INITIAL.items.map(i=>validateItem(i,i.deckId,i.language));
 const SEED_SIGNATURES=new Map(INITIAL.items.map(i=>[i.id,JSON.stringify(i)]));`;
-const api=new Function('seed','repairBundledDuplicates','normalizeTerm',bootstrap+declarations+codec+'return {validateState,encodeLocal,decodeLocal};')(seed,repairBundledDuplicates,normalizeTerm);
+const api=new Function('seed','repairBundledDuplicates','normalizeTerm','episodeOrder','episodeCardKey','safeSeenAt',bootstrap+declarations+codec+'return {validateState,encodeLocal,decodeLocal};')(seed,repairBundledDuplicates,normalizeTerm,episodeOrder,episodeCardKey,safeSeenAt);
 
 test('account deletion skips saving removed account; normal switching protects unsaved data',async()=>{
   const switchSource=source.slice(source.indexOf('async function switchAccount('),source.indexOf('async function checkCloudAuth('));
@@ -98,4 +99,16 @@ test('cloud edit timestamps select the latest text and do not mutate inputs',()=
   const before=JSON.stringify(b);
   assert.equal(mergeCloudState(b,edited).items[0].term,'new term');
   assert.equal(JSON.stringify(b),before);
+});
+
+test('a first exposure survives a snapshot and merges with a graded state',()=>{
+  const a=base(),b=base();
+  a.progress.card={level:3,reviews:0,correct:0,last:0,seenAt:100};
+  b.progress.card={level:4,reviews:1,correct:1,last:200};
+  assert.deepEqual(mergeCloudState(a,b).progress.card,{...b.progress.card,seenAt:100});
+  const snapshot=api.validateState({...structuredClone(seed),progress:{
+    [seed.items[0].id]:a.progress.card
+  }});
+  const restored=api.decodeLocal(JSON.parse(api.encodeLocal(snapshot)));
+  assert.equal(restored.progress[seed.items[0].id].seenAt,100);
 });
