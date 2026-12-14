@@ -1,3 +1,4 @@
+import {settings} from '../src/practice.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ const uid=()=>crypto.randomUUID(),norm=normalizeTerm,clone=x=>structuredClone(x)
 const loadedLanguages=new Set(['en','ru','de','es']);
 const INITIAL=structuredClone(seed); INITIAL.items=INITIAL.items.map(i=>validateItem(i,i.deckId,i.language));
 const SEED_SIGNATURES=new Map(INITIAL.items.map(i=>[i.id,JSON.stringify(i)]));`;
-const api=new Function('seed','repairBundledDuplicates','normalizeTerm','episodeOrder','episodeCardKey','safeSeenAt',bootstrap+declarations+codec+'return {validateState,encodeLocal,decodeLocal};')(seed,repairBundledDuplicates,normalizeTerm,episodeOrder,episodeCardKey,safeSeenAt);
+const api=new Function('settings','seed','repairBundledDuplicates','normalizeTerm','episodeOrder','episodeCardKey','safeSeenAt',bootstrap+declarations+codec+'return {validateState,encodeLocal,decodeLocal};')(settings,seed,repairBundledDuplicates,normalizeTerm,episodeOrder,episodeCardKey,safeSeenAt);
 
 test('account deletion skips saving removed account; normal switching protects unsaved data',async()=>{
   const switchSource=source.slice(source.indexOf('async function switchAccount('),source.indexOf('async function checkCloudAuth('));

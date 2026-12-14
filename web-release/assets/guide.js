@@ -26,7 +26,7 @@ const tours = {
   grade: () => [['#cardActions','Necə alındı?','Xatırladınsa “Düz bildim” seç. Kart bir qutu irəliləyəcək. “Səhv bildim” seçsən, bir qutu geri qayıdacaq.']],
   result: () => [
     ['#result','Məşqin nəticəsi','Burada neçə kartı düzgün xatırladığını görürsən. Qiymətləndirdiyin kartlar bu gün təkrar göstərilmir.'],
-    ['#boxes','Yaddaş qutuları','Yeni kart 3-cü qutudan başlayır. Məqsəd 6-cı qutuya çatmaqdır. Mənimsədiyin kartları ayrıca məşq edə bilərsən.']
+    ['#boxes','Yaddaş qutuları','Yeni kart 3-cü qutudan başlayır. Qutuların sayını və təkrar müddətlərini dəyişə bilərsən. Mənimsədiyin kartları ayrıca məşq edə bilərsən.']
   ],
   menu: () => menus.map(([id,title,body])=>['header [data-tab="'+id+'"]',title,body]),
   import: () => [
