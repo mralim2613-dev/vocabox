@@ -191,3 +191,7 @@ if (callbackError) {
   openAccount();
   history.replaceState(null, '', returnUrl);
 }
+
+window.vocaboxAccountStorage.ready.then(id => {
+  if (id) return import("../web-release/assets/guide.js").then(m => m.startGuides(client, id));
+}).catch(() => console.warn("Təlim yüklənmədi."));

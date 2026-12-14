@@ -1,0 +1,20 @@
+.driver-popover.vb-guide{box-sizing:border-box;width:min(325px,calc(100vw - 32px));min-width:0;border-radius:18px;padding:20px;color:var(--ink);box-shadow:0 12px 46px #051f2730}
+.vb-guide.driver-popover *{font-family:inherit}
+.vb-guide .driver-popover-title{font-size:19px;line-height:1.3;padding-right:42px}
+.vb-guide .driver-popover-description,.vb-tip p{font-size:15px;line-height:1.45;color:#40584f;margin:9px 0 0}
+.vb-guide .driver-popover-footer{margin-top:17px;align-items:center}
+.vb-guide .driver-popover-footer button,.vb-tip button{padding:10px 13px;min-height:40px;border-radius:11px;text-shadow:none;font-size:14px;font-weight:600;color:var(--green);background:#eef4ee;border:0}
+.vb-guide .driver-popover-footer button.driver-popover-next-btn,.vb-tip button:last-child{background:var(--green);color:white}
+.vb-guide .driver-popover-close-btn{width:auto;height:40px;top:9px;right:10px;color:var(--muted);font-size:14px;padding:5px}
+.vb-guide .driver-popover-progress-text{color:var(--green);font-weight:700}
+.vb-tip{margin-top:14px;border-radius:16px;padding:15px;background:#eff5e5;color:var(--ink)}
+.vb-tip div{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
+.vb-mark{outline:3px solid #8db84e;outline-offset:1px}
+.vb-hint{position:relative}
+.vb-hint:after{content:"";position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#87b62f;box-shadow:0 0 0 2px white}
+@media(prefers-reduced-motion:no-preference){.vb-hint:after{animation:vb-pulse 1.6s ease-in-out infinite}}
+@keyframes vb-pulse{50%{box-shadow:0 0 0 6px #9cbc464a}}
+#vb-help{margin-bottom:15px}#vb-help summary{cursor:pointer;font-weight:700}#vb-help button{margin:6px 5px 0 0}
+.vb-guide.driver-popover{max-width:325px;font-family:system-ui,sans-serif}
+.vb-guide .driver-popover-close-btn:focus-visible{outline:2px solid #678a53;outline-offset:-2px;border-radius:10px}
+@media(max-width:360px){.vb-guide.driver-popover{padding:15px}.vb-guide .driver-popover-footer button{padding:8px 10px}.vb-guide .driver-popover-description{font-size:14px}}

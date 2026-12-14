@@ -92,3 +92,4 @@ writeFileSync('web-release/index.html',html);
 writeFileSync('web-release/sw.js',sw);
 rmSync('web-release'+oldAsset,{force:true});
 for(const name of readdirSync('web-release/assets'))if(/^index-episode-[a-f0-9]{10}\.js$/.test(name)&&'/assets/'+name!==newAsset)rmSync('web-release/assets/'+name);
+require('./build-guide.cjs');
