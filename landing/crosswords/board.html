@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="az">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Günün krossvordu · Vocabox</title>
+<style>
+:root{--green:#204e40;--ink:#172f29;--lime:#d8ed9b;--line:#e2e7e1;--muted:#597068;--bg:#f5f4ef;--soft:#eff6e1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,select,input{font:inherit;color:inherit}button,select,summary{cursor:pointer}
+button,select{background:white;border:1px solid var(--line);border-radius:12px;font-weight:600;padding:10px 14px}
+button:hover{background:#eff4eb}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #88a855;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+header,main{width:min(1060px,94%);margin:auto}
+header,.row,.title,.tools,.switch,.brand,.entry,.activeClue,.sideTitle{display:flex;align-items:center}
+header,.title,.sideTitle{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid #dce1d8}
+.brand{font-size:22px;font-weight:750;letter-spacing:-.6px;gap:10px}
+.brand svg{width:38px;height:38px;filter:drop-shadow(0 3px 4px #173f3521)}
+.switch{gap:6px}.switch button{padding:5px;width:36px;height:37px;font-size:20px;line-height:1}
+.switch select{padding:6px 10px;height:37px;font-size:14px}
+.switch span{color:var(--muted);margin-right:6px;font-size:13px}
+.title{margin:20px 0 17px;gap:12px}
+h1{margin:0;letter-spacing:-1.1px;font-size:clamp(25px,4vw,36px);font-weight:680}
+.levels{display:flex;gap:5px;font-size:12px;font-weight:650}
+.levels span{background:white;border-radius:8px;border:1px solid var(--line);padding:5px 9px}
+.levels b{font-weight:500;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.08fr 1fr;gap:20px;align-items:start;padding-bottom:40px}
+.panel{min-width:0;border-radius:22px;border:1px solid var(--line);background:#fff;padding:20px}
+.board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);background:#a0b5aa;gap:1px;aspect-ratio:1;border:1px solid #86a094;border-radius:14px;overflow:hidden;container-type:inline-size}
+.tile{min-width:0;min-height:0;position:relative;background:white;border:0;border-radius:0;padding:0;display:grid;place-items:center}
+.block{background:#204e40;color:#659080;font-size:3cqw}
+.block:after{content:"";width:6%;aspect-ratio:1;background:#719884;border-radius:50%}
+.hint{background:#e5eee6;font-weight:680;font-size:2.32cqw;line-height:1.05;padding:3% 2% 0;align-content:center;gap:0;letter-spacing:-.15px;overflow-wrap:anywhere}
+.hint:hover,.hint.on{background:var(--lime)}
+.hint b{font-size:3.5cqw;font-weight:700;line-height:1;color:var(--green)}
+.tile small{position:absolute;top:3%;left:7%;font-size:2.05cqw;font-weight:650;z-index:1;pointer-events:none}
+.tile input{border:0;outline:none;background:transparent;border-radius:0;min-width:0;width:100%;height:100%;position:absolute;inset:0;text-align:center;font-size:5.25cqw;font-weight:680;padding:6% 0 0;caret-color:transparent}
+.tile.lit{background:#eff7d9}
+.tile.right{background:#e0f2e4;color:#205b37}
+.tile.wrong{background:#fce4dd;color:#9d3422;text-decoration:underline}
+.wrong input{text-decoration:underline}
+.tile.cursor{box-shadow:inset 0 0 0 2px var(--green);background:var(--lime)}
+.tile.wrong.cursor{background:#ffdace}
+.activeClue{background:var(--green);color:white;border-radius:14px;margin:0 0 14px;padding:10px 13px;gap:12px;min-height:70px;font-size:15px;font-weight:530;line-height:1.35}
+.activeClue button{background:var(--lime);border:none;color:var(--ink);font-size:16px;font-weight:750;min-width:50px;padding:8px 6px}
+.activeClue span:last-child{margin-left:auto;color:var(--lime);font-size:13px}
+.tools{gap:8px;margin-top:15px;flex-wrap:wrap}
+.tools button{font-size:14px;padding:10px 14px}
+.tools .primary{background:var(--green);color:white;border-color:var(--green)}
+.tools .primary:hover{background:#15382d}
+#count{margin-left:auto;font-size:14px;font-weight:650;color:var(--muted)}
+#msg:empty{display:none}
+#msg{font-size:14px;margin-top:12px;color:var(--green);font-weight:600}
+.sideTitle{padding:0 6px 8px}
+h2{font-size:19px;letter-spacing:-.4px;margin:0}
+h2 i{font-style:normal;color:var(--green);margin-left:4px}
+.entry{width:100%;border:0;text-align:left;gap:10px;line-height:1.35;font-weight:480;font-size:14px;padding:10px 7px;min-height:52px}
+.entry.on{background:var(--soft)}
+.num{align-self:flex-start;min-width:25px;height:25px;display:grid;place-items:center;font-weight:700;font-size:13px;border-radius:8px;background:#eff2ed}
+.on .num{color:white;background:var(--green)}
+.length{margin-left:auto;font-size:12px;color:var(--muted)}
+.sideTitle.second,details{border-top:1px solid var(--line);margin-top:13px;padding-top:14px}
+summary{font-weight:600;padding:2px 6px}
+.keyrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;margin-top:10px}
+.keyrow p{margin:6px 0}
+.keyrow em{font-style:normal;color:var(--muted);font-size:11px}
+dialog{border:1px solid var(--line);border-radius:20px;padding:24px;max-width:90vw;color:var(--ink)}
+dialog::backdrop{background:#172f2966}
+dialog form{display:flex;gap:12px;margin-top:20px}
+dialog button:last-child{background:var(--green);color:#fff}
+@media(max-width:800px){header,main{max-width:540px}.layout{grid-template-columns:1fr;gap:12px}.switch span{display:none}.title{margin:15px 0}.panel{padding:14px}.levels b{display:none}.levels span{padding:4px 6px}.brand{font-size:19px;gap:6px}.brand svg{width:33px}.switch{gap:4px}.switch select{padding:4px;font-size:13px}.switch button{width:31px}.title{flex-wrap:wrap;gap:8px}.activeClue{font-size:14px;margin-bottom:11px;min-height:68px}.tools button{padding:9px 11px}.board{border-radius:10px}.hint{font-size:2.55cqw}.tile small{font-size:2.45cqw}.hint b{font-size:3.95cqw}.tile input{font-size:max(16px,5.6cqw)}}
+@media(max-width:420px){.levels{display:none}.panel{padding:10px}.tools{gap:5px}.tools button{font-size:13px;padding:9px}.title{margin:11px 3px}header{padding:11px 0}.activeClue{gap:8px;padding:9px 10px}}
+</style>
+<header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#205043"/>
+      <stop offset="1" stop-color="#12332a"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="12" y1="12" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e2f59e"/>
+      <stop offset="1" stop-color="#8fd463"/>
+    </linearGradient>
+    <filter id="cardShadow" x="8" y="8" width="32" height="32" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#071914" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  
+  <!-- App Icon Base -->
+  <rect width="48" height="48" rx="13" fill="url(#bgGrad)"/>
+  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="12.25" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+
+  <!-- Tier 1: Background Card (Tilted Left) -->
+  <rect x="13" y="10" width="20" height="14" rx="3.5" transform="rotate(-9 13 10)" fill="#ffffff" fill-opacity="0.18"/>
+
+  <!-- Tier 2: Mid Card (Tilted Right) -->
+  <rect x="16" y="11" width="20" height="14" rx="3.5" transform="rotate(7 16 11)" fill="#ffffff" fill-opacity="0.32"/>
+
+  <!-- Front Box & 'V' Monogram Flow -->
+  <!-- Bold dynamic 'V' representing Leitner Card Box & Vocabox -->
+  <path d="M13 18.5L24 33.5L35 18.5" stroke="url(#accentGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#cardShadow)"/>
+  
+  <!-- Inner White Card Fold Accent -->
+  <path d="M17.5 19.5L24 28.5L30.5 19.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+  
+  <!-- Mastery Spark / Memory Node -->
+  <circle cx="24" cy="14" r="2.5" fill="#e2f59e"/>
+</svg>
+
+Vocabox</div><strong>Gün __DAY__ / 14</strong></header>
+<main>
+<div class="title"><h1>Günün krossvordu</h1><div class="levels" aria-label="Hər səviyyədən iki söz"><span>A1 <b>× 2</b></span><span>A2 <b>× 2</b></span><span>B1 <b>× 2</b></span><span>B2 <b>× 2</b></span></div></div>
+<div class="layout">
+<section class="panel">
+<div class="activeClue" lang="en"><button id="nextClue" aria-label="Next clue"></button><span id="clue" aria-live="polite"></span><span id="size"></span></div>
+<div id="board" class="board" lang="en" aria-label="Crossword"></div>
+<div class="tools"><button class="primary" id="check">Yoxla</button><button id="help">Hərf aç</button><button id="clear">Təmizlə</button><span id="count"></span></div>
+<div id="msg" role="status"></div>
+</section>
+<section class="panel" id="list">
+<div lang="en"><div class="sideTitle"><h2>Across <i>→</i></h2></div><div id="across"></div>
+<div class="sideTitle second"><h2>Down <i>↓</i></h2></div><div id="down"></div></div>
+<details id="answers"><summary>Cavab açarı</summary><div class="keyrow" id="key" lang="en"></div></details>
+</section>
+</div>
+</main>
+<dialog id="confirm"><strong>Bu günün cavabları silinsin?</strong><form method="dialog"><button value="no">Ləğv et</button><button value="yes">Təmizlə</button></form></dialog>
+<script>
+const puzzles=__DATA__;
+const get=id=>document.getElementById(id);
+const arrow=e=>e.down?'↓':'→';
+const byStart=(a,b)=>a.start-b.start;
+const memory={};
+let day,entries,fields,solution,active,cursor,storageKey;
+function element(tag,cls,content){
+ const n=document.createElement(tag);
+ if(cls)n.className=cls;
+ if(content!=null)n.textContent=content;
+ return n;
+}
+function readProgress(){
+ try{return JSON.parse(localStorage.getItem(storageKey))||memory[storageKey]||{}}catch{return memory[storageKey]||{}}
+}
+function saveProgress(){
+ const values={};
+ for(const [i,f] of fields)if(f.value)values[i]=f.value;
+ memory[storageKey]=values;
+ try{localStorage.setItem(storageKey,JSON.stringify(values))}catch{}
+}
+function updateCount(){
+ const filled=[...fields.values()].filter(f=>f.value).length;
+ get('count').textContent=filled+' / '+fields.size;
+ if(filled===fields.size&&[...fields].every(([i,f])=>f.value===solution.get(i))){
+  get('msg').textContent='Afərin! 8 sözün hamısını tapdın.';
+ }
+}
+function select(e,i,focus=true){
+ active=e;cursor=i;
+ for(const entry of entries){
+  entry.button.classList.toggle('on',entry===e);
+  entry.hint.classList.toggle('on',entry===e);
+ }
+ for(const [j,f] of fields){
+  f.parentElement.classList.toggle('lit',e.cells.includes(j));
+  f.parentElement.classList.toggle('cursor',j===i);
+ }
+ get('nextClue').textContent=e.number+' '+arrow(e);
+ get('clue').textContent=e.long;
+ get('size').textContent='('+e.word.length+')';
+ if(focus){fields.get(i).focus({preventScroll:true});fields.get(i).select()}
+}
+function choose(e){
+ select(e,e.start);
+ const rect=get('board').getBoundingClientRect();
+ if(rect.top<0||rect.bottom>innerHeight)get('board').parentElement.scrollIntoView({block:'start'});
+}
+function put(i,letter){
+ const f=fields.get(i);
+ f.value=letter;
+ f.parentElement.classList.remove('wrong','right');
+ f.removeAttribute('aria-invalid');
+ get('msg').textContent='';
+ saveProgress();updateCount();
+}
+function moveAfter(i){
+ const order=active.cells, pos=order.indexOf(i);
+ const next=order[pos+1];
+ if(next!=null)select(active,next);
+ else{
+  const index=entries.indexOf(active);
+  const remaining=entries.slice(index+1).concat(entries.slice(0,index));
+  const unfinished=remaining.find(e=>e.cells.some(j=>!fields.get(j).value));
+  if(unfinished)select(unfinished,unfinished.start);
+  else fields.get(i).select();
+ }
+}
+function setupField(i,f){
+ const options=entries.filter(e=>e.cells.includes(i));
+ f.setAttribute('aria-label',options.map(e=>e.number+' '+(e.down?'Down':'Across')+' letter '+(e.cells.indexOf(i)+1)).join(', '));
+ let toggle=false;
+ f.onpointerdown=()=>{toggle=cursor===i&&document.activeElement===f};
+ f.onfocus=()=>{
+  if(cursor!==i)select(options.includes(active)?active:options[0],i,false);
+  f.select();
+ };
+ f.onclick=()=>{
+  if(toggle&&options.length===2)select(options.find(e=>e!==active),i,false);
+  toggle=false;f.select();
+ };
+ f.oninput=()=>{
+  const letter=f.value.toUpperCase().replace(/[^A-Z]/g,'').slice(-1);
+  put(i,letter);if(letter)moveAfter(i);
+ };
+ f.onkeydown=event=>{
+  const key=event.key;
+  if(key==='Backspace'){
+   event.preventDefault();
+   const j=f.value?i:active.cells[active.cells.indexOf(i)-1]??i;
+   put(j,'');select(active,j);
+  }else if(key==='Enter'||key===' '){
+   event.preventDefault();
+   if(options.length===2)select(options.find(e=>e!==active),i);
+   else get('nextClue').click();
+  }else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)){
+   event.preventDefault();
+   const vertical=key==='ArrowDown'||key==='ArrowUp';
+   const e=options.find(o=>o.down===vertical);
+   if(e)select(e,e.cells[e.cells.indexOf(i)+(['ArrowDown','ArrowRight'].includes(key)?1:-1)]??i);
+  }
+ };
+}
+function show(index){
+ day=index;
+ const puzzle=puzzles[index];
+ storageKey='vocabox.crossword.14.v1.'+puzzle.day;
+ fields=new Map();solution=new Map();
+ const hints=new Map();
+ const progress=readProgress();
+ entries=puzzle.words.map(([word,level,r,c,short,long],k)=>{
+  const start=r*8+c,down=k>=4,step=down?8:1;
+  const cells=Array.from(word,(_,j)=>start+step*j);
+  cells.forEach((i,j)=>solution.set(i,word[j].toUpperCase()));
+  const e={word,level,short,long,down,start,cells};
+  hints.set(start-step,e);return e;
+ });
+ const starts=[...new Set(entries.map(e=>e.start))].sort((a,b)=>a-b);
+ for(const id of ['across','down','board','key'])get(id).replaceChildren();
+ get('answers').open=false;
+ get('msg').textContent='';
+ for(const down of [false,true]){
+  const answerList=element('div');
+  answerList.append(element('strong','',down?'Down':'Across'));
+  get('key').append(answerList);
+  for(const e of entries.filter(e=>e.down===down).sort(byStart)){
+   e.number=starts.indexOf(e.start)+1;
+   const label=e.number+' '+arrow(e)+' '+e.long;
+   const hint=element('button','tile hint');
+   hint.append(element('span','',e.short),element('b','',arrow(e)));
+   hint.setAttribute('aria-label',label);
+   e.hint=hint;
+   const button=element('button','entry');
+   button.append(element('span','num',e.number),element('span','',e.long),element('span','length','('+e.word.length+')'));
+   button.onclick=hint.onclick=()=>choose(e);
+   e.button=button;
+   get(down?'down':'across').append(button);
+   const line=element('p','',e.number+'. '+e.word.toUpperCase()+' ');
+   line.append(element('em','',e.level));answerList.append(line);
+  }
+ }
+ for(let i=0;i<64;i++){
+  let tile;
+  if(hints.has(i))tile=hints.get(i).hint;
+  else if(solution.has(i)){
+   tile=element('div','tile');
+   if(starts.includes(i))tile.append(element('small','',starts.indexOf(i)+1));
+   const f=element('input');
+   f.autocomplete='off';f.spellcheck=false;f.autocapitalize='characters';
+   f.setAttribute('autocorrect','off');f.setAttribute('inputmode','text');
+   if(/^[A-Z]$/.test(progress[i]||''))f.value=progress[i];
+   fields.set(i,f);setupField(i,f);tile.append(f);
+  }else tile=element('div','tile block');
+  get('board').append(tile);
+ }
+ select(entries[0],entries[0].start,false);updateCount();
+ 
+}
+get('nextClue').onclick=()=>choose(entries[(entries.indexOf(active)+1)%8]);
+get('help').onclick=()=>{
+ const i=fields.get(cursor).value!==solution.get(cursor)?cursor:active.cells.find(j=>fields.get(j).value!==solution.get(j));
+ if(i===undefined){get('msg').textContent='Bu söz düzgündür.';return}
+ put(i,solution.get(i));moveAfter(i);
+};
+get('check').onclick=()=>{
+ let wrong=0,blank=0;
+ for(const [i,f] of fields){
+  const bad=!!f.value&&f.value!==solution.get(i);
+  if(!f.value)blank++;
+  if(bad)wrong++;
+  f.parentElement.classList.toggle('wrong',bad);
+  f.parentElement.classList.toggle('right',f.value===solution.get(i));
+  f.setAttribute('aria-invalid',String(bad));
+ }
+ get('msg').textContent=wrong?wrong+' səhv hərf, '+blank+' boş xana.':blank?'Yazdıqların düzgündür. Boş xana sayı '+blank+'.':'Afərin! 8 sözün hamısını tapdın.';
+ if(blank===fields.size)get('msg').textContent='Əvvəlcə bir söz yaz.';
+};
+get('clear').onclick=()=>{get('confirm').returnValue='no';get('confirm').showModal()};
+get('confirm').onclose=()=>{
+ if(get('confirm').returnValue!=='yes')return;
+ for(const f of fields.values())f.value='';
+ saveProgress();show(day);
+};
+show(0);
+const expires=__EXPIRY__;
+const originTime=performance.now();
+function checkDate(){
+ if(performance.now()-originTime>=expires||Date.now()>=__DEADLINE__&&Math.abs(Date.now()-__NOW__-(performance.now()-originTime))<60000){ document.querySelector("main").replaceChildren();location.reload(); }
+}
+setTimeout(checkDate,expires+100);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDate()});
+</script>
+</html>

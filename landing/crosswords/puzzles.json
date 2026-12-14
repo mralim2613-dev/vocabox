@@ -1,0 +1,968 @@
+[
+  {
+    "day": 1,
+    "words": [
+      [
+        "visitor",
+        "A1",
+        1,
+        1,
+        "Guest",
+        "Someone who comes to see you at home."
+      ],
+      [
+        "nuclear",
+        "B1",
+        3,
+        1,
+        "Atomic",
+        "Describes energy released by splitting atoms."
+      ],
+      [
+        "vital",
+        "B2",
+        5,
+        2,
+        "Crucial",
+        "So important that you cannot do without it."
+      ],
+      [
+        "anger",
+        "B2",
+        7,
+        2,
+        "Rage",
+        "The feeling that can make you see red."
+      ],
+      [
+        "van",
+        "A2",
+        1,
+        1,
+        "Moving ___",
+        "A boxy vehicle often used for deliveries."
+      ],
+      [
+        "section",
+        "A1",
+        1,
+        3,
+        "Part",
+        "One of the parts a newspaper is divided into."
+      ],
+      [
+        "teenage",
+        "A2",
+        1,
+        5,
+        "13 to 19",
+        "Describing the years from thirteen to nineteen."
+      ],
+      [
+        "rare",
+        "B1",
+        1,
+        7,
+        "Unusual",
+        "Hard to find, like a four-leaf clover."
+      ]
+    ]
+  },
+  {
+    "day": 2,
+    "words": [
+      [
+        "owe",
+        "B2",
+        1,
+        1,
+        "In debt",
+        "If I borrow £5 from you, I ___ you £5."
+      ],
+      [
+        "thought",
+        "A2",
+        3,
+        1,
+        "Idea",
+        "Something that crosses your mind."
+      ],
+      [
+        "opinion",
+        "A1",
+        5,
+        1,
+        "View",
+        "What you personally think about a subject."
+      ],
+      [
+        "rank",
+        "B2",
+        7,
+        1,
+        "Position",
+        "A person’s position in a hierarchy."
+      ],
+      [
+        "outdoor",
+        "B1",
+        1,
+        1,
+        "Open-air",
+        "Describes a concert held under the sky."
+      ],
+      [
+        "emotion",
+        "B1",
+        1,
+        3,
+        "Feeling",
+        "Joy, fear or sadness, for example."
+      ],
+      [
+        "again",
+        "A1",
+        2,
+        5,
+        "Once more",
+        "Please say that ___ so I can write it down."
+      ],
+      [
+        "stone",
+        "A2",
+        2,
+        7,
+        "Rock",
+        "A small piece of rock you can skip across water."
+      ]
+    ]
+  },
+  {
+    "day": 3,
+    "words": [
+      [
+        "bell",
+        "B1",
+        1,
+        1,
+        "It rings",
+        "You ring this to announce the end of class."
+      ],
+      [
+        "nowhere",
+        "A2",
+        3,
+        1,
+        "No place",
+        "We looked everywhere, but the keys were ___ to be found."
+      ],
+      [
+        "resort",
+        "B2",
+        5,
+        2,
+        "Getaway",
+        "A holiday destination with hotels and activities."
+      ],
+      [
+        "tear",
+        "B2",
+        7,
+        4,
+        "Rip",
+        "To pull a sheet of paper into pieces by hand."
+      ],
+      [
+        "ban",
+        "B1",
+        1,
+        1,
+        "Forbid",
+        "To officially say that something is not allowed."
+      ],
+      [
+        "lawyer",
+        "A2",
+        1,
+        3,
+        "Legal pro",
+        "A professional who advises people on the law."
+      ],
+      [
+        "become",
+        "A1",
+        2,
+        5,
+        "Turn into",
+        "What does a caterpillar ___ after it leaves its chrysalis?"
+      ],
+      [
+        "letter",
+        "A1",
+        2,
+        7,
+        "A, B or C",
+        "One symbol of the alphabet."
+      ]
+    ]
+  },
+  {
+    "day": 4,
+    "words": [
+      [
+        "design",
+        "A1",
+        1,
+        1,
+        "Plan",
+        "To plan how a new building will look and work."
+      ],
+      [
+        "strange",
+        "A2",
+        3,
+        1,
+        "Odd",
+        "Unusual or difficult to explain."
+      ],
+      [
+        "nerve",
+        "B2",
+        5,
+        3,
+        "Body fibre",
+        "A fibre that carries signals between your brain and body."
+      ],
+      [
+        "lot",
+        "A1",
+        7,
+        5,
+        "A ___ of",
+        "Thanks a ___ for your help!"
+      ],
+      [
+        "dust",
+        "B1",
+        1,
+        1,
+        "Fine dirt",
+        "Fine dry particles that collect on a shelf."
+      ],
+      [
+        "string",
+        "B1",
+        1,
+        3,
+        "Thin cord",
+        "Something you can tie around a parcel."
+      ],
+      [
+        "general",
+        "A2",
+        1,
+        5,
+        "Broad",
+        "Covering the main points without going into detail."
+      ],
+      [
+        "elect",
+        "B2",
+        3,
+        7,
+        "Vote in",
+        "To choose a new mayor by voting."
+      ]
+    ]
+  },
+  {
+    "day": 5,
+    "words": [
+      [
+        "bet",
+        "B2",
+        1,
+        5,
+        "Wager",
+        "To risk money on the result of a race."
+      ],
+      [
+        "explain",
+        "A1",
+        3,
+        1,
+        "Clarify",
+        "To help someone understand how something works."
+      ],
+      [
+        "exist",
+        "A2",
+        5,
+        1,
+        "Be real",
+        "Do you think life can ___ on other planets?"
+      ],
+      [
+        "tent",
+        "B1",
+        7,
+        1,
+        "Pitch it",
+        "A fabric shelter you pitch at a campsite."
+      ],
+      [
+        "decent",
+        "B2",
+        2,
+        1,
+        "Fairly good",
+        "Good enough to be acceptable or satisfactory."
+      ],
+      [
+        "option",
+        "A2",
+        2,
+        3,
+        "Choice",
+        "One possibility among several you can choose from."
+      ],
+      [
+        "beauty",
+        "B1",
+        1,
+        5,
+        "Charm",
+        "The quality that makes a sunset pleasing to look at."
+      ],
+      [
+        "ten",
+        "A1",
+        1,
+        7,
+        "5 + 5",
+        "The number of fingers on two hands, including thumbs."
+      ]
+    ]
+  },
+  {
+    "day": 6,
+    "words": [
+      [
+        "law",
+        "A2",
+        1,
+        5,
+        "Legal rule",
+        "A rule that a country officially enforces."
+      ],
+      [
+        "curtain",
+        "B1",
+        3,
+        1,
+        "Drape",
+        "A piece of fabric you draw across a window."
+      ],
+      [
+        "costume",
+        "B1",
+        5,
+        1,
+        "Disguise",
+        "An outfit worn to play a character on stage."
+      ],
+      [
+        "easy",
+        "A1",
+        7,
+        1,
+        "Simple",
+        "Needing very little effort."
+      ],
+      [
+        "cycle",
+        "A2",
+        3,
+        1,
+        "Ride a bike",
+        "To travel by bicycle."
+      ],
+      [
+        "crisis",
+        "B2",
+        2,
+        3,
+        "Big trouble",
+        "A time of serious trouble that calls for urgent action."
+      ],
+      [
+        "league",
+        "B2",
+        1,
+        5,
+        "Sports tier",
+        "A group of sports teams that compete against each other."
+      ],
+      [
+        "winter",
+        "A1",
+        1,
+        7,
+        "Cold season",
+        "The season between autumn and spring."
+      ]
+    ]
+  },
+  {
+    "day": 7,
+    "words": [
+      [
+        "search",
+        "A2",
+        1,
+        2,
+        "Look for",
+        "To look carefully for something you have lost."
+      ],
+      [
+        "hotel",
+        "A1",
+        3,
+        3,
+        "Paid stay",
+        "A place where travellers pay for a room for the night."
+      ],
+      [
+        "ignore",
+        "B1",
+        5,
+        1,
+        "Tune out",
+        "To deliberately pay no attention to someone."
+      ],
+      [
+        "meet",
+        "A1",
+        7,
+        1,
+        "First hello",
+        "To see and speak to someone for the first time."
+      ],
+      [
+        "firm",
+        "B2",
+        4,
+        1,
+        "Solid",
+        "Describes a mattress that does not sink much under you."
+      ],
+      [
+        "enhance",
+        "B2",
+        1,
+        3,
+        "Improve",
+        "To make a photo look better by adjusting its colours."
+      ],
+      [
+        "retire",
+        "B1",
+        1,
+        5,
+        "End career",
+        "To leave working life, usually because of age."
+      ],
+      [
+        "hill",
+        "A2",
+        1,
+        7,
+        "Low rise",
+        "A raised area of land lower than a mountain."
+      ]
+    ]
+  },
+  {
+    "day": 8,
+    "words": [
+      [
+        "pose",
+        "B2",
+        1,
+        3,
+        "Sit for art",
+        "To hold a position for a photograph or portrait."
+      ],
+      [
+        "servant",
+        "B1",
+        3,
+        1,
+        "House aide",
+        "Someone employed to do household work in a private home."
+      ],
+      [
+        "initial",
+        "B2",
+        5,
+        1,
+        "First",
+        "Happening at the very beginning of a process."
+      ],
+      [
+        "game",
+        "A1",
+        7,
+        3,
+        "Chess, e.g.",
+        "An activity with rules that people play for fun."
+      ],
+      [
+        "ski",
+        "A2",
+        3,
+        1,
+        "On snow",
+        "To glide over snow on two long, narrow boards."
+      ],
+      [
+        "parking",
+        "A2",
+        1,
+        3,
+        "Car space",
+        "The act of leaving a car in a space until you return."
+      ],
+      [
+        "stadium",
+        "B1",
+        1,
+        5,
+        "Arena",
+        "A large sports ground with seats for spectators."
+      ],
+      [
+        "style",
+        "A1",
+        2,
+        7,
+        "Look",
+        "A distinctive way of dressing or doing something."
+      ]
+    ]
+  },
+  {
+    "day": 9,
+    "words": [
+      [
+        "adapt",
+        "B2",
+        1,
+        3,
+        "Adjust",
+        "To change how you do things to suit new conditions."
+      ],
+      [
+        "trend",
+        "B1",
+        3,
+        3,
+        "Fashion",
+        "A direction in which tastes or habits are changing."
+      ],
+      [
+        "tree",
+        "A1",
+        5,
+        1,
+        "Oak, e.g.",
+        "A tall plant with a woody trunk and branches."
+      ],
+      [
+        "mass",
+        "B2",
+        7,
+        1,
+        "In kg",
+        "The physical quantity measured in kilograms."
+      ],
+      [
+        "item",
+        "A2",
+        4,
+        1,
+        "One thing",
+        "A single object on a shopping list."
+      ],
+      [
+        "actress",
+        "A1",
+        1,
+        3,
+        "She acts",
+        "A woman who plays a character on stage or screen."
+      ],
+      [
+        "aged",
+        "B1",
+        1,
+        5,
+        "___ 18",
+        "The club is open to children ___ six to twelve."
+      ],
+      [
+        "tidy",
+        "A2",
+        1,
+        7,
+        "Neat",
+        "With everything put away in its proper place."
+      ]
+    ]
+  },
+  {
+    "day": 10,
+    "words": [
+      [
+        "ice",
+        "A1",
+        1,
+        1,
+        "Frozen H₂O",
+        "What water turns into when it freezes."
+      ],
+      [
+        "animal",
+        "A1",
+        3,
+        1,
+        "Lion, e.g.",
+        "A living creature such as a dog, a bird or a whale."
+      ],
+      [
+        "episode",
+        "B1",
+        5,
+        1,
+        "TV part",
+        "One instalment of a television series."
+      ],
+      [
+        "united",
+        "A2",
+        7,
+        2,
+        "As one",
+        "Joined together for a common purpose."
+      ],
+      [
+        "image",
+        "A2",
+        1,
+        1,
+        "Picture",
+        "A picture or photograph on a screen."
+      ],
+      [
+        "edition",
+        "B2",
+        1,
+        3,
+        "Version",
+        "A particular published version of a book."
+      ],
+      [
+        "adopt",
+        "B2",
+        3,
+        5,
+        "Take in",
+        "To legally become the parent of a child."
+      ],
+      [
+        "bend",
+        "B1",
+        4,
+        7,
+        "Curve",
+        "To make something straight take on a curved shape."
+      ]
+    ]
+  },
+  {
+    "day": 11,
+    "words": [
+      [
+        "notion",
+        "B2",
+        1,
+        1,
+        "Idea",
+        "A belief or idea, often a vague one."
+      ],
+      [
+        "noise",
+        "A2",
+        3,
+        1,
+        "Loud sound",
+        "An unwanted sound that might keep you awake."
+      ],
+      [
+        "escape",
+        "B1",
+        5,
+        2,
+        "Get away",
+        "To get free from a place where you were trapped."
+      ],
+      [
+        "myself",
+        "A2",
+        7,
+        2,
+        "I, me, ___",
+        "I fixed the bike all by ___."
+      ],
+      [
+        "nine",
+        "A1",
+        1,
+        1,
+        "3 × 3",
+        "The number just before ten."
+      ],
+      [
+        "thirsty",
+        "A1",
+        1,
+        3,
+        "Need water",
+        "How you feel when you need a drink."
+      ],
+      [
+        "operate",
+        "B2",
+        1,
+        5,
+        "Run",
+        "To control a machine and make it work."
+      ],
+      [
+        "leaf",
+        "B1",
+        4,
+        7,
+        "Plant part",
+        "A flat green part of a plant that grows from a stem."
+      ]
+    ]
+  },
+  {
+    "day": 12,
+    "words": [
+      [
+        "cup",
+        "A1",
+        1,
+        1,
+        "Tea holder",
+        "A small drinking vessel with a handle."
+      ],
+      [
+        "post",
+        "A1",
+        3,
+        1,
+        "Mail",
+        "To send a letter by mail, in British English."
+      ],
+      [
+        "breathe",
+        "B1",
+        5,
+        1,
+        "Take in air",
+        "To draw air into your lungs and let it out."
+      ],
+      [
+        "eastern",
+        "B1",
+        7,
+        1,
+        "Sunrise end",
+        "Describing the part of a country where the sun rises first."
+      ],
+      [
+        "capable",
+        "B2",
+        1,
+        1,
+        "Able",
+        "She is ___ of solving the puzzle on her own."
+      ],
+      [
+        "possess",
+        "B2",
+        1,
+        3,
+        "Own",
+        "To have something as your property."
+      ],
+      [
+        "tie",
+        "A2",
+        5,
+        5,
+        "Knot",
+        "To fasten your shoelaces with a knot."
+      ],
+      [
+        "bean",
+        "A2",
+        4,
+        7,
+        "Legume",
+        "A kidney or black ___ is often used in chilli."
+      ]
+    ]
+  },
+  {
+    "day": 13,
+    "words": [
+      [
+        "app",
+        "A2",
+        1,
+        5,
+        "Phone tool",
+        "A program you install on a smartphone."
+      ],
+      [
+        "passage",
+        "B2",
+        3,
+        1,
+        "Excerpt",
+        "A short section of text taken from a longer work."
+      ],
+      [
+        "realize",
+        "A2",
+        5,
+        1,
+        "See at last",
+        "To suddenly understand something, in American spelling."
+      ],
+      [
+        "weigh",
+        "B1",
+        7,
+        2,
+        "Use scales",
+        "To find out how heavy something is."
+      ],
+      [
+        "apart",
+        "B1",
+        2,
+        1,
+        "Separate",
+        "The two houses are a mile ___."
+      ],
+      [
+        "stare",
+        "B2",
+        3,
+        3,
+        "Gaze",
+        "To look at someone for a long time without looking away."
+      ],
+      [
+        "amazing",
+        "A1",
+        1,
+        5,
+        "So great!",
+        "So surprising or impressive that it makes you say “Wow!”"
+      ],
+      [
+        "prefer",
+        "A1",
+        1,
+        7,
+        "Like more",
+        "I like both drinks, but I ___ tea to coffee."
+      ]
+    ]
+  },
+  {
+    "day": 14,
+    "words": [
+      [
+        "offer",
+        "A2",
+        1,
+        2,
+        "Propose",
+        "To ask someone if they would like something you can give."
+      ],
+      [
+        "script",
+        "B1",
+        3,
+        1,
+        "Film text",
+        "The written dialogue and directions for a film."
+      ],
+      [
+        "advance",
+        "B2",
+        5,
+        1,
+        "Move ahead",
+        "To move forward to the next stage of a competition."
+      ],
+      [
+        "friend",
+        "A1",
+        7,
+        2,
+        "Pal",
+        "Someone you like and enjoy spending time with."
+      ],
+      [
+        "soap",
+        "A2",
+        3,
+        1,
+        "Hand wash",
+        "A bar you rub with water to wash your hands."
+      ],
+      [
+        "forever",
+        "B1",
+        1,
+        3,
+        "Always",
+        "For all time, without end."
+      ],
+      [
+        "expense",
+        "B2",
+        1,
+        5,
+        "Cost",
+        "Money spent on something, such as a business trip."
+      ],
+      [
+        "read",
+        "A1",
+        4,
+        7,
+        "___ a book",
+        "To look at written words and understand them."
+      ]
+    ]
+  }
+]
