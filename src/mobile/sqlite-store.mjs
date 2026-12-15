@@ -57,7 +57,7 @@ export async function createStore(plugin,storage,userId,onFailure=()=>{},onBusy=
   await plugin.execute({...config,statements:schema,transaction:true,isSQL92:true});
   const key=userId ? base+'.auth.'+userId : base;
   const rev='vocabox.cloud-revision.'+userId;
-  const names=[key,key+'.before-repair',...(userId?[rev,rev+'.pending']:[legacy])];
+  const names=[key,key+'.before-repair',...(userId?[rev,rev+'.pending',rev+'.base',rev+'.flight',rev+'.recovery']:[legacy])];
   const current=new Map(), incoming=new Map();
   for (const name of names) {
     const stored=await read(plugin,name);

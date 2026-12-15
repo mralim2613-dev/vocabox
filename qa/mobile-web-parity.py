@@ -138,6 +138,28 @@ with sync_playwright() as p:
         assert page.evaluate('k=>localStorage.getItem(k)',name) is None
         archive=''.join(row[0] for row in db.execute('SELECT payload FROM app_chunks WHERE name=? ORDER BY part',(name+'.migration',)))
         assert raw==archive
+        # Persist an offline change, terminate the WebView and emulate another device.
+        if i:
+            import copy
+            page.evaluate("Object.defineProperty(navigator,'onLine',{value:false,configurable:true});window.dispatchEvent(new Event('offline'))")
+            menu('settings')
+            page.fill('[aria-label="Qutu 4 gün"]','9')
+            page.tap('.practice-settings .primary')
+            page.evaluate("async()=>await (await import('/assets/sqlite-store.mjs')).flushClient()")
+            remote=copy.deepcopy(snapshots[-1])
+            remote['revision']+=1
+            remote['snapshot']['decks'].append(dict(id='second',language='en',kind='custom',name='Second phone'))
+            snapshots.append(remote)
+            page.reload()
+            expect(page.locator('#deck')).to_have_value('film-another-love')
+            page.context.unroute('**/rest/v1/**')
+            page.evaluate("window.dispatchEvent(new Event('online'))")
+            expect(page.locator('#accountStorageStatus')).to_have_text('Dəyişikliklər sinxronlaşdırıldı.', timeout=12000)
+            expect(page.locator('#deck option[value=second]')).to_have_count(1)
+            assert snapshots[-1]['snapshot']['practice']['rules'][3]['days']==9
+            assert any(d['id']=='second' for d in snapshots[-1]['snapshot']['decks'])
+            assert not db.execute('SELECT 1 FROM app_chunks WHERE name=?',('vocabox.cloud-revision.'+user+'.pending',)).fetchone()
+            print('offline change, restart, concurrent remote edit and automatic reconnect OK')
         print(folder,'SQLite offline reopen and legacy migration OK')
         page.close()
         db.close()

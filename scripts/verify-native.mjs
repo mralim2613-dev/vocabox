@@ -37,7 +37,8 @@ if(process.argv.includes('--assets')) {
  assert.ok(files.some(f=>f.name==='sqlite-store.mjs'));
  assert.match(await read('ios/App/Podfile'),/CapacitorCommunitySqlite/);
  assert.match(await read('android/app/capacitor.build.gradle'),/capacitor-community-sqlite/);
- assert.match(await read('dist/assets/mobile-cloud.mjs'),/await flushClient/);
+ assert.equal(await read('dist/assets/mobile-cloud.mjs'),await read('src/mobile/mobile-cloud.mjs'));
+ assert.ok(files.some(f=>f.name==='merge-study.mjs'));
  const digest=async path=>createHash('sha256').update(await fs.readFile(path)).digest('hex');
  for(const target of ['android/app/src/main/assets/public','ios/App/App/public']) {
   for(const file of files){
