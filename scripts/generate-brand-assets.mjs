@@ -1,38 +1,66 @@
 import fs from 'node:fs/promises';
-import path from 'node:path';
 import sharp from 'sharp';
-const html=await fs.readFile('index.html','utf8');
+
+const html=await fs.readFile('web-release/index.html','utf8');
 const logo=html.match(/<svg class="logo"[\s\S]*?<\/svg>/)?.[0];
-if(!logo)throw Error('Vocabox logo SVG tapılmadı.');
+const defs=logo?.match(/<defs>.*?<\/defs>/)?.[0];
+const mark=logo?.match(/<rect x="13".*?(?=<\/svg>)/)?.[0];
+if(!defs||!mark||!mark.includes('hdrAccent'))throw Error('Review Vocabox logo source');
+const svg=(w,h,body)=>Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none">${defs}${body}</svg>`);
+const symbol=(cx,cy,scale)=>`<g transform="translate(${cx} ${cy}) scale(${scale}) translate(-24 -21.5)">${mark}</g>`;
+const res='android/app/src/main/res';
+const ios='ios/App/App/Assets.xcassets';
+const green='#173f35';
+const square=svg(48,48,'<rect width="48" height="48" fill="url(#hdrBg)"/>'+symbol(24,24,1.12));
+const render=(source,size)=>sharp(source,{density:Math.ceil(72*size/48)}).resize(size,size);
 await fs.mkdir('release/assets',{recursive:true});
-await fs.writeFile('release/assets/icon-source.svg',logo);
-const icon=await sharp(Buffer.from(logo)).resize(1024,1024).flatten({background:'#173f35'}).removeAlpha().png().toBuffer();
+await fs.writeFile('release/assets/icon-source.svg',square);
+const icon=await render(square,1024).removeAlpha().png().toBuffer();
 await fs.writeFile('release/assets/icon-1024.png',icon);
-await sharp(icon).resize(512,512).ensureAlpha().png().toFile('release/assets/google-play-icon-512.png');
-await fs.writeFile('ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png',icon);
-const foreground=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><g fill="none" transform="translate(23 23) scale(1.3)">${logo.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g></svg>`;
-for(const [density,size] of Object.entries({mdpi:48,hdpi:72,xhdpi:96,xxhdpi:144,xxxhdpi:192})) {
- const directory=`android/app/src/main/res/mipmap-${density}`;
- await fs.mkdir(directory,{recursive:true});
- for(const name of ['ic_launcher.png','ic_launcher_round.png'])await sharp(icon).resize(size,size).png().toFile(path.join(directory,name));
- await sharp(Buffer.from(foreground)).resize(Math.round(size*108/48),Math.round(size*108/48)).png().toFile(path.join(directory,'ic_launcher_foreground.png'));
+await fs.writeFile(ios+'/AppIcon.appiconset/AppIcon-512@2x.png',icon);
+await render(square,512).ensureAlpha().png().toFile('release/assets/google-play-icon-512.png');
+const foreground=svg(108,108,symbol(54,54,1.76));
+const round=svg(48,48,'<circle cx="24" cy="24" r="24" fill="url(#hdrBg)"/>'+symbol(24,24,1.04));
+for(const [density,size] of Object.entries({mdpi:48,hdpi:72,xhdpi:96,xxhdpi:144,xxxhdpi:192})){
+  const dir=res+'/mipmap-'+density;
+  await render(square,size).removeAlpha().png().toFile(dir+'/ic_launcher.png');
+  await render(round,size).png().toFile(dir+'/ic_launcher_round.png');
+  await render(foreground,size*108/48).png().toFile(dir+'/ic_launcher_foreground.png');
 }
-const vector=`<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-<path android:fillColor="#54786A" android:pathData="M33,28 L70,24 L73,49 L36,53 Z"/>
-<path android:fillColor="#8BA393" android:pathData="M40,27 L78,32 L74,56 L36,51 Z"/>
-<path android:fillColor="@android:color/transparent" android:strokeColor="#BAE681" android:strokeWidth="8" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M32,42 L54,74 L76,42"/>
-<path android:fillColor="@android:color/transparent" android:strokeColor="#FFFFFF" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M42,44 L54,61 L66,44"/>
-<path android:fillColor="#E2F59E" android:pathData="M49,31 A5,5 0,1 0,59 31 A5,5 0,1 0,49 31"/>
-</vector>`;
-await fs.writeFile('android/app/src/main/res/drawable/ic_launcher_foreground.xml',vector);
-const splash=async(width,height)=>sharp({create:{width,height,channels:3,background:'#173f35'}}).composite([{input:await sharp(icon).resize(Math.round(Math.min(width,height)*.21)).toBuffer(),gravity:'centre'}]).png().toBuffer();
-for(const folder of await fs.readdir('android/app/src/main/res')) {
- const file=`android/app/src/main/res/${folder}/splash.png`;
- try{const {width,height}=await sharp(await fs.readFile(file)).metadata();await fs.writeFile(file,await splash(width,height))}catch(error){if(error.code!=='ENOENT')throw error;}
+
+// A solid launch background keeps the mark centered through orientation changes.
+const launch=svg(48,48,symbol(24,24,1.5));
+const imageset=ios+'/Splash.imageset';
+for(const {filename,scale} of JSON.parse(await fs.readFile(imageset+'/Contents.json','utf8')).images){
+  await render(launch,112*parseInt(scale,10)).png().toFile(imageset+'/'+filename);
 }
-const imageset='ios/App/App/Assets.xcassets/Splash.imageset';
-const splashImage=await splash(2732,2732);
-for(const file of (JSON.parse(await fs.readFile(`${imageset}/Contents.json`,'utf8'))).images)await fs.writeFile(`${imageset}/${file.filename}`,splashImage);
-const graphic=`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500"><rect width="1024" height="500" fill="#173f35"/><g fill="none" transform="translate(80 150) scale(4)">${logo.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g><text x="340" y="244" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="80" font-weight="bold">Vocabox</text><text x="345" y="307" fill="#D8ED9B" font-family="Arial,sans-serif" font-size="32">Sözləri yadda saxla</text></svg>`;
-await sharp(Buffer.from(graphic)).png().toFile('release/assets/google-play-feature-1024x500.png');
-console.log('Vocabox icons, splash screens and store graphics generated.');
+for(const dir of await fs.readdir(res)){
+  if(!/^drawable(?:-(land|port)-[a-z]+)?$/.test(dir))continue;
+  const path=res+'/'+dir+'/splash.png';
+  const {width,height}=await sharp(path).metadata();
+  const size=Math.round(Math.min(width,height)*.3);
+  await sharp({create:{width,height,channels:3,background:green}})
+    .composite([{input:await render(launch,size).png().toBuffer(),gravity:'centre'}])
+    .removeAlpha().png().toFile(path);
+}
+
+const bars=Array.from({length:49},(_,i)=>{
+  const h=12+Math.round(94*Math.sin(i*.32)**2*(.34+.66*Math.cos(i*.75)**2));
+  return `<path d="M${i*10} ${-h/2}v${h}" stroke="#d8ef99" stroke-width="5" stroke-linecap="round"/>`;
+}).join('');
+const banner=svg(1024,500,`
+  <rect width="1024" height="500" fill="${green}"/>
+  <circle cx="794" cy="250" r="380" fill="#1b483c"/>
+  <circle cx="794" cy="250" r="295" fill="#205344"/>
+  <g transform="translate(794 250)" stroke="#74a87e" opacity=".36">
+    <circle r="230"/><circle r="206"/><circle r="182"/>
+  </g>
+  <g transform="translate(558 250)" opacity=".48">${bars}</g>
+  <circle cx="794" cy="250" r="135" fill="#133d33" stroke="#87b683" stroke-width="2"/>
+  ${symbol(794,250,6.1)}
+  <g font-family="Arial, sans-serif">
+    <text x="87" y="236" font-size="98" font-weight="bold" letter-spacing="-4" fill="white">Vocabox</text>
+    <text x="92" y="303" font-size="32" fill="#d8ef99">Filmlər və mahnılarla</text>
+    <text x="92" y="345" font-size="32" fill="#d8ef99">ingiliscə sözlər öyrən</text>
+  </g>`);
+await sharp(banner).removeAlpha().png().toFile('release/assets/google-play-feature-1024x500.png');
