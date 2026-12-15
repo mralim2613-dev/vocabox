@@ -13,9 +13,10 @@ with zipfile.ZipFile(path) as archive:
     assert len(infos) == 1, 'Expected one application payload'
     root = infos[0].removesuffix('Info.plist')
     info = plistlib.loads(archive.read(infos[0]))
-    expected = json.loads(Path('app.json').read_text(encoding='utf-8'))['expo']['ios']['bundleIdentifier']
+    expo = json.loads((Path(__file__).resolve().parents[1] / 'app.json').read_text(encoding='utf-8'))['expo']
+    expected = expo['ios']['bundleIdentifier']
     assert info['CFBundleIdentifier'] == expected, 'Bundle identifier mismatch'
-    assert info['CFBundleShortVersionString'] == '1.0.0' and info['CFBundleVersion'] == '2', 'Version mismatch'
+    assert info['CFBundleShortVersionString'] == expo['version'] and info['CFBundleVersion'] == expo['ios']['buildNumber'], 'Version mismatch'
     assert 'iPhoneOS' in info['CFBundleSupportedPlatforms'], 'Not a device build'
     assert archive.read(root + '_CodeSignature/CodeResources'), 'Code signature resources missing'
     profile_bytes = archive.read(root + 'embedded.mobileprovision')

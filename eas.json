@@ -10,13 +10,15 @@
       "android": {
         "image": "ubuntu-24.04-jdk-17-ndk-r27b-sdk-55",
         "config": "capacitor-android.yml",
-        "buildType": "app-bundle"
+        "buildType": "app-bundle",
+        "applicationArchivePath": "android/app/build/outputs/bundle/release/app-release.aab"
       },
       "ios": {
         "image": "macos-tahoe-26.5-xcode-26.6",
         "config": "capacitor-ios.yml",
         "scheme": "App",
-        "buildConfiguration": "Release"
+        "buildConfiguration": "Release",
+        "applicationArchivePath": "ios/build/*.ipa"
       },
       "environment": "production",
       "env": {
@@ -31,7 +33,8 @@
         "image": "ubuntu-24.04-jdk-17-ndk-r27b-sdk-55",
         "config": "capacitor-android-preview.yml",
         "buildType": "apk",
-        "withoutCredentials": true
+        "withoutCredentials": true,
+        "applicationArchivePath": "android/app/build/outputs/apk/debug/app-debug.apk"
       },
       "env": {
         "SHARP_IGNORE_GLOBAL_LIBVIPS": "1"
@@ -46,7 +49,9 @@
         "config": "capacitor-ios-simulator.yml",
         "simulator": true,
         "withoutCredentials": true,
-        "scheme": "App"
+        "scheme": "App",
+        "applicationArchivePath": "ios/build/Build/Products/Release-iphonesimulator/App.app",
+        "buildConfiguration": "Release"
       },
       "env": {
         "SHARP_IGNORE_GLOBAL_LIBVIPS": "1"

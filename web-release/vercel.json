@@ -10,7 +10,8 @@
       "feature/mobile-deck-downloads": false,
       "feature/mobile-reminders": false,
       "feature/mobile-account-settings": false,
-      "feature/mobile-release-visuals": false
+      "feature/mobile-release-visuals": false,
+      "feature/mobile-build-profiles": false
     }
   },
   "headers": [

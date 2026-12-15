@@ -51,3 +51,7 @@ reklam/remotion/cikti/*_sessiz.mp4
 reklam/remotion/cikti/*_props.json
 reklam/remotion/cikti/*_kadr/
 dist-legacy/
+
+# EAS custom job definitions are source files, not compiled output.
+!/.eas/build/
+!/.eas/build/*.yml

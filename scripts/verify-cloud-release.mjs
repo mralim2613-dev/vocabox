@@ -1,11 +1,36 @@
-import {loadEnv} from 'vite';
-const env={...loadEnv('production',process.cwd(),''),...process.env};
-const url=env.VITE_SUPABASE_URL,key=env.VITE_SUPABASE_ANON_KEY;
-if(!url||!key)throw Error('EAS production environment-də VITE_SUPABASE_URL və VITE_SUPABASE_ANON_KEY təyin edilməlidir.');
-if(!url.startsWith('https://'))throw Error('Production bulud ünvanı HTTPS olmalıdır.');
-let role;try{role=JSON.parse(Buffer.from(key.split('.')[1],'base64url')).role}catch{}
-if(key.startsWith('sb_secret_')||role==='service_role')throw Error('Server məxfi açarı frontend build-də istifadə edilə bilməz. Publishable/anon açarı seçin.');
-const response=await fetch(new URL('/rest/v1/rpc/vocabox_session',url),{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({session_token:'vocabox-release-check-invalid-token'}),signal:AbortSignal.timeout(15000)});
-const result=await response.json();
-if(result.code!=='28000')throw Error(`Təhlükəsiz bulud RPC yoxlaması keçmədi (${result.code||response.status}). secure_cloud.sql miqrasiyasını və API konfiqurasiyasını yoxlayın.`);
-console.log('Production cloud RPC exists and rejects an invalid session. A real account end-to-end test is still required.');
+// Production-only readiness probe. No registration, delete, login or user data.
+import {readFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import {origin,indexPath,validateCatalog} from '../src/mobile/catalog-data.mjs';
+
+const project='https://mhegdrwpqtemmsxemyql.supabase.co';
+const check=(ok,name)=>{if(!ok)throw Error('Mobile service check failed: '+name)};
+export async function verifyServices(auth,request=fetch){
+  const key=auth.match(/dn="https:\/\/mhegdrwpqtemmsxemyql\.supabase\.co",fn="(sb_publishable_[\w-]+)"/)?.[1];
+  check(key,'packaged public Auth configuration');
+  const probe=async(url,options={})=>{
+    const result=await request(url,{...options,signal:AbortSignal.timeout(12000),redirect:'error'});
+    check(result.ok,url+' HTTP '+result.status);
+    return result;
+  };
+  const settings=await probe(project+'/auth/v1/settings',{headers:{apikey:key}});
+  check((await settings.json()).external?.email===true,'Supabase password provider');
+  for(const client of ['https://localhost','capacitor://localhost']){
+    for(const action of ['register','delete-account']){
+      const headers=action==='register'?['content-type']:['content-type','authorization'];
+      const result=await probe(origin+'api/'+action,{method:'OPTIONS',headers:{
+        Origin:client,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':headers.join(', ')
+      }});
+      const allowed=name=>(result.headers.get('access-control-allow-'+name)||'').toLowerCase().split(',').map(x=>x.trim());
+      check(allowed('origin').includes(client)&&allowed('methods').includes('post')&&
+        headers.every(field=>allowed('headers').includes(field)),action+' CORS '+client);
+    }
+    const index=await probe(origin+indexPath,{headers:{Origin:client}});
+    check(['*',client].includes(index.headers.get('access-control-allow-origin')),'catalog CORS '+client);
+    validateCatalog(await index.json());
+  }
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  await verifyServices(await readFile('dist/assets/vocabox-account.js','utf8'));
+  console.log('Public Auth settings, mobile API preflights and catalog available. Account flows still need staging tests.');
+}

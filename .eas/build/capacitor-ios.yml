@@ -1,0 +1,29 @@
+build:
+  name: Vocabox ios production
+  steps:
+    - eas/checkout
+    - eas/install_node_modules
+    - run:
+        name: Prepare and check Capacitor resources
+        command: npm run release:prepare
+    - run:
+        name: Check mobile service readiness
+        command: npm run verify:cloud
+    - run:
+        name: Verify CocoaPods workspace
+        command: |
+          test -f ios/App/App.xcworkspace/contents.xcworkspacedata
+          test -f ios/App/Pods/Manifest.lock
+    - eas/configure_ios_credentials
+    - eas/generate_gymfile_from_template:
+        inputs:
+          scheme: App
+          build_configuration: Release
+          credentials: ${ eas.job.secrets.buildCredentials }
+    - run:
+        name: Select the Capacitor workspace for Fastlane
+        command: |
+          echo 'workspace("App/App.xcworkspace")' >> ios/Gymfile
+          grep -q "export_options" ios/Gymfile
+    - eas/run_fastlane
+    - eas/find_and_upload_build_artifacts

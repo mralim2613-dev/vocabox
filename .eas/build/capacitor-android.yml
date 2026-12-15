@@ -1,0 +1,19 @@
+build:
+  name: Vocabox android production
+  steps:
+    - eas/checkout
+    - eas/install_node_modules
+    - run:
+        name: Prepare and check Capacitor resources
+        command: npm run release:prepare
+    - run:
+        name: Check mobile service readiness
+        command: npm run verify:cloud
+    - run:
+        name: Prepare Java 21 for Capacitor
+        command: bash scripts/eas-android-jdk.sh
+    - eas/inject_android_credentials
+    - eas/run_gradle:
+        inputs:
+          command: ":app:bundleRelease"
+    - eas/find_and_upload_build_artifacts

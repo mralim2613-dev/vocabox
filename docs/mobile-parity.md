@@ -28,7 +28,7 @@ Deploy the registration endpoint change with separate production approval. It ac
 only the existing website and the two configured Capacitor origins. Check preflight
 and a test registration on each device. Never ship a Supabase server secret.
 Existing accounts sign in through Supabase Auth and use vocabox_account_state.
-The legacy verify:cloud command checks the old numbered RPC, not the new login.
+After building, verify:cloud checks public Auth settings, API preflights and the catalog. Test actual account operations separately on staging.
 Practice settings now travel inside the existing snapshot. No schema migration is needed.
 Mobile builds now store snapshots and revision markers in SQLite. The shared web
 release still uses browser storage. See [SQLite checks](mobile-sqlite.md).

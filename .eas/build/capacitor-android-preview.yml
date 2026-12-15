@@ -1,0 +1,15 @@
+build:
+  name: Vocabox android preview
+  steps:
+    - eas/checkout
+    - eas/install_node_modules
+    - run:
+        name: Prepare and check Capacitor resources
+        command: npm run release:prepare
+    - run:
+        name: Prepare Java 21 for Capacitor
+        command: bash scripts/eas-android-jdk.sh
+    - eas/run_gradle:
+        inputs:
+          command: ":app:assembleDebug"
+    - eas/find_and_upload_build_artifacts

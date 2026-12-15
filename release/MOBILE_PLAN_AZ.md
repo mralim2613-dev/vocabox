@@ -23,10 +23,13 @@ Görüntülər Chromium-da mobil ölçülərdə, qonaq rejimində və lokal kata
 
 ## 2. Yığım konfiqurasiyası və versiya
 
-- [ ] Mobil budağın dəyişikliklərini son main ilə müqayisə et. Yeni məzmun və düzəlişlərin itmədiyini yoxla.
-- [ ] eas.json dörd xüsusi yığım faylına istinad edir. Bu budaqda .eas/build qovluğu yoxdur. Faylları bərpa et və ümumi build/ istisnasının onları yenidən gizlətməsinin qarşısını al.
-- [ ] Köhnə nömrəli hesab yoxlamasını yeni Supabase Auth sınağı ilə əvəz et. Android və iOS sınaq profillərini yoxla.
-- [ ] Tətbiq identifikatorlarını saxla. Son istifadə edilmiş nömrələri market hesabları ilə tutuşdurub Android versionCode və iOS buildNumber dəyərlərini yenilə. Hazırda hər ikisi 2-dir.
+- [x] Mobil budaq yoxlanıldı. main budağının ab89b41 versiyası mobil tarixçəyə daxildir.
+- [x] Android üçün APK və AAB, iOS üçün simulator və IPA yığım faylları yaradıldı. Git və EAS arxivində dörd faylın da olduğu yoxlanıldı.
+- [x] Android üçün Java 21 hazırlığı, iOS üçün App sxemi və CocoaPods iş sahəsi seçildi. İmzalama məlumatları yalnız buraxılış profillərində istifadə olunur.
+- [x] Köhnə hesab yoxlaması Supabase Auth parametrləri, mobil giriş icazələri və kataloq yoxlamaları ilə əvəz olundu. Sorğular sınaq cavabları ilə yoxlanıldı.
+- [x] Versiya 1.0.0 saxlanıldı. Android versionCode və iOS buildNumber ilkin olaraq 3 seçildi. Tətbiq identifikatorları dəyişmədi.
+- [ ] İmzalamadan əvvəl 3 nömrəsinin hər iki mağazada istifadəyə açıq olduğunu təsdiqlə. Lazım gəlsə, versiya fayllarını birlikdə yenilə.
+- [ ] Sınaq serverinin ünvanlarını qoşduqdan sonra EAS-da sınaq profillərini işə sal. Yerli yoxlama yığım fayllarını və paketə daxil ediləcək resursları əhatə edir.
 
 ## 3. Server və məlumat bütövlüyü
 

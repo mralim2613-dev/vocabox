@@ -12,8 +12,21 @@ assert.match(variables,/targetSdkVersion\s*=\s*36\b/);
 assert.match(variables,/compileSdkVersion\s*=\s*36\b/);
 assert.match(await read('android/build.gradle'),/gradle:8\.13\./);
 assert.match(await read('android/gradle/wrapper/gradle-wrapper.properties'),/gradle-8\.14\.3-/);
-assert.match(await read('android/app/build.gradle'),/versionName\s*=\s*"1\.0\.0"/);
+const android=await read('android/app/build.gradle');
 const project=await read('ios/App/App.xcodeproj/project.pbxproj');
+const {version,android:play,ios:apple}=expo.expo;
+assert.equal(version,pkg.version);
+assert.equal(android.match(/versionName\s*=\s*"([^"]+)"/)?.[1],version);
+assert.equal(android.match(/applicationId\s*=\s*"([^"]+)"/)?.[1],play.package);
+assert.ok(Number.isSafeInteger(play.versionCode)&&play.versionCode>0);
+assert.equal(Number(android.match(/versionCode\s*=\s*(\d+)/)?.[1]),play.versionCode);
+assert.match(apple.buildNumber,/^[1-9]\d*$/);
+for(const [field,value] of [['CURRENT_PROJECT_VERSION',apple.buildNumber],['MARKETING_VERSION',version]]){
+ const values=[...project.matchAll(new RegExp(field+' = ([^;]+);','g'))].map(m=>m[1]);
+ assert.ok(values.length>=2&&values.every(n=>n===value),field+' mismatch');
+}
+const plist=await read('ios/App/App/Info.plist');
+assert.ok(plist.includes('$(CURRENT_PROJECT_VERSION)')&&plist.includes('$(MARKETING_VERSION)'));
 // Android and iOS identifiers may differ: the original generic iOS ID was
 // unavailable to the owner's Apple team. Check every native configuration.
 const iosIds=[...project.matchAll(/PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/g)].map(match=>match[1]);
@@ -60,4 +73,4 @@ if(process.argv.includes('--assets')) {
  }
  console.log('Verified '+files.length+' shared client files per native platform.');
 }
-console.log(`Native configuration OK: Android ${config.appId}, iOS ${expo.expo.ios.bundleIdentifier}, version ${pkg.version}, Android API 36, iOS 15.4+, Capacitor 8.6.0.`);
+console.log(`Native configuration OK: Android ${config.appId}, iOS ${expo.expo.ios.bundleIdentifier}, version ${pkg.version} (Android ${play.versionCode}, iOS ${apple.buildNumber}), Android API 36, iOS 15.4+, Capacitor 8.6.0.`);

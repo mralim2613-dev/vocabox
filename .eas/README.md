@@ -1,17 +1,41 @@
-# Vocabox EAS builds
+# Vocabox Capacitor builds
 
-This is a Capacitor application. Custom EAS jobs build the existing native projects; no React Native migration is required.
+The four custom jobs in .eas/build use the checked-in native projects. Run
+`npm ci` followed by `npm run release:prepare` from the repository root.
+This checks the deck manifest, generates artwork, runs the tests, refreshes
+Capacitor resources and compares native version data and asset hashes. It does
+not request signing credentials or start an EAS job.
 
-The jobs run tests, rebuild the web application, generate assets, and synchronize native projects on EAS. `.env` files are excluded from uploads. Configure `VITE_SUPABASE_URL` and the public `VITE_SUPABASE_ANON_KEY` in the matching EAS environment (preview or production). Never upload a service-role key. Production jobs verify the live secure RPC before building.
+| Platform | Profile | Output | Signing |
+| --- | --- | --- | --- |
+| Android | preview | Debug APK | Debug only |
+| Android | production | Release AAB | EAS upload key |
+| iOS | simulator | Release simulator App.app | Unsigned |
+| iOS | production | Release IPA | Apple distribution credentials via EAS |
 
-In PowerShell, set `$env:EAS_NO_VCS='1'` while this folder has no Git repository. Use the pinned local CLI: `.\node_modules\.bin\eas.cmd build --platform android --profile production` or the corresponding `--platform ios` command. Test profiles are Android `preview` (debug APK) and iOS `simulator` (unsigned simulator application, not an IPA).
+The Android jobs prepare Java 21 for the Gradle daemon in the temporary worker.
+If the worker lacks JDK 21, the helper downloads the pinned Temurin distribution
+and validates its SHA-256 before extraction. Keep the toolchain pin current.
+Use the shared App scheme. The iOS jobs require CocoaPods, Xcode and the actual
+ios/App/App.xcworkspace. Keep the ios/example.xcodeproj scheme mirror in sync
+for CLI discovery. Only production passes credentials to the Gymfile generator.
 
-The production Android profile produces a signed AAB. The iOS profile needs Apple Developer distribution credentials in EAS before it can produce a signed IPA.
+The app uses local versioning. Confirm Android versionCode and iOS buildNumber
+against Google Play Console and App Store Connect before signing. Keep app.json,
+android/app/build.gradle and both Xcode configurations aligned. Android uses
+com.vocabox.app and iOS uses com.zehniapp.vocabox. Keep these IDs distinct.
 
-EAS CLI currently discovers shared schemes only at `ios/*.xcodeproj/xcshareddata/xcschemes/`, while Capacitor places its project at `ios/App/App.xcodeproj`. `ios/example.xcodeproj` contains only a shared scheme discovery mirror. Expo excludes example project directories when resolving the real Xcode project, so the native target remains `ios/App/App.xcodeproj`. Keep both copies of `App.xcscheme` identical.
+Production also runs `npm run verify:cloud` after the web bundle is prepared.
+It reads the public Auth settings, checks the registration and deletion API
+preflights from both mobile origins and validates the public discovery index.
+A missing endpoint blocks production. Account lifecycle and data isolation
+still need staging tests. Never include a Supabase server secret in mobile builds.
 
-Project: https://expo.dev/accounts/zehniboop/projects/vocabox
+The preview profiles currently inherit the packaged app's service URLs.
+Configure and verify staging destinations before exercising account operations
+on a test device. The preview environment label alone does not redirect requests.
 
-Platform identifiers differ intentionally: Android remains `com.vocabox.app`; iOS uses `com.zehniapp.vocabox` in `app.json` and both Xcode build configurations because Apple would not register the original generic ID for the owner's team. Capacitor's shared default appId remains the Android ID. `verify:native` checks iOS against the actual Xcode project.
-
-The production Gymfile template explicitly receives `eas.job.secrets.buildCredentials`; without that input Expo generates a simulator template. It also specifies the real `App/App.xcworkspace` relative to the `ios` working directory, so Fastlane does not auto-select the scheme discovery mirror.
+When ready, use the pinned local EAS CLI with the project account at
+https://expo.dev/accounts/zehniboop/projects/vocabox. A simulator output cannot
+be installed on a physical iPhone. Device testing needs an appropriate development
+or internal distribution profile. There is no automatic store submission.

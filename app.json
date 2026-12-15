@@ -5,11 +5,11 @@
     "version": "1.0.0",
     "ios": {
       "bundleIdentifier": "com.zehniapp.vocabox",
-      "buildNumber": "2"
+      "buildNumber": "3"
     },
     "android": {
       "package": "com.vocabox.app",
-      "versionCode": 2
+      "versionCode": 3
     },
     "extra": {
       "eas": {

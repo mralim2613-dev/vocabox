@@ -16,3 +16,14 @@ qa/
 *.keystore
 credentials.json
 release/private/
+dist/
+ios/build/
+ios/App/App/public/
+android/app/src/main/assets/public/
+*.p12
+*.p8
+*.mobileprovision
+*.pem
+*.ipa
+*.apk
+*.aab
