@@ -68,6 +68,9 @@ with sync_playwright() as p:
         db=install_bridge(page,"ios" if i else "android")
         page.goto('http://127.0.0.1:'+str(server.server_port))
         expect(page.locator('#vocaboxAccount')).to_be_visible()
+        page.locator('#vocaboxAccount [data-guest]').get_by_text('Məxfilik siyasəti').tap(timeout=4000)
+        expect(page.locator('#privacyDialog')).to_be_visible()
+        page.locator('#privacyDialog [data-close]').first.tap()
         if not i: page.click('[data-register]')
         page.fill('#accountIdentity','trial_user')
         page.fill('#accountPassword','local-fake-password')
@@ -92,6 +95,15 @@ with sync_playwright() as p:
                 page.tap('.header-actions [data-tab=saved]')
             else:
                 page.tap('#appNav [data-tab="'+name+'"]')
+        menu('settings')
+        for kind, expected in [('Privacy','SQLite'), ('Terms','Məzmundan istifadə')]:
+            page.tap('#open'+kind+'Btn',timeout=4000)
+            dialog=page.locator('#'+kind.lower()+'Dialog')
+            expect(dialog).to_be_visible()
+            expect(dialog).to_contain_text(expected)
+            dialog.locator('[data-close]').last.tap(timeout=4000)
+            expect(dialog).to_be_hidden()
+        menu('study')
         if not i:
             page.tap('#quickAdd')
             page.evaluate('window.pressAndroidBack()')

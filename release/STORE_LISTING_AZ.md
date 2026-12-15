@@ -1,46 +1,29 @@
-# Mağaza mətni — layihə
+# Vocabox
 
-Status: yayım üçün hələ təsdiqlənməyib. Ödəniş modeli, məzmun hüquqları, açıq səhifələrin yayımı və real cihaz nəticələri tamamlanmalıdır. Təsdiqlənmiş əlaqə: musabayramov@zehniapp.com.
+Təhsil · Azərbaycan dilində mağaza mətni · 1.0.0 (3) üçün layihə
 
-## Ad
+## App Store altbaşlığı
 
-Vocabox
+Sözləri vaxtında təkrarla
 
-## Google Play qısa təsvir
+## Google Play qısa təsviri
 
-Söz kartları və Leitner qutuları ilə xarici dil lüğətini möhkəmləndir.
-
-## App Store altbaşlıq
-
-Sözləri yadda saxla
+Söz kartları yarat, məşq vaxtını seç və öyrəndiklərini oflayn təkrarla.
 
 ## Ətraflı təsvir
 
-Vocabox söz və ifadələri kartlarla təkrar etməyə kömək edir. Hazır İngilis, Rus, Alman və İspan dili dəstlərindən istifadə et və ya öz sözlərini əlavə et.
+Filmdə eşitdiyin bir ifadəni sabah da xatırlamaq istəyirsən? Onu Vocabox-da nümunə cümlə ilə karta yaz. Məşq zamanı cavabı yoxla və sözü nə qədər yaxşı xatırladığını qeyd et.
 
-Fləşkartda cavabı açıb özünü qiymətləndir, yazılı məşqdə qarşılığı xatırla və ya variantlar arasından seçim et. Leitner qutuları hansı sözləri daha yaxşı bildiyini və hansıları yenidən öyrənməli olduğunu göstərir.
+Leitner qutuları ilə çətin sözlərə daha tez qayıt. Qutuların sayını və təkrar aralıqlarını özün seç. Ana səhifədə bu gün neçə kartın məşqə hazır olduğunu gör.
 
-- Söz və tərcümə üzrə axtarış
-- Uyğun dəstlərdə A1–C2 səviyyə filtri
-- Şəxsi dəst və kartların yaradılması
-- JSON və CSV/TSV idxalı
-- Məşq statistikası və yaddaş qutuları
-- Ehtiyat nüsxə və bərpa
-- Cihazda saxlanan lüğətlə oflayn məşq
+- İngilis, rus, alman və ispan dillərində sözlərlə məşq et.
+- Kartlarını qovluqlara ayır və lazım olduqda başqa dəstə köçür.
+- Cihazdakı kartları internet olmadan təkrarla.
+- Hesabına daxil olub irəliləyişini cihazlar arasında sinxronlaşdır.
+- İstəsən, gündəlik xatırlatmanı aktivləşdir.
 
-Bulud hesabı olan istifadəçilər dəstlərini, kartlarını və irəliləyişlərini cihazlar arasında sinxronlaşdıra bilərlər. Hesaba giriş istifadəçi nömrəsi və məxfi giriş açarı ilə edilir.
+Hesab yaratmaq, sinxronizasiya və yeni dəstləri endirmək üçün internet lazımdır.
 
-Rus dəstində söz sırası CEFR səviyyəsi deyil. Nümunə cümlələr bütün kartlarda yoxdur. Fransız və İtalyan dilləri üçün hazır dəst təqdim edilmir; həmin dillərdə şəxsi dəst yaradıla bilər.
+## Dərclə bağlı daxili qeydlər
 
-## Yayım zamanı doldurulacaq sahələr
-
-- Tətbiq sahibinin hüquqi adı və əlaqə məlumatı
-- İşlək ictimai məxfilik siyasəti URL-i
-- İşlək dəstək URL-i və təsdiqlənmiş e-poçt
-- Hesab silmə sorğusu üçün ictimai URL
-- Reytinq suallarının faktiki cavabları
-- Dəstəklənən dillər və yayım ölkələri
-- Hesabın ödəniş şərtləri və refund qaydası
-- Real native build-dən telefon və iPad ekran görüntüləri
-
-Mağaza mətni faktiki ödəniş modelini gizlətmək üçün istifadə edilməməlidir. Girişin xaricdə ödənişlə verilməsi reviewer qeydlərində açıq izah edilməli, platformaya uyğunluğu əvvəlcə təsdiqlənməlidir.
+Əlaqə üçün musabayramov@zehniapp.com istifadə edilir. Hüquqi ad, dillərin mağazalarda mövcudluğu, yayım ölkələri, qiymət, yaş anketi, hazır dəst hüquqları, ictimai keçidlər və son cihaz görüntüləri təsdiq gözləyir. Təsdiqlənmiş funksiyalara uyğunlaşdır. Bu bölməni mağazaya köçürmə.

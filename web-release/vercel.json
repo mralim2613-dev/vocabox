@@ -12,6 +12,7 @@
       "feature/mobile-account-settings": false,
       "feature/mobile-release-visuals": false,
       "feature/mobile-build-profiles": false,
+      "feature/mobile-store-readiness": false,
       "feature/mobile-service-tests": false
     }
   },

@@ -1,27 +1,16 @@
-# App review notes — draft, do not submit yet
+# Vocabox review notes
 
-App: Vocabox
-Android application ID: com.vocabox.app
-iOS bundle ID: com.zehniapp.vocabox (the original generic ID was unavailable to the owner's Apple team)
+Draft for 1.0.0 (3) · Android com.vocabox.app · iOS com.zehniapp.vocabox
 
-Support email confirmed by the owner: musabayramov@zehniapp.com.
-Version: 1.0.0, build 2
+Vocabox is an Azerbaijani-language vocabulary trainer. It uses flashcards and spaced repetition. It does not stream films or music.
 
-Vocabox is a vocabulary study application with flashcards, typed recall, multiple-choice exercises, and Leitner-style memory boxes. Basic offline study and local backup/import are available without signing in.
+1. Open the account dialog. Use the dedicated username and password supplied in the review console. The links “Məxfilik siyasəti” and “İstifadə şərtləri” are available before sign-in.
+2. Open “Əlavə et” to add a card. Choose a deck on “Ana səhifə”, start a practice session and rate an answer. “Dəstlərim” lists decks. “Kəşf et” opens the online catalog.
+3. After loading a deck, disconnect, practise a saved card, reconnect and allow sync to finish. Notifications are optional.
+4. For a separate disposable account, choose “Profil” → “Ayarlar və sinxronizasiya” → “Hesabı və məlumatları sil”. Type SİL and tap “Birdəfəlik sil”. This requires a connection and is irreversible. Please keep the shared review account available.
 
-The optional account synchronizes custom decks, cards, and progress. Accounts are provisioned by the operator. The owner's intended business model is external card-to-card payment followed by issuance of a user number and password/access key. There is no in-app purchase implementation in this version. Eligibility of this business model must be established for each store and territory before submission; these notes do not claim an exception or approval.
+Support is available at musabayramov@zehniapp.com.
 
-## Full-access review account
+## Internal checks before submission
 
-Not yet provisioned. After the secure database migration, create a separate review account, verify login/sync/deletion on a real build, and enter its credentials directly into the store's review-information fields. Do not commit credentials to this repository.
-
-## Test flow
-
-1. Select English and start a 10-card practice session.
-2. Reveal and grade answers, then view the result.
-3. Open Settings, sign in with the review account, and synchronize.
-4. Create a custom deck and card, then verify recovery on a second device.
-5. Export a backup through the native share sheet, then restore the file.
-6. In Settings, account deletion removes the cloud account and its data. Use a disposable review/test account when testing deletion.
-
-The backend migration is not yet applied to the configured hosted project. Do not submit the build with account features until the backend is live and a valid review account is available.
+Create isolated reviewer accounts with full access and sample cards. Verify login and deletion on the submitted service. Supply credentials only in the stores’ private review fields. Confirm the actual payment and entitlement model and describe it here before submission. No purchase SDK was detected in the staged client. Confirm the final catalog, rights evidence and public support links. Omit these instructions from the submission.

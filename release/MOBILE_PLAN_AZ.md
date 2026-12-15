@@ -41,9 +41,10 @@ Görüntülər Chromium-da mobil ölçülərdə, qonaq rejimində və lokal kata
 
 ## 4. Mağaza məlumatları və məxfilik
 
-- [ ] Faktiki məlumat axınını, icazələri və SDK-ları yoxla. App Privacy və Data safety cavablarını yenilə.
-- [ ] Dəstək, məxfilik, hesab silmə və istifadə şərtləri səhifələrini yeni hesaba uyğunlaşdır. İctimai keçidləri ayrıca yoxla.
-- [ ] Ödəniş modelini, dəstlər və afişalar üçün istifadə hüquqlarını, yaş reytinqini və yoxlayıcı üçün giriş təlimatını dəqiqləşdir. Giriş məlumatlarını repozitoriyaya yazma.
+- [x] [Məlumat xəritəsi və ilkin mağaza cavabları](DATA_DISCLOSURES_AZ.md), iOS məxfilik manifesti, [mağaza mətni](STORE_LISTING_AZ.md) və [yoxlayıcı qeydləri](REVIEW_NOTES.md) yeniləndi.
+- [x] Dörd [dəstək səhifəsi](support-site/DEPLOYMENT.md) hazırlandı. Mövcud keçidlər yoxlanıldı. Mobil giriş və ayarlarda məxfilik pəncərəsi sınaqdan keçirildi.
+- [x] [Kataloq hesabatı](CATALOG_REVIEW_AZ.md) və [qərar siyahısı](STORE_DECISIONS_AZ.md) hazırlandı.
+- [ ] Sahibin hüquqi adını, saxlanma müddətlərini, ödəniş modelini, məzmun hüquqlarını, yaş anketini və yoxlayıcı hesablarını təsdiqlə. İctimai səhifələri razılıqla yayımla və yenidən yoxla.
 
 ## 5. Cihaz sınaqları
 

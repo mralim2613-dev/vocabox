@@ -20,15 +20,12 @@ function replaceOnce(text,fragment,replacement){
 }
 await rm(target,{recursive:true,force:true});
 await mkdir(target);
-for(const name of ['assets','catalog','icons','favicon.svg','index.html','privacy.html','terms.html','support.html','delete-account.html']){
+for(const name of ['assets','catalog','icons','favicon.svg','index.html']){
   await cp(join(source,name),join(target,name),{recursive:true,
     filter:path=>!(path.startsWith(join(source,'catalog','films'))&&path.endsWith('.json'))});
 }
 await rm(join(target,'assets/install-vocabox.js'));
-const updatePrivacy=text=>replaceOnce(text,'Lokal məlumat brauzer/WebView yaddaşında saxlanır.',
-  'Kartlar, məşq nəticələri və seçimlər cihazdakı SQLite bazasında saxlanır. Giriş sessiyası və bəzi interfeys seçimləri WebView yaddaşında qalır.');
-await write('privacy.html',updatePrivacy(await read('privacy.html')));
-let html=updatePrivacy(await read('index.html'));
+let html=await read("index.html");
 html=replaceOnce(html,'<script defer src="/assets/install-vocabox.js"></script>','');
 html=html.replace(/<link rel="manifest"[^>]+>/g,'');
 // Keep the original DOM nodes for the shared JS, but hide the obsolete numbered login.

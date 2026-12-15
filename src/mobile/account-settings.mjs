@@ -4,6 +4,25 @@ const sessionKey='vocabox-mhegdrwpqtemmsxemyql-session';
 const endpoint='https://vocaboxmd.vercel.app/api/delete-account';
 
 export async function mountAccountSettings(auth,cloud){
+  // The numbered web login used to install these handlers. Mobile skips it.
+  const guest=document.querySelector('#vocaboxAccount [data-guest]');
+  for(const [kind,label] of [['Privacy','Məxfilik siyasəti'],['Terms','İstifadə şərtləri']]){
+    const dialog=document.getElementById(kind.toLowerCase()+'Dialog');
+    const open=()=>{if(!dialog.open)dialog.showModal()};
+    for(const key of ['open'+kind+'Btn','footer'+kind]){
+      const button=document.getElementById(key);
+      if(button)button.onclick=open;
+    }
+    for(const button of dialog.querySelectorAll('[data-close]'))button.onclick=()=>dialog.close();
+    if(guest){
+      const link=document.createElement('button');
+      link.type='button';
+      link.className='quiet small';
+      link.textContent=label;
+      link.onclick=open;
+      guest.append(link);
+    }
+  }
   const id=await cloud.ready;
   if(!id)return;
   const panel=document.createElement('div');
