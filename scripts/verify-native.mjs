@@ -34,7 +34,7 @@ if(process.argv.includes('--assets')) {
  const files=(await fs.readdir('dist',{recursive:true,withFileTypes:true})).filter(f=>f.isFile());
  assert.ok(files.some(f=>f.name==='vocabox-account.js'));
  assert.ok(files.some(f=>f.name==='guide.js'));
- for(const name of ['navigation.js','navigation.css']){
+ for(const name of ['navigation.js','navigation.css','reminders.mjs']){
    assert.equal(await read('dist/assets/'+name),await read('src/mobile/'+name));
  }
  assert.match(await read('ios/App/Podfile'),/CapacitorApp'/);
@@ -44,6 +44,9 @@ if(process.argv.includes('--assets')) {
  assert.match(await read('android/app/capacitor.build.gradle'),/capacitor-community-sqlite/);
  assert.equal(await read('dist/assets/mobile-cloud.mjs'),await read('src/mobile/mobile-cloud.mjs'));
  assert.ok(files.some(f=>f.name==='merge-study.mjs'));
+ assert.match(await read('ios/App/Podfile'),/CapacitorLocalNotifications/);
+ assert.match(await read('android/app/capacitor.build.gradle'),/capacitor-local-notifications/);
+ assert.match(await read('android/app/src/main/AndroidManifest.xml'),/SCHEDULE_EXACT_ALARM" tools:node="remove"/);
  assert.ok(files.some(f=>f.name==='remote-decks.mjs'));
  for(const dir of ['dist','android/app/src/main/assets/public','ios/App/App/public']){
    assert.ok(!(await fs.readdir(join(dir,'catalog/films'),{recursive:true})).some(name=>name.endsWith('.json')),dir+': full deck in app');

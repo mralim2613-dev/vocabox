@@ -7,7 +7,8 @@
       "feature/mobile-sqlite": false,
       "feature/mobile-offline-sync": false,
       "feature/mobile-navigation": false,
-      "feature/mobile-deck-downloads": false
+      "feature/mobile-deck-downloads": false,
+      "feature/mobile-reminders": false
     }
   },
   "headers": [

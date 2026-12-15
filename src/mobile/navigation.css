@@ -166,3 +166,9 @@ body #appNav button:focus-visible{outline-offset:-3px}
 #discoverGrid .discover-actions{flex-wrap:wrap}
 #discoverGrid .discover-actions .done{padding-inline:9px}
 #discoverGrid .discover-actions button{min-height:44px}
+
+.reminders{display:grid;gap:12px;margin-bottom:16px}
+.reminders :is(h2,p){margin:0}
+.reminders input[type=time]{width:8rem;min-height:44px;text-align:center;flex-shrink:0}
+.reminders button{min-height:44px}
+.reminders button[hidden]{display:none}

@@ -61,7 +61,7 @@ code=replaceOnce(code,hooks[0],'ct=()=>null,Il=()=>null');
 code=replaceOnce(code,'"serviceWorker"in navigator&&!window.Capacitor?.isNativePlatform?.()','false');
 assert.ok(code.includes('window.vocaboxAccountStorage'));
 ({auth,code}=await attachSQLite({read,write,replaceOnce,auth,code,source:name=>readFile(join(root,name),'utf8')}));
-for(const name of ['navigation.js','navigation.css']){
+for(const name of ['navigation.js','navigation.css','reminders.mjs']){
   await cp(join(root,'src/mobile',name),join(target,'assets',name));
 }
 const guidePath='assets/guide.js';
@@ -78,7 +78,7 @@ guide=guide.replace('Menyudakı “Dəstləri kəşf et” bölməsində film v�
 await write(guidePath,guide);
 await write(account,auth);
 code=await attachCatalog({root,target,read,write,code,replaceOnce});
-await write(main,code);
+await write(main,'import {mountReminders} from "./reminders.mjs";\n'+code+'\nmountReminders(mt);\n');
 
 // Native Filesystem/Share chunks still reference the filename from before the
 // web release was hashed. Resolve those imports to the real, single entry.
