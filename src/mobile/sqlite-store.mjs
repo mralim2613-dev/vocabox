@@ -90,7 +90,7 @@ export async function createStore(plugin,storage,userId,onFailure=()=>{},onBusy=
     if (raw!==null && raw===current.get(name)) storage.removeItem(name);
   }
   const durable=new Map(current);
-  let queue=new Map(), task, failure;
+  let queue=new Map(), task, failure, closed=false;
   async function drain() {
     while (queue.size) {
       const changes=queue;
@@ -100,6 +100,7 @@ export async function createStore(plugin,storage,userId,onFailure=()=>{},onBusy=
     }
   }
   function change(name,value) {
+    if (closed) throw Error("Hesab silinib.");
     if (failure) throw failure;
     if (name===key+'.probe') return;
     if (!current.has(name)) throw Error('Naməlum yaddaş açarı.');
@@ -126,6 +127,18 @@ export async function createStore(plugin,storage,userId,onFailure=()=>{},onBusy=
     setItem:(name,value)=>change(name,String(value)),
     removeItem:name=>change(name,null),
     flush,
+    async eraseAccount(id){
+      if(!id||userId!==id)throw Error('Hesab uyğun deyil.');
+      closed=true;
+      while(task)await task;
+      const keys=[...names.filter(n=>n!=='vocabox.catalog.v1'),key+'.migration'];
+      await plugin.executeSet({transaction:true,...config,set:keys.map(name=>({
+        statement:'DELETE FROM app_chunks WHERE name=?',values:[name]
+      }))});
+      for(const name of keys){
+        current.delete(name);durable.delete(name);storage.removeItem(name);
+      }
+    },
     async reset(){
       await flush();
       const result=await plugin.run({...config,statement:'DELETE FROM app_chunks',values:[],transaction:true});

@@ -33,6 +33,12 @@ def backend(route):
     elif path=='https://vocaboxmd.vercel.app/api/register':
         assert req.post_data_json['username']=='trial_user'
         data={'ok':True}
+    elif path.endswith('/api/delete-account'):
+        assert req.headers['authorization']=='Bearer local-test'
+        assert req.post_data_json=={'confirm':'DELETE_SELF'}
+        if requests.count(path)%2:
+            return route.fulfill(status=503,json={'ok':False},headers=headers)
+        data={'ok':True,'id':user}
     elif path.endswith('/vocabox_account_state'):
         if req.method=='GET':
             data=snapshots[-1:]
@@ -186,6 +192,29 @@ with sync_playwright() as p:
             assert not db.execute('SELECT 1 FROM app_chunks WHERE name=?',('vocabox.cloud-revision.'+user+'.pending',)).fetchone()
             print('offline change, restart, concurrent remote edit and automatic reconnect OK')
         print(folder,'SQLite offline reopen and legacy migration OK')
+        # The first platform ends with the REST fixture offline. Keep this
+        # independent deletion scenario from mutating the sync fixture.
+        page.context.route('**/rest/v1/**', lambda r: r.fulfill(
+            json=snapshots[-1:] if '/vocabox_account_state' in r.request.url else
+            [{'guide':'v1.'+name} for name in ('home','study','menu','session','card','discover','intro','start','library')],
+            headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}))
+        page.reload()
+        expect(page.locator("#deck")).to_have_value("film-another-love")
+        menu('settings')
+        page.tap('#removeMyAccount')
+        expect(page.locator('#confirmRemoval .danger')).to_be_disabled()
+        page.tap('#confirmRemoval button[type=button]')
+        page.tap('#removeMyAccount')
+        page.fill('#removalInput','SİL')
+        page.tap('#confirmRemoval .danger')
+        expect(page.locator('#confirmRemoval [role=alert]')).to_contain_text('təsdiqlənmədi')
+        assert db.execute('SELECT 1 FROM app_chunks WHERE name=?',('vocabox.sales.v1.auth.'+user,)).fetchone()
+        with page.expect_navigation():
+            page.tap('#confirmRemoval .danger')
+        expect(page.locator('#vocaboxAccount')).to_be_visible()
+        assert not db.execute("SELECT 1 FROM app_chunks WHERE instr(name,?)>0",(user,)).fetchone()
+        assert not page.evaluate("localStorage.getItem('vocabox-mhegdrwpqtemmsxemyql-session')")
+        print('Cancellation, server failure, profile-only deletion and logout OK')
         page.close()
         db.close()
         server.shutdown()

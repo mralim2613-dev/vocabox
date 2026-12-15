@@ -113,3 +113,28 @@ test('legacy guest import, rapid updates and delayed commit preserve newest valu
   await store.flush();
   assert.equal((await open()).getItem(key),'{"items":[3]}');
 });
+
+test('erase only the confirmed owner including migration backup and sync metadata',async t=>{
+  const catalog='vocabox.catalog.v1';
+  const rev='vocabox.cloud-revision.alice';
+  const {open,db,data,plugin}=fixture(t,{[key]:sample,[bob]:sample,[alice]:sample,[catalog]:'catalog'});
+  await open(null);
+  await open('bob');
+  const profile=await open('alice');
+  await assert.rejects(profile.eraseAccount('bob'));
+  profile.setItem(rev+'.flight','pending');
+  profile.setItem(rev+'.recovery','backup');
+  await profile.flush();
+  data.set(alice,'old legacy copy');
+  plugin.failAt=1;
+  await assert.rejects(profile.eraseAccount('alice'),/disk full/);
+  assert.equal(profile.getItem(alice),sample);
+  delete plugin.failAt;
+  await profile.eraseAccount('alice');
+  assert.throws(()=>profile.setItem(alice,sample));
+  assert.equal(db.prepare("SELECT count(*) AS n FROM app_chunks WHERE name LIKE '%alice%'").get().n,0);
+  assert.equal((await open('alice')).getItem(alice),null);
+  assert.equal((await open('bob')).getItem(bob),sample);
+  assert.equal((await open(null)).getItem(key),sample);
+  assert.equal((await open(null)).getItem(catalog),'catalog');
+});

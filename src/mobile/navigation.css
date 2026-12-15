@@ -172,3 +172,8 @@ body #appNav button:focus-visible{outline-offset:-3px}
 .reminders input[type=time]{width:8rem;min-height:44px;text-align:center;flex-shrink:0}
 .reminders button{min-height:44px}
 .reminders button[hidden]{display:none}
+.account-removal{margin-top:16px}
+#confirmRemoval{width:min(92vw,420px);max-height:85vh;overflow:auto}
+#confirmRemoval input{margin-top:8px;width:100%}
+#confirmRemoval [role=alert]{font-size:14px}
+#confirmRemoval button,.account-removal button{min-height:44px}

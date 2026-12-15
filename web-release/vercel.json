@@ -8,7 +8,8 @@
       "feature/mobile-offline-sync": false,
       "feature/mobile-navigation": false,
       "feature/mobile-deck-downloads": false,
-      "feature/mobile-reminders": false
+      "feature/mobile-reminders": false,
+      "feature/mobile-account-settings": false
     }
   },
   "headers": [

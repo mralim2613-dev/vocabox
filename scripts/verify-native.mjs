@@ -34,7 +34,7 @@ if(process.argv.includes('--assets')) {
  const files=(await fs.readdir('dist',{recursive:true,withFileTypes:true})).filter(f=>f.isFile());
  assert.ok(files.some(f=>f.name==='vocabox-account.js'));
  assert.ok(files.some(f=>f.name==='guide.js'));
- for(const name of ['navigation.js','navigation.css','reminders.mjs']){
+ for(const name of ['navigation.js','navigation.css','reminders.mjs','account-settings.mjs']){
    assert.equal(await read('dist/assets/'+name),await read('src/mobile/'+name));
  }
  assert.match(await read('ios/App/Podfile'),/CapacitorApp'/);

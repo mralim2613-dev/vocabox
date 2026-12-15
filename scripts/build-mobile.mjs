@@ -1,3 +1,4 @@
+import {accountPages} from './mobile-account-pages.mjs';
 import {attachCatalog} from './attach-catalog.mjs';
 import {attachSQLite} from './attach-sqlite.mjs';
 // The deployed web app is the canonical client. Package it locally for both WebViews.
@@ -61,7 +62,7 @@ code=replaceOnce(code,hooks[0],'ct=()=>null,Il=()=>null');
 code=replaceOnce(code,'"serviceWorker"in navigator&&!window.Capacitor?.isNativePlatform?.()','false');
 assert.ok(code.includes('window.vocaboxAccountStorage'));
 ({auth,code}=await attachSQLite({read,write,replaceOnce,auth,code,source:name=>readFile(join(root,name),'utf8')}));
-for(const name of ['navigation.js','navigation.css','reminders.mjs']){
+for(const name of ['navigation.js','navigation.css','reminders.mjs','account-settings.mjs']){
   await cp(join(root,'src/mobile',name),join(target,'assets',name));
 }
 const guidePath='assets/guide.js';
@@ -76,7 +77,10 @@ guide=replaceOnce(guide,guide.match(/  menu: .*?,\n/)[0],`  menu: () => [
 guide=guide.replace('Menyudakı “Dəstləri kəşf et” bölməsində film və seriallar da var.','Aşağıdakı “Kəşf et” bölməsində film, serial və mahnılar da var.')
   .replace('Qiymətləndirdiyin kartlar bu gün təkrar göstərilmir.','Təkrar vaxtını qutu qaydaların müəyyən edir.');
 await write(guidePath,guide);
-await write(account,auth);
+await accountPages({read,write,replaceOnce});
+assert.ok(auth.includes('vocabox-mhegdrwpqtemmsxemyql-session'));
+await write(account,'import {mountAccountSettings} from "./account-settings.mjs";\n'+auth+
+  '\nmountAccountSettings(Wt,window.vocaboxAccountStorage);\n');
 code=await attachCatalog({root,target,read,write,code,replaceOnce});
 await write(main,'import {mountReminders} from "./reminders.mjs";\n'+code+'\nmountReminders(mt);\n');
 
