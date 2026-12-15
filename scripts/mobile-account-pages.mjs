@@ -2,24 +2,27 @@
 const email='musabayramov@zehniapp.com';
 const contact='<a href="mailto:'+email+'">'+email+'</a>';
 const removal=`<h2>Tətbiqdən silmək</h2>
-<p>İnternetə qoşulun və silmək istədiyiniz hesaba daxil olun. Profil → Ayarlar və sinxronizasiya → Hesabı və məlumatları sil bölməsində <strong>SİL</strong> yazın və “Birdəfəlik sil” düyməsinə toxunun. Əməliyyat geri qaytarılmır.</p>
+<p>Hesab silmə funksiyası olan mobil versiyada internetə qoşulub hesaba daxil olun. Bu seçim görünmürsə, aşağıdakı e-poçt üsulundan istifadə edin. Profil → Ayarlar və sinxronizasiya → Hesabı və məlumatları sil bölməsində <strong>SİL</strong> yazın və “Birdəfəlik sil” düyməsinə toxunun. Əməliyyat geri qaytarılmır.</p>
 <h2>Tətbiqə giriş olmadan</h2>
 <p><a href="mailto:${email}?subject=${encodeURIComponent('Vocabox hesabının silinməsi')}">Hesabın silinməsi üçün məktub yazın</a> və ya ${contact} ünvanına istifadəçi adınızı və silmə istəyinizi göndərin. Hesabın sizə aid olması yoxlanılacaq. Şifrə və giriş kodu göndərməyin.</p>
 <h2>Nə silinir?</h2>
 <p>Giriş hesabı, buluddakı fərdi dəstlər, kartlar, məşq nəticələri, seçimlər və tətbiq bələdçisinin qeydləri silinir. Tətbiqdən silmə zamanı bu cihazdakı hesab məlumatları da təmizlənir. Təmizləmə xətası olarsa, təkrar cəhd edin.</p>
 <p>Başqa cihazlarda qalan oflayn surətləri, məktubla silmə zamanı cihazda qalan məlumatları və ixrac etdiyiniz faylları ayrıca silin. Texniki jurnallar və provayderlərin ehtiyat nüsxələri onların saxlanma müddəti bitənədək qala bilər.</p>`;
-const privacy=`<p class="note">Vocabox mobil tətbiqində lüğət və məşq məlumatları cihazda saxlanır. Hesaba daxil olduqda məlumatlarınız cihazlar arasında sinxronlaşdırılır.</p>
+const privacy=`<p class="note">Vocabox · 15 dekabr 2026. Veb saytda və mobil tətbiqdə lüğət və məşq məlumatları cihazda saxlanır. Hesaba daxil olduqda məlumatlarınız cihazlar arasında sinxronlaşdırılır.</p>
 <h2>Cihazda saxlanan məlumatlar</h2>
-<p>Kartlar, məşq nəticələri və seçimlər SQLite bazasında, giriş sessiyası və bəzi seçimlər WebView yaddaşında qalır. Hesabdan çıxmaq cihazdakı bütün məlumatları silmir. Ehtiyat nüsxəni yalnız etibar etdiyiniz yerdə saxlayın. Faylı paylaşarkən onu seçdiyiniz xidmət də əldə edir.</p>
+<p>Veb versiyada məlumatlar brauzerin yerli yaddaşında saxlanır. Mobil tətbiqdə kartlar, məşq nəticələri və seçimlər SQLite bazasında, giriş sessiyası və bəzi seçimlər WebView yaddaşında qalır. Hesabdan çıxmaq cihazdakı bütün məlumatları silmir. Ehtiyat nüsxəni yalnız etibar etdiyiniz yerdə saxlayın. Faylı paylaşarkən onu seçdiyiniz xidmət də əldə edir.</p>
 <h2>Hesab və internet bağlantısı</h2>
-<p>Qeydiyyat zamanı istifadəçi adı və şifrə Vercel vasitəsilə Supabase-ə ötürülür. İstifadəçi adından texniki giriş ünvanı yaradılır. Mövcud hesabınıza e-poçtla daxil olursunuzsa, həmin ünvanı Supabase emal edir. Hesab silinərkən Vercel giriş sessiyasını yoxlayır.</p>
+<p>Qeydiyyat zamanı istifadəçi adı və şifrə Vercel vasitəsilə Supabase-ə ötürülür. İstifadəçi adından texniki giriş ünvanı yaradılır. Mövcud hesabınıza e-poçtla daxil olursunuzsa, həmin ünvanı Supabase emal edir. Silinmə funksiyasını dəstəkləyən mobil versiyada hesab silinərkən Vercel giriş sessiyasını yoxlayır.</p>
 <p>Supabase hesab identifikatoru ilə birlikdə dəstləri, kart mətnlərini, məşq tarixçəsini, irəliləyişi, seçimləri və bələdçidə tamamladığınız addımlara dair qeydləri hesab silinənədək və ya müvafiq məlumat dəyişdirilənədək saxlayır. Kartlara məxfi məlumat yazmayın.</p>
 <p>Kataloq sorğuları və dəst yükləmələri də internetdən istifadə edir. Vercel və Supabase xidmətin işləməsi və təhlükəsizliyi üçün IP ünvanı, sorğu vaxtı və xəta məlumatlarını emal edə bilər.</p>
+<h2>Hazır dəstlər və ödəniş</h2>
+<p>“Dəstlərim” bölməsindən hazır dəstlərə keçəndə Vocabox saytı brauzerdə açılır. Saytdan tətbiqə yalnız seçilmiş dəstin kodu göndərilir. Keçidə şifrə və hesab məlumatı əlavə edilmir. Dəsti endirdikdən sonra kartlar cihazda saxlanır və hesaba daxil olmusunuzsa, sinxronlaşdırılır.</p>
+<p>Vocabox hazırda pulsuzdur. Ödəniş və bank kartı məlumatları toplamırıq.</p>
 <h2>İcazələr və əlaqə</h2>
 <p>Gündəlik xatırlatma istəyə bağlıdır və cihazda planlaşdırılır. Onu tətbiqin ayarlarından söndürə bilərsiniz. Tətbiq reklam məqsədilə sizi izləmir. Kamera, mikrofon, kontakt və GPS icazəsi istəmir.</p>
 <p>Məlumatınıza baxmaq, düzəliş istəmək və ya sual vermək üçün ${contact} ünvanına yazın. Məktubunuz və e-poçt ünvanınız sorğunuza cavab vermək üçün istifadə olunur.</p>
 <h2>Hesabın silinməsi</h2>${removal}`;
-const terms=`<p>Vocabox söz və ifadələri kartlarla məşq etmək üçün mobil tətbiqdir. Tətbiqdən istifadə etməklə bu şərtləri qəbul edirsiniz.</p>
+const terms=`<p>Vocabox söz və ifadələri kartlarla məşq etmək üçün mobil tətbiqdir. Hazırda giriş və məşqlər pulsuzdur. Tətbiqdən istifadə etməklə bu şərtləri qəbul edirsiniz.</p>
 <h2>Hesab və məlumatlar</h2>
 <p>Şifrənizi paylaşmayın. Qeydiyyat, sinxronizasiya, yeni dəstlərin yüklənməsi və hesabın silinməsi üçün internet lazımdır. Cihaz dəyişməzdən əvvəl sinxronizasiyanı yoxlayın və vacib kartların ehtiyat nüsxəsini saxlayın.</p>
 <h2>Məzmundan istifadə</h2>

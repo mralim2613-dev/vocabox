@@ -18,7 +18,6 @@ Hər sətir bir kart və mövzu uyğunluğudur. Eyni kart bir neçə mövzuya d�
 | en | 2970 | 0 | 28 |
 | ru | 5000 | 0 | 14 |
 | de | 3200 | 0 | 23 |
-| es | 2700 | 0 | 33 |
 
 | Fayl | Kart ID | Mövzu | Söz |
 |---|---|---|---|
@@ -152,36 +151,3 @@ Hər sətir bir kart və mövzu uyğunluğudur. Eyni kart bir neçə mövzuya d�
 | de | de_core_2185 | Alkoqol və digər maddələr | bier |
 | de | de_core_2414 | Alkoqol və digər maddələr | siqaret |
 | de | de_core_2535 | Alkoqol və digər maddələr | siqaret |
-| es | es_core_0001 | Yetkin mövzu | cinsi |
-| es | es_core_0029 | Yetkin mövzu | cinsi |
-| es | es_core_0079 | Yetkin mövzu | cinsi |
-| es | es_core_0135 | Yetkin mövzu | sexo |
-| es | es_core_0167 | Yetkin mövzu | sexo |
-| es | es_core_0232 | Alkoqol və digər maddələr | vino |
-| es | es_core_0309 | Alkoqol və digər maddələr | şərab, vino |
-| es | es_core_0593 | Alkoqol və digər maddələr | vino |
-| es | es_core_0697 | Alkoqol və digər maddələr | pivə |
-| es | es_core_0933 | Alkoqol və digər maddələr | vino |
-| es | es_core_1326 | Alkoqol və digər maddələr | siqaret |
-| es | es_core_1407 | Alkoqol və digər maddələr | alcohol |
-| es | es_core_1529 | Zorakılıq | öldürmək, matar |
-| es | es_core_1666 | Alkoqol və digər maddələr | alcohol |
-| es | es_core_1672 | Alkoqol və digər maddələr | narkotik |
-| es | es_core_1809 | Yetkin mövzu | cinsi |
-| es | es_core_1845 | Zorakılıq | qətl, matar |
-| es | es_core_1883 | Zorakılıq | zorakılıq |
-| es | es_core_1945 | Alkoqol və digər maddələr | alcohol, spirtli |
-| es | es_core_1981 | Alkoqol və digər maddələr | spirtli |
-| es | es_core_2011 | Alkoqol və digər maddələr | vino |
-| es | es_core_2033 | Alkoqol və digər maddələr | pivə |
-| es | es_core_2043 | Zorakılıq | qan |
-| es | es_core_2081 | Alkoqol və digər maddələr | alcohol, spirtli |
-| es | es_core_2108 | Zorakılıq | matar |
-| es | es_core_2155 | Zorakılıq | qan |
-| es | es_core_2209 | Zorakılıq | öldürmək, matar |
-| es | es_core_2236 | Yetkin mövzu | sexual, cinsi, sexo |
-| es | es_core_2506 | Alkoqol və digər maddələr | spirtli |
-| es | es_core_2540 | Yetkin mövzu | çılpaq |
-| es | es_core_2583 | Alkoqol və digər maddələr | vino |
-| es | es_core_2594 | Alkoqol və digər maddələr | vino |
-| es | es_core_2612 | Alkoqol və digər maddələr | alcohol |

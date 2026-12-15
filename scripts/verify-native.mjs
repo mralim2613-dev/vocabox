@@ -63,7 +63,8 @@ if(process.argv.includes('--assets')) {
  assert.match(await read('android/app/src/main/AndroidManifest.xml'),/SCHEDULE_EXACT_ALARM" tools:node="remove"/);
  assert.ok(files.some(f=>f.name==='remote-decks.mjs'));
  for(const dir of ['dist','android/app/src/main/assets/public','ios/App/App/public']){
-   assert.ok(!(await fs.readdir(join(dir,'catalog/films'),{recursive:true})).some(name=>name.endsWith('.json')),dir+': full deck in app');
+   const catalog=await fs.readdir(join(dir,'catalog'));
+   assert.ok(!catalog.includes('films')&&!catalog.includes('es.json'),dir+': unexpected bundled catalog');
  }
  const digest=async path=>createHash('sha256').update(await fs.readFile(path)).digest('hex');
  for(const target of ['android/app/src/main/assets/public','ios/App/App/public']) {

@@ -29,12 +29,13 @@ def install_bridge(page, platform):
         window.Capacitor={
           nativeCallback:(plugin,method,options,callback)=>{
             if(plugin==='App'&&options.eventName==='backButton')window.pressAndroidBack=callback;
+            if(plugin==='App'&&options.eventName==='appUrlOpen')window.openDeck=callback;
             return 'listener';
           },
-          PluginHeaders:[{name:'App',methods:[{name:'addListener',rtype:'callback'}]},{name:'CapacitorSQLite',methods:
+          PluginHeaders:[{name:'App',methods:[{name:'getLaunchUrl',rtype:'promise'},{name:'addListener',rtype:'callback'}]},{name:'CapacitorSQLite',methods:
             ['execute','query','executeSet','run','checkConnectionsConsistency','open','createConnection']
               .map(name=>({name,rtype:'promise'}))}],
-          nativePromise:(...args)=>window.testSQLite(...args)
+          nativePromise:(...args)=>args[0]==='App'?Promise.resolve(window.launchDeck):window.testSQLite(...args)
         };
     """)
     return db

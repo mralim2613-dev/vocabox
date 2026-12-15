@@ -17,6 +17,12 @@ android {
         }
     }
     buildTypes {
+        debug {
+            if (project.hasProperty("vbDeviceTest")) {
+                applicationIdSuffix ".devicetest"
+                versionNameSuffix "-device-test"
+            }
+        }
         release {
             minifyEnabled = false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'

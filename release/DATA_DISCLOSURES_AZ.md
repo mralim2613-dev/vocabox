@@ -23,7 +23,7 @@
 ## SDK və icazə yoxlaması
 
 - Capacitor App tətbiqin açılışını və naviqasiyanı idarə edir. SQLite cihazdakı kartları saxlayır. WebView sessiya və seçimlər üçün istifadə edilir. Android allowBackup aktivdir. Cihaz nüsxəsinə düşən faylları və sessiyanın bərpasını real cihazda yoxla.
-- Filesystem və Share ixrac faylını hazırlayır və istifadəçinin seçdiyi tətbiqə verir. Local Notifications cihazda xatırlatma planlaşdırır. Android mənbələrində INTERNET, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED və WAKE_LOCK var. SCHEDULE_EXACT_ALARM birləşmədən çıxarılır. Kamera, mikrofon, GPS, kontakt, reklam və ödəniş SDK-sı aşkarlanmadı.
+- Filesystem və Share ixrac faylını hazırlayır və istifadəçinin seçdiyi tətbiqə verir. Local Notifications cihazda xatırlatma planlaşdırır. Android mənbələrində INTERNET, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED və WAKE_LOCK var. SCHEDULE_EXACT_ALARM, USE_BIOMETRIC və USE_FINGERPRINT birləşmədən çıxarılır. Kamera, mikrofon, GPS, kontakt, reklam və ödəniş SDK-sı aşkarlanmadı.
 - Supabase JS giriş və sinxronizasiya, Driver.js tətbiq bələdçisi üçündür. iOS PrivacyInfo.xcprivacy faylında beş növ, izləmə üçün false və fayl vaxtı üçün C617.1 göstərilib. Son Android manifestini, Xcode Privacy Report-u və bütün SDK-ların tələb olunan API səbəblərini imzalamadan əvvəl yoxla.
 
 [Apple App Privacy](https://developer.apple.com/app-store/app-privacy-details/) · [Google Data safety](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en) · [Apple hesab silmə](https://developer.apple.com/support/offering-account-deletion-in-your-app/) · [Google hesab silmə](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en)

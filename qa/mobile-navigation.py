@@ -26,7 +26,7 @@ with sync_playwright() as p:
             fit()
         fit()
         assert page.evaluate("document.querySelector('#start').getBoundingClientRect().bottom <= document.querySelector('#appNav').getBoundingClientRect().top"),width
-        for name in ['discover','decks','profile']: tab(name)
+        for name in ['decks','profile']: tab(name)
         for name in ['library','saved','settings','import']:
             page.tap('#tab-profile [data-tab="'+name+'"]')
             expect(page.locator('#tab-'+name)).to_be_visible()

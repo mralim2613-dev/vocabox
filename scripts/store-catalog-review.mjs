@@ -23,7 +23,7 @@ export async function review(){
     rows.push('| '+title+' | '+cards.length+' | '+dialogues+' | '+(hits.length-first)+' |');
   }
   for(const entry of (await catalog('mobile-v1')).entries)await inspect('films/'+entry.file.replace(/\.json$/,''),entry.title,entry.cards);
-  for(const language of ['en','ru','de','es'])await inspect(language,language);
+  for(const language of ['en','ru','de'])await inspect(language,language);
   return ['# Kataloqun ilkin məzmun yoxlaması','',
     'Hər sətir bir kart və mövzu uyğunluğudur. Eyni kart bir neçə mövzuya düşə bilər. Dialoq sütunu yalnız mənbə etiketini sayır. Nəticələr yaş reytinqi və ya hüquqi qərar vermir. Sözlərin kontekstini, digər dilləri, şəkilləri və yeni uzaq dəstləri ayrıca yoxlayın.','',
     '| Dəst | Kart | Dialoq | Uyğunluq |','|---|---:|---:|---:|',...rows,'',

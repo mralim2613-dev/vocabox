@@ -1,73 +1,43 @@
-import {origin,fetchCatalog,fetchDeck,validateCatalog} from './catalog-data.mjs';
-import {clientStore} from './sqlite-store.mjs';
-import {discoverEntries,drawDiscovery as render} from './episode-discovery.mjs';
+import {fetchCatalog,fetchDeck} from './catalog-data.mjs';
 
-const cacheKey='vocabox.catalog.v1';
-const bundled=new Set(discoverEntries.map(e=>e.sha256));
-let view,bar,message,refresh,checking,lastCheck=0;
-const waiting=new Set();
-const isOpen=()=>!document.getElementById('tab-discover').hidden;
-function show(text){message.textContent=text}
-function paint(){
-  const {chips,grid,opts}=view;
-  render(chips,grid,{
-    ...opts,
-    load:async entry=>({items:entry.samples}),
-    coverUrl:entry=>(bundled.has(entry.sha256)?'/':origin)+'catalog/films/'+entry.cover,
-    pending:entry=>waiting.has(entry.deckId),
-    add:async entry=>{
-      if(waiting.has(entry.deckId)||opts.isInstalled(entry.deckId))return;
-      waiting.add(entry.deckId);
-      paint();
-      try{await opts.add(entry)}
-      finally{
-        waiting.delete(entry.deckId);
-        if(isOpen())paint();
-      }
-    }
-  });
+export function deckIdFromLink(url){
+  if(typeof url!=='string'||url.length>90)return null;
+  return /^vocabox:\/\/deck\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(url)?.[1]??null;
 }
 
-async function update(){
-  if(checking||waiting.size)return;
-  checking=true;refresh.disabled=true;
-  show('Kataloq yoxlanılır…');
-  try{
-    if(!navigator.onLine)throw Error('offline');
-    const {raw,entries}=await fetchCatalog();
-    discoverEntries.splice(0,discoverEntries.length,...entries);
-    lastCheck=Date.now();
+// The URL is untrusted. Only the configured server may supply files and checksums.
+export async function bindDeckLinks(core,{busy,installed,add,show,notify}){
+  if(!core.isPluginAvailable('App'))return;
+  const app=core.registerPlugin('App');
+  let pending=false,received=false;
+  async function handle(event){
+    const id=deckIdFromLink(event?.url);
+    if(!id||pending)return;
+    if(busy())return notify('Əvvəl məşqi və ya cari əməliyyatı bitir.');
+    if(installed('film-'+id))return show();
+    pending=true;
     try{
-      const db=clientStore();
-      if(db.getItem(cacheKey)!==raw)db.setItem(cacheKey,raw);
-      show('Kataloq yenidir');
-    }catch{show('Kataloq bu sessiyada yeniləndi')}
-    if(isOpen())paint();
-  }catch{
-    show(navigator.onLine?'Son kataloq göstərilir':'Oflayn · Son kataloq');
-  }finally{checking=false;refresh.disabled=false}
-}
-
-export function drawDiscovery(chips,grid,opts){
-  view={chips,grid,opts};
-  if(!bar){
-    bar=document.createElement('div');bar.className='row between catalog-status';
-    message=document.createElement('span');message.setAttribute('role','status');
-    refresh=document.createElement('button');refresh.type='button';refresh.className='small';
-    refresh.textContent='Yenilə';refresh.onclick=update;
-    bar.append(message,refresh);chips.before(bar);
-    try{
-      const cached=clientStore().getItem(cacheKey);
-      if(cached)discoverEntries.splice(0,discoverEntries.length,...validateCatalog(JSON.parse(cached)));
-    }catch{/* the bundled index is still available */}
-    addEventListener('online',()=>{lastCheck=0;if(isOpen())void update()});
-    addEventListener('offline',()=>{lastCheck=0;show('Oflayn · Son kataloq')});
-    document.addEventListener('visibilitychange',()=>{
-      if(!document.hidden&&isOpen()&&Date.now()-lastCheck>120000)void update();
-    });
+      notify('Dəst yoxlanılır…');
+      const {entries}=await fetchCatalog();
+      const entry=entries.find(item=>item.id===id);
+      if(!entry)return notify('Bu dəst artıq kataloqda yoxdur.');
+      if(busy())return notify('Cari əməliyyatı bitirib yenidən cəhd et.');
+      if(installed(entry.deckId))return show();
+      // Custom schemes can be opened by any site. Require a local decision.
+      if(!confirm('“'+entry.title+'” · '+entry.cards+' kart. Dəstlərimə əlavə edilsin?'))return;
+      await add(entry);
+    }catch{notify('Kataloq açılmadı. İnterneti yoxla və yenidən cəhd et.')}
+    finally{pending=false}
   }
-  paint();
-  if(Date.now()-lastCheck>120000)void update();
+  await app.addListener('appUrlOpen',event=>{received=true;void handle(event)});
+  const launch=await app.getLaunchUrl?.();
+  if(!received&&launch?.url){
+    // A login can reload the WebView during a cold launch.
+    if(sessionStorage.getItem('vb.launch')!==launch.url){
+      sessionStorage.setItem('vb.launch',launch.url);
+      await handle(launch);
+    }
+  }
 }
 export function loadDiscoverDeck(entry){
   return fetchDeck(entry).catch(error=>{

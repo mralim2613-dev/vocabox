@@ -44,10 +44,14 @@ Görüntülər Chromium-da mobil ölçülərdə, qonaq rejimində və lokal kata
 - [x] [Məlumat xəritəsi və ilkin mağaza cavabları](DATA_DISCLOSURES_AZ.md), iOS məxfilik manifesti, [mağaza mətni](STORE_LISTING_AZ.md) və [yoxlayıcı qeydləri](REVIEW_NOTES.md) yeniləndi.
 - [x] Dörd [dəstək səhifəsi](support-site/DEPLOYMENT.md) hazırlandı. Mövcud keçidlər yoxlanıldı. Mobil giriş və ayarlarda məxfilik pəncərəsi sınaqdan keçirildi.
 - [x] [Kataloq hesabatı](CATALOG_REVIEW_AZ.md) və [qərar siyahısı](STORE_DECISIONS_AZ.md) hazırlandı.
-- [ ] Sahibin hüquqi adını, saxlanma müddətlərini, ödəniş modelini, məzmun hüquqlarını, yaş anketini və yoxlayıcı hesablarını təsdiqlə. İctimai səhifələri razılıqla yayımla və yenidən yoxla.
+- [x] İlk versiya pulsuzdur. İspan dili paketi çıxarıldı. Afişaların süni intellektlə yaradıldığı sahib tərəfindən bildirildi. [Məxfilik siyasəti](https://vocaboxmd.vercel.app/privacy.html) və hesab silmə təlimatı yayımlandı.
+- [ ] Hüquqi adı, saxlanma müddətlərini və yoxlayıcı girişini təsdiqlə. Yaş anketini təqdim et və ehtiyac olduqda istifadə hüquqlarını sənədləşdir.
 
 ## 5. Cihaz sınaqları
+- [x] Android sınaq APK-sı yığıldı. İmza, zipalign, paket adı, icazələr və daxilindəki fayllar yoxlanıldı. [Cihaz sınaqları](DEVICE_TESTS_AZ.md)
 
+- [x] Veb kataloqdan mobil tətbiqə keçid, URL yoxlaması, təkrar əlavə, zədələnmiş fayl və oflayn yenidən açılış simulyasiyadan keçdi.
+- [x] 79 avtomatik test, beş ekran ölçüsü, qeydiyyat, sinxronizasiya, silmə və bildiriş simulyasiyası yoxlandı. Üç cihaz ölçüsü üçün 12 ilkin ekran görüntüsü yeniləndi.
 - [ ] Android sınaq APK-sını və iOS development versiyasını fiziki cihazlarda yoxla. Yeniləmə zamanı mövcud kartları, təhlükəsiz ekran sahələrini, klaviaturanı, paylaşmanı və oflayn açılışı sına.
 - [ ] Bildirişin kilid ekranına çatmasını, toxunma ilə açılmasını və söndürülməsini yoxla. İkon və açılış ekranına müxtəlif ekranlarda bax.
 - [ ] Son interfeysdən mağaza görüntülərini yenidən çək, bloklayıcı xətaları düzəlt və yoxlamaları təkrarla.

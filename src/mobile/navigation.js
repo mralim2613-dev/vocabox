@@ -18,7 +18,7 @@
     mail:'M3 5h18v14H3ZM3 6l9 7 9-7'
   };
   const icon=name=>'<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
-  const tabs=[['study','Ana səhifə'],['discover','Kəşf et'],['plus','Əlavə et'],['decks','Dəstlərim'],['profile','Profil']];
+  const tabs=[['study','Ana səhifə'],['plus','Əlavə et'],['decks','Dəstlərim'],['profile','Profil']];
   const nav=document.createElement('nav');
   nav.id='appNav';nav.setAttribute('aria-label','Əsas menyu');
   nav.innerHTML=tabs.map(([id,title])=>'<button '+(id==='plus'?'id="quickAdd" aria-haspopup="dialog"':'data-tab="'+id+'"')+'><span>'+icon(id)+'</span>'+title+'</button>').join('');

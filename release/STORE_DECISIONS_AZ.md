@@ -4,17 +4,13 @@
 
 ## Ödəniş və giriş
 
-Mobil kod istifadəçi adı ilə qeydiyyat təklif edir. Yığımda StoreKit və Play Billing inteqrasiyası aşkarlanmayıb. Sahib ilk versiyada hansı funksiyalara hansı şərtlərlə giriş veriləcəyini təsdiqləməlidir.
-
-- Bütün funksiyalar pulsuzdursa, qeydiyyatın və məşqin xarici ödənişsiz tamamlandığını sına.
-- Rəqəmsal məzmun satılacaqsa, mağaza və ölkə üzrə tətbiq edilən istisnaları sənədləşdir və ya müvafiq mağaza ödənişini, satınalmanın bərpasını və giriş hüququnun yoxlanmasını qur.
-- Yalnız əvvəl ödəmiş istifadəçilər daxil olacaqsa, açıq qeydiyyatı və giriş hüququnu yenidən yoxla. Xarici satışa yönləndirmə və alış şərtlərini mağaza üzrə nəzərdən keçir. Yoxlayıcıya tam giriş ver.
+Sahib bütün funksiyalar və dəstlərin pulsuz olduğunu təsdiqlədi. Ödəniş modeli dəyişərsə, mağaza qaydalarını yenidən yoxla. Afişalar sahibin bəyanatına görə süni intellektlə hazırlanıb. Digər dəstlərin istifadəsinə dair etirazı yoxdur. Sənədlər tələb olunarsa, aşağıdakı mənbə qeydlərindən istifadə et.
 
 [Apple 3.1 və 5.2](https://developer.apple.com/app-store/review/guidelines/) · [Play ödənişləri](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en) · [Play əqli mülkiyyət](https://support.google.com/googleplay/android-developer/answer/9888072?hl=en)
 
 ## Məzmun hüquqları
 
-[15 dəst üzrə siyahı və kart ID-ləri](CATALOG_REVIEW_AZ.md) mənbə etiketlərinə və ilkin söz axtarışına əsaslanır. Repozitoriyada aşağıdakı materialların hamısını əhatə edən icazə sənədləri müəyyən edilməyib. Hər material üzrə müəllif, hüquq sahibi, icazə sənədinin yeri, ölkələr, müddət, kommersiya istifadəsi və tələb olunan istinadı qeyd et. Məxfi müqavilələri açıq fayllara əlavə etmə.
+[14 dəst üzrə siyahı və kart ID-ləri](CATALOG_REVIEW_AZ.md) mənbə etiketlərinə və ilkin söz axtarışına əsaslanır. Repozitoriyada aşağıdakı materialların hamısını əhatə edən icazə sənədləri müəyyən edilməyib. Hər material üzrə müəllif, hüquq sahibi, icazə sənədinin yeri, ölkələr, müddət, kommersiya istifadəsi və tələb olunan istinadı qeyd et. Məxfi müqavilələri açıq fayllara əlavə etmə.
 
 | Material | Yoxlanacaq məsələ |
 |---|---|
@@ -25,9 +21,9 @@ Mobil kod istifadəçi adı ilə qeydiyyat təklif edir. Yığımda StoreKit və
 | İngilis dili | WordNet 3.1 etiketi ilə 3.0 bildirişi fərqlənir. Faktiki versiyanı və lisenziya mətnini tutuşdur. |
 | Rus dili | Brown lüğətindən seçmənin icazəsini, Wiktionary və Kaikki istinadlarını və eyni şərtlərlə paylaşma öhdəliyini yoxla. |
 | Alman dili | Goethe-Institut siyahıları və nümunə cümlələrinin yenidən yayılma şərtlərini təsdiqlə. |
-| İspan dili | meta.json daxilində CC BY-NC-SA 4.0 göstərilir. PCIC və ELELex üçün ayrıca mənbə sübutu və istifadə modelinə uyğunluq lazımdır. |
+| İspan dili | İspan dili paketi yayım və tətbiqdən çıxarıldı. Şəxsi məlumatlar qorunur. |
 
-Açıq qalan materialları həm paketdə, həm uzaq kataloqda, həm də reklam görüntülərində nəzərə al. Bu mərhələdə heç bir dəst silinməyib.
+Açıq qalan materialları həm paketdə, həm uzaq kataloqda, həm də reklam görüntülərində nəzərə al. Sahib yaş reytinqinə dair əlavə məhdudiyyət bildirməyib. Mağaza anketləri hələ təqdim edilməyib.
 
 ## Yaş anketi
 

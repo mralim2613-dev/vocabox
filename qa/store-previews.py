@@ -40,9 +40,8 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth')<=w
             page.screenshot(path=dest/(name+'.jpg'),quality=93,animations='disabled')
         shot('01-study')
-        page.tap('#appNav [data-tab=discover]')
-        expect(page.locator('.catalog-status')).to_contain_text('yenidir')
-        page.get_by_role('button',name='Mahnılar',exact=True).tap()
+        page.tap('#appNav [data-tab=decks]')
+        expect(page.locator('#webDecks')).to_be_visible()
         shot('02-discover')
         page.tap('#appNav [data-tab=study]')
         page.select_option('#mode','flip')

@@ -51,3 +51,17 @@ test('stream size is bounded and failed downloads can be retried',async t=>{
   await assert.rejects(fetchDeck(first));
   assert.equal((await fetchDeck(first)).items.length,first.cards);
 });
+
+import {deckIdFromLink} from '../src/mobile/remote-decks.mjs';
+test('accept only the Vocabox deck scheme and an opaque catalog slug',()=>{
+  for(const {id} of catalog.entries)assert.equal(deckIdFromLink('vocabox://deck/'+id),id);
+  for(const input of [null,'vocabox://deck/','vocabox://user@deck/test','vocabox://deck/../test',
+    'vocabox://deck/another-love?url=https://example.org','https://deck/another-love','vocabox://deck/%2Ftest',
+    'vocabox://deck/'+'a'.repeat(76)])assert.equal(deckIdFromLink(input),null);
+});
+test('Spanish core is absent from the web distribution',async()=>{
+  await assert.rejects(readFile(new URL('es.json',root)),{code:'ENOENT'});
+  const meta=JSON.parse(await readFile(new URL('meta.json',root)));
+  assert.deepEqual(meta.decks.map(d=>d.language),['en','ru','de']);
+  assert.doesNotMatch(await readFile(new URL('../sw.js',root),'utf8'),/catalog\/es\.json/);
+});
