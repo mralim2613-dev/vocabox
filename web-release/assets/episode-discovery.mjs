@@ -42,31 +42,31 @@ export const discoverEntries = [
   {
     id:'what-a-wonderful-world', deckId:'film-what-a-wonderful-world', deckName:'What a Wonderful World', file:'what-a-wonderful-world.json',
     language:'en', category:'song', label:'Mahnı · Louis Armstrong', title:'What a Wonderful World', level:'A2–B1',
-    cards:25, words:13, phrases:12, cover:'covers/what-a-wonderful-world.webp', color:['#47704a','#274657'], emoji:'🌈',
+    cards:98, words:68, phrases:30, cover:'covers/what-a-wonderful-world.webp', color:['#47704a','#274657'], emoji:'🌈',
     description:'Təbiəti və gündəlik görüşləri təsvir edən sözlər və ifadələr.'
   },
   {
     id:'another-love', deckId:'film-another-love', deckName:'Another Love', file:'another-love.json',
     language:'en', category:'song', label:'Mahnı · Tom Odell', title:'Another Love', level:'A2–B2',
-    cards:44, words:27, phrases:17, cover:'covers/another-love.webp', color:['#536779','#263148'], emoji:'🌼',
+    cards:121, words:80, phrases:41, cover:'covers/another-love.webp', color:['#536779','#263148'], emoji:'🌼',
     description:'Hissləri ifadə etmək, qayğı göstərmək və münasibətlər barədə danışmaq üçün sözlər.'
   },
   {
     id:'i-will-survive', deckId:'film-i-will-survive', deckName:'I Will Survive', file:'i-will-survive.json',
     language:'en', category:'song', label:'Mahnı · Gloria Gaynor', title:'I Will Survive', level:'B1–B2',
-    cards:81, words:42, phrases:39, cover:'covers/i-will-survive.webp', color:['#a92069','#531a55'], emoji:'🪩',
+    cards:203, words:131, phrases:72, cover:'covers/i-will-survive.webp', color:['#a92069','#531a55'], emoji:'🪩',
     description:'Ayrılıqdan sonra özünə inamı bərpa etmək haqqında sözlər və frazeoloji ifadələr.'
   },
   {
     id:'we-are-the-champions', deckId:'film-we-are-the-champions', deckName:'We Are the Champions', file:'we-are-the-champions.json',
     language:'en', category:'song', label:'Mahnı · Queen', title:'We Are the Champions', level:'B1–B2',
-    cards:61, words:29, phrases:32, cover:'covers/we-are-the-champions.webp', color:['#b85729','#681f25'], emoji:'🏆',
+    cards:126, words:76, phrases:50, cover:'covers/we-are-the-champions.webp', color:['#b85729','#681f25'], emoji:'🏆',
     description:'Qələbə, səhnə və çətinliklərin öhdəsindən gəlmək haqqında sözlər və ifadələr.'
   },
   {
     id:'the-winner-takes-it-all', deckId:'film-the-winner-takes-it-all', deckName:'The Winner Takes It All', file:'the-winner-takes-it-all.json',
     language:'en', category:'song', label:'Mahnı · ABBA', title:'The Winner Takes It All', level:'B1–B2',
-    cards:85, words:44, phrases:41, cover:'covers/the-winner-takes-it-all.webp', color:['#487d85','#173944'], emoji:'🃏',
+    cards:206, words:135, phrases:71, cover:'covers/the-winner-takes-it-all.webp', color:['#487d85','#173944'], emoji:'🃏',
     description:'Münasibətləri oyun və yarış dili ilə təsvir edən sözlər və ifadələr.'
   }
 ];

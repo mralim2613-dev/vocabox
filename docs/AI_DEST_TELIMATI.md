@@ -1,6 +1,6 @@
 # Vocabox — hazır dəstlərin yaradılması üzrə AI agent təlimatı
 
-Bu təlimat **“Dəstləri kəşf et”** bölməsindəki hazır film, cizgi filmi və serial dəstlərini hazırlayan AI agentlər üçündür.
+Bu təlimat **“Dəstləri kəşf et”** bölməsindəki hazır film, cizgi filmi, serial və mahnı dəstlərini hazırlayan AI agentlər üçündür.
 
 > **Tətbiq sahəsi.** Qaydalar yalnız Vocabox komandasının dərc etdiyi kataloq dəstlərinə aiddir (`public/catalog/films/`).
 > İstifadəçinin özünün yaratdığı və ya “Mətn → lüğət” ilə idxal etdiyi dəstlərə **qarışmırıq**. Tətbiq onları filtrləmir.
@@ -9,25 +9,24 @@ Bu təlimat **“Dəstləri kəşf et”** bölməsindəki hazır film, cizgi fi
 
 ## 1. Giriş materialı
 
-- Agentə filmin ssenarisi və ya subtitri verilir (PDF, TXT, SRT).
-- Ssenari və subtitr fayllarını **repoya yükləmə**. Repoda yalnız hazır kartlar saxlanılır.
+- Agentə filmin ssenarisi, subtitri (PDF, TXT, SRT) və ya mahnının sözləri verilir.
+- Ssenari, subtitr və mahnı sözlərinin mənbə fayllarını **repoya yükləmə**. Repoda yalnız hazır kartlar saxlanılır.
 - Serialda hər bölüm ayrıca işlənir və kartlara bölüm etiketi verilir (bax: 4-cü bölmə).
 
 ## 2. Hansı sözlər seçilir
 
 **Seç:**
-- Personajların dialoqda **dediyi** söz və ifadələr. İzləyici bunları filmdə eşidir.
+- Personajların dialoqda **dediyi** və mahnının ifasında **eşidilən** hər fərqli söz və ifadə üçün kart aç.
 - İfadələr: phrasal verb-lər (`give up`, `figure out`), idiomlar (`break the ice`), sabit söz birləşmələri (`make a decision`) və danışıq formulaları (`no way`, `you bet`).
-- Söz limiti yoxdur. Aşağıdakı istisnalardan başqa, dialoqdakı bütün öyrənməyə dəyər sözləri əhatə et.
+- Kart sayı və ya tezlik həddi qoyma. Aşağıdakı istisnalar xaric, A1 sözləri, artikllər, əvəzliklər, bağlayıcılar, sözönüləri, köməkçi fellər və danışıq dilindəki qısaltmalar da daxil olmaqla bütün sözləri əhatə et. İfadənin ayrıca kartı onun tərkibindəki sözlərin kartını əvəz etmir.
 
 **Seçmə:**
 - Səhnə təsvirləri, remarkalar, kamera və səs göstərişləri. Bunlar ssenaridə yazılıb, amma filmdə eşidilmir. Məsələn: `INT. CASTLE – NIGHT`, `(laughs)`, `CONTINUOUS`, `V.O.`
 - Personaj, yer və brend adları. Söz eyni zamanda ümumi isimdirsə (`dragon`, `panda`), istisnadır.
-- Çox əsas sözlər: `data/languages/en/en-core.json` dəstində **yalnız A1** səviyyəsi olan sözlər (`the`, `go`, `house` və s.). Bu sözlər hər istifadəçidə artıq var.
-- Səs təqlidləri, nidalar və ifadə bildirməyən hecalar (`ahh`, `whoa`, `roarrr`).
+- Səs təqlidləri və ifadə bildirməyən hecalar. İfadə funksiyası olan nidalar (`oh`, `ooh`) eşidildikdə kartlaşdırılır.
 - **Təkrarlar.** Eyni söz eyni mənada yalnız bir dəfə kart olur. Eyni söz fərqli mənada işlənibsə, fərqli tərcümə ilə ayrıca kart ola bilər.
 
-**Söz forması:** sözü lüğət formasında yaz (`running` → `run`, `mice` → `mouse`). İfadəni filmdəki kimi saxla, amma əvəzliyi ümumiləşdir (`kick his butt` → `kick someone's butt`).
+**Söz forması:** hal, zaman və cəm formalarını lüğət formasında birləşdir (`running` → `run`, `mice` → `mouse`). Öyrəniləsi danışıq formalarını və çoxişlənən qısaltmaları (`wanna`, `I'll`) ayrıca kartlaşdır. İfadəni mənbədəki mənaya uyğun saxla və lazım gəlsə, əvəzliyi ümumiləşdir (`shake his hand` → `shake someone's hand`). Sabit birləşmələri, idiomları, frazeoloji felləri, danışıq formullarını və işlək qrammatik konstruksiyaları ayrıca yoxla.
 
 ## 3. Kartın sahələri
 
@@ -50,8 +49,8 @@ Bu təlimat **“Dəstləri kəşf et”** bölməsindəki hazır film, cizgi fi
 | `az` | Filmdəki mənaya uyğun azərbaycanca tərcümə. Ən çox 2–3 variant, `,` və ya `;` ilə ayrılır. Gündəlik, təbii dil işlət. |
 | `definition` | **Sözlər üçün məcburidir.** Sadə öyrənən ingiliscəsində, ən çox ~15 söz. Sözün özünü izahda təkrarlama. İfadələrdə izah istəyə bağlıdır. |
 | `example` | **Orijinal cümlə**, ən çox ~15 söz, sadə və gündəlik. Filmin mövzusuna yaxın ola bilər, amma **dialoqdan sitat olmamalıdır** (bax: 6-cı bölmə). Cümlədə həmin söz və ya ifadə mütləq işlənməlidir. |
-| `exampleSource` | `<Film adı (il)> · orijinal məşq cümləsi` |
-| `source` | `<Film adı (il)>` |
+| `exampleSource` | `<source> · orijinal məşq cümləsi` |
+| `source` | Film və serial üçün əsərin adı, mahnı üçün `<Mahnı adı> · <İfaçı>`. |
 | `episodeTag` | Yalnız seriallarda: dörd rəqəm, `BBSS` (bölüm + sezon). Məsələn, 1-ci sezonun 3-cü bölümü `0301`-dir. |
 
 ## 4. Seriallar
@@ -88,23 +87,23 @@ Kataloq dəstlərindən uşaqlar və ailələr də istifadə edir. Aşağıdakı
 
 - Nümunə cümlələri **özün yaz**. Dialoq sətirlərini kartlara köçürmə. Yüzlərlə sitat birlikdə ssenarinin böyük hissəsini təkrarlamış olur.
 - Söz və ifadələrin özünü filmdən götürmək olar: bunlar ümumi dil vahidləridir.
-- Afişalar yalnız sahibin təqdim etdiyi fayllardan götürülür və kiçik ölçüdə saxlanılır (`public/catalog/films/covers/`, 168×252 webp).
+- Afişa üçün sahibin təqdim etdiyi fayldan və ya onun istədiyi orijinal generasiyadan istifadə et. Afişanı `public/catalog/films/covers/` qovluğunda 168×252 WebP kimi saxla.
 
 ## 7. Addım-addım iş prosesi
 
-1. Ssenaridən yalnız dialoq sətirlərini ayır (personaj adlarını, səhnə təsvirlərini, səhifə başlıqlarını at).
-2. Söz və ifadə namizədlərini çıxar. 2-ci bölmədəki istisnaları və 5-ci bölmədəki qadağan kateqoriyaları kənarlaşdır.
+1. Ssenaridən yalnız dialoq sətirlərini, mahnıdan isə ifada eşidilən sətirləri ayır. Personaj adlarını, səhnə təsvirlərini, səhifə başlıqlarını və axtarış interfeysinin mətnini at.
+2. Mətni sətir-sətir yoxla. Əvvəl bütün ayrı sözlərin siyahısını çıxarıb formalarını lüğət formasına gətir, sonra hər sətirdəki ifadələri ayrıca qeyd et. 2-ci və 5-ci bölmələrdəki istisnaları tətbiq et. Dərc etməzdən əvvəl mənbədəki siyahını kartlarla tutuşdur və istisnaya düşməyən vahidlərdən heç birinin boş qalmadığını yoxla.
 3. Hər namizəd üçün kartı 3-cü bölmədəki sahələrlə doldur.
 4. Kartları JSON massivi kimi saxla, məsələn `shrek.json`.
-5. `src/episode-discovery.mjs` faylında `discoverEntries` siyahısına yazı əlavə et: `id`, `deckId: film-<id>`, `file`, `category` (`film`, `cartoon` və ya `series`), `label`, `level` (**tövsiyə olunan səviyyə**, CEFR), `description` (1–2 cümlə tövsiyə), `cover`, `color`, `emoji`.
+5. `src/episode-discovery.mjs` faylında `discoverEntries` siyahısına yazı əlavə et: `id`, `deckId: film-<id>`, `file`, `category` (`film`, `cartoon`, `series` və ya `song`), `label`, `level` (**tövsiyə olunan səviyyə**, CEFR), `description` (1–2 cümlə tövsiyə), `cover`, `color`, `emoji`.
 6. `node scripts/build-discover-decks.mjs <id> shrek.json` işə sal. Skript təkrarları və qadağan kateqoriyalı kartları çıxarır, sabit ID verir, faylı `public/` və `web-release/` qovluqlarına yazır.
 7. Skriptin göstərdiyi kart, söz və ifadə saylarını `discoverEntries`-ə yaz.
 8. `node web-release-source/build-episode-decks.cjs` və `npm test` işə sal.
 
 ## 8. Yoxlama siyahısı
 
-- [ ] Bütün kartlar dialoqdandır, səhnə təsvirindən heç nə yoxdur.
-- [ ] Ad, nida və A1 səviyyəli əsas söz yoxdur.
+- [ ] Kartlar eşidilən dialoqdan və ya mahnı sözlərindəndir. Mənbə ilə kartların sətir-sətir tutuşdurulması tamamlanıb.
+- [ ] A1 və funksional sözlər ayrıca kartlaşdırılıb. Fərqli ifadələr ayrıca yoxlanıb, eyni mənadakı təkrarlar birləşdirilib.
 - [ ] Hər sözün izahı var, tərcümələr filmdəki mənaya uyğundur.
 - [ ] Nümunə cümlələr orijinaldır və həmin sözü işlədir.
 - [ ] 5-ci bölmədəki kateqoriyalardan söz yoxdur, skript hesabatı yoxlanılıb.
