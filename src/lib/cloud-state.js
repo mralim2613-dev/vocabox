@@ -1,3 +1,4 @@
+import {mergePractice} from '../practice.mjs';
 import {safeSeenAt} from '../episode-decks.mjs';
 const copy = value => structuredClone(value);
 const dict = value => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
@@ -21,6 +22,7 @@ export function stampChanges(previous, next, now = Date.now()) {
 }
 export function mergeCloudState(local, remote) {
   const merged = copy(local);
+  merged.practice = mergePractice(local.practice,remote.practice);
   merged.modified = {};
   merged.deleted = {};
   for (const key of new Set([...Object.keys(dict(local.modified)), ...Object.keys(dict(remote.modified))])) {
@@ -49,7 +51,7 @@ export function mergeCloudState(local, remote) {
     const p=(a?.last||0)>=(b?.last||0)?(a||b):b;
     if(p){
       const seenAt=Math.max(safeSeenAt(a?.seenAt),safeSeenAt(b?.seenAt));
-      merged.progress[id]={...copy(p),...(seenAt?{seenAt}:{})};
+      merged.progress[id]={...copy(p),level:Math.min(p.level,merged.practice.rules.length),...(seenAt?{seenAt}:{})};
     }
   }
   merged.licenses = [...new Map([...local.licenses, ...remote.licenses].map(l => [`${l.resource}|${l.text}`, l])).values()];

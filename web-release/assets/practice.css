@@ -1,0 +1,15 @@
+.practice-settings,.move-dialog[open]{display:grid;gap:14px;margin-bottom:22px}
+.practice-settings label,.practice-period,.practice-toggle{display:flex;gap:8px;align-items:center}
+.practice-settings select,.practice-settings input{min-width:0;width:auto;padding:9px}
+.practice-rule{display:grid;grid-template-columns:1fr 2.6fr 1.2fr;align-items:center;gap:8px;padding:6px 0;font-size:14px}
+.practice-period input{width:64px;flex:1}.practice-period select{width:74px}
+.practice-toggle{font-size:14px;margin:16px 0}
+.practice-tools{margin:12px 0}
+.practice-toggle input,[data-pick]{accent-color:#204e40;width:20px;height:20px;flex:none}
+.practice-menu summary{cursor:pointer;font-weight:bold;font-size:22px;line-height:1;padding:8px 14px;border:1px solid #dce5df;border-radius:12px;list-style:none}
+.practice-menu summary::-webkit-details-marker{display:none}
+.practice-menu[open]{width:100%}.practice-menu[open] summary{width:fit-content;margin-bottom:6px}
+.practice-menu button{margin:3px}.move-dialog[open]{width:min(92vw,440px);padding:22px;margin:auto}
+.move-dialog select{width:100%;min-width:0}#boxes .box>span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+#stats .stat:first-child strong{font-size:clamp(17px,4.5vw,25px)}
+#setup .field{min-width:0}#setup select{max-width:100%}

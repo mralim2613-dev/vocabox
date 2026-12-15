@@ -25,11 +25,18 @@ export function selectEpisodeCards(cards, {mode = 'auto', startTag, hasSeen = ()
 
 export function practiceEpisodePool(cards, {box, startTag, progress, tagged}) {
   if (!tagged) return cards;
+  // Mixed decks may also contain cards moved from a regular deck.
+  const plain = cards.filter(card => !card.episodeTag);
+  if (plain.length && !startTag) {
+    const episodes = cards.filter(card => card.episodeTag);
+    if (!episodes.length) return plain;
+    return [...practiceEpisodePool(episodes,{box,startTag,progress,tagged:true}),...plain];
+  }
   const manual = startTag && (box === 'all' || box === 'new');
   if (box !== 'all' && box !== 'new') {
     // Explicit numeric/neutral levels use the oldest eligible episode first;
     // ordinary review selections keep their existing Leitner order.
-    return (/^[1-6]$/.test(box) || box === 'neutral')
+    return (/^(?:[1-9]|1[0-2])$/.test(box) || box === 'neutral')
       ? selectEpisodeCards(cards, {mode:'level'})
       : cards;
   }

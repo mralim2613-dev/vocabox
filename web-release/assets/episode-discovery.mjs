@@ -189,10 +189,11 @@ export function installCatalogDeck(state, entry, {items:rows, licenses = []}, va
   const taken = new Set(state.decks.filter(d => d.language === entry.language).map(d => normalize(d.name)));
   let name = entry.deckName;
   for (let n = 2; taken.has(normalize(name)); n++) name = entry.deckName+' ('+n+')';
+  const existingIds = new Set(state.items.map(item=>item.id));
   const keys = new Set(), items = [];
   for (const row of rows) {
     const item = validate(row, entry.deckId, entry.language), key = episodeCardKey(item, normalize);
-    if (keys.has(key)) continue;
+    if (existingIds.has(item.id) || keys.has(key)) continue;
     keys.add(key);
     items.push(item);
   }

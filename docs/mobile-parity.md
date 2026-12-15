@@ -29,5 +29,15 @@ only the existing website and the two configured Capacitor origins. Check prefli
 and a test registration on each device. Never ship a Supabase server secret.
 Existing accounts sign in through Supabase Auth and use vocabox_account_state.
 The legacy verify:cloud command checks the old numbered RPC, not the new login.
-No schema migration is part of this change. SQLite and the separate practice-settings
-branch remain subsequent steps.
+Practice settings now travel inside the existing snapshot. No schema migration is needed.
+SQLite remains a separate step.
+
+## Practice checks
+
+Run `CHROMIUM_PATH=/path/to/chromium python qa/practice-browser.py` after building to
+test guest settings and moving cards in both clients. The mobile parity test additionally
+verifies that a second independent client restores the song deck, filters, saved card,
+custom schedule and definition mode from the first client's simulated cloud snapshot.
+After editing the practice module or styles run
+`node web-release-source/build-practice-settings.cjs` before `npm run sync`.
+Keep the five music decks and their covers in the shared release.
