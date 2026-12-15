@@ -13,6 +13,7 @@
       "feature/mobile-release-visuals": false,
       "feature/mobile-build-profiles": false,
       "feature/mobile-web-decks": false,
+      "feature/mobile-ui-cleanup": false,
       "feature/mobile-store-readiness": false,
       "feature/mobile-service-tests": false
     }

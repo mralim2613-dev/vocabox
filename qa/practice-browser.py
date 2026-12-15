@@ -33,14 +33,16 @@ with sync_playwright() as p:
   print(port,'review',state()['progress'][card])
   a.click('#again');a.select_option('#box','4')
   assert a.is_disabled('#start')
-  a.check('#includeFrozen');a.click('#start')
-  print('forced',a.inner_text('#card')[:110])
+  assert a.locator('#includeFrozen').count()==0
+  a.evaluate("const later=Date.now()+4*86400000; Date.now=()=>later")
+  a.select_option('#box','all');a.select_option('#box','4');a.click('#start')
+  print('due',a.inner_text('#card')[:110])
   assert 'izah' in a.inner_text('#card')
   a.click('#endSession')
   tab('decks');a.click('#newDeck');a.fill('#deckName','Example');a.click('#deckForm [type=submit]')
   target=state()['selectedDeck']
   a.reload();a.wait_for_timeout(400)
-  assert a.input_value('#cefr')=='A2' and a.input_value('#box')=='4' and a.is_checked('#includeFrozen') and a.input_value('#deck')=='en-core'
+  assert a.input_value('#cefr')=='A2' and a.input_value('#box')=='4' and a.input_value('#deck')=='en-core'
   tab('library')
   a.select_option('#listLevel','4')
   a.locator('[data-pick="'+card+'"]').check()

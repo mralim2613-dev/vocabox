@@ -23,7 +23,7 @@ export function settings(raw) {
   for(const [id,value] of Object.entries(raw?.sessions||{}).slice(0,500)){
     if(!isId(id)||!stamp(value?.time)) continue;
     const values=Object.fromEntries(filters.filter(k=>typeof value[k]==='string' && value[k].length<50).map(k=>[k,value[k]]));
-    Object.defineProperty(sessions,id,{value:{...values,time:value.time,includeFrozen:value.includeFrozen===true},enumerable:true,configurable:true,writable:true});
+    Object.defineProperty(sessions,id,{value:{...values,time:value.time},enumerable:true,configurable:true,writable:true});
   }
   const hidden=Array.isArray(raw?.hidden)?raw.hidden.filter(isId).slice(0,500):[];
   return {rules,hidden,sessions,changed:stamp(raw?.changed),visibilityTime:stamp(raw?.visibilityTime)};
@@ -108,12 +108,6 @@ export function installPractice({state,commit,render,notify,session,progress,ref
   el('tab-settings').querySelector('.topline').after(panel);
   for(let n=3;n<=12;n++)el('boxCount').add(new Option(n,n));
   const count=()=>state().practice.rules.length;
-  const include=document.createElement('label');
-  include.className='practice-toggle';
-  include.innerHTML='<input type="checkbox" id="includeFrozen"> Dondurulmuş kartları da daxil et';
-  el('poolInfo').parentElement.before(include);
-  el('includeFrozen').onchange=refresh;
-
   function drawRules(rules){
     el('boxCount').value=rules.length;
     el('rules').replaceChildren();
@@ -187,13 +181,12 @@ export function installPractice({state,commit,render,notify,session,progress,ref
       select.selectedIndex=Math.max(0,[...select.options].findIndex(o=>o.defaultSelected));
       choose(select,values[id]);
     }
-    el('includeFrozen').checked=!!values.includeFrozen;
   }
   function start(queue){
     const s=state(),next=structuredClone(s);
     const values=Object.fromEntries(controls.map(id=>[id,el(id).value]));
     const time=Date.now();
-    next.practice.sessions[s.selectedDeck]={...values,includeFrozen:el('includeFrozen').checked,time};
+    next.practice.sessions[s.selectedDeck]={...values,time};
     if(!commit(next))return null;
     lastRun=time;
     return definitionIds(queue,progress,next.practice.rules);
@@ -211,7 +204,7 @@ export function installPractice({state,commit,render,notify,session,progress,ref
     return box!=='all'||!p.reviews||p.level<count();
   }
   function available(item,box=el('box').value){
-    return active(item,box)&&(el('includeFrozen').checked||due(item,Date.now()));
+    return active(item,box)&&due(item,Date.now());
   }
   function stats(cards){
     const now=Date.now();

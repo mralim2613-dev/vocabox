@@ -19,8 +19,9 @@ android {
     buildTypes {
         debug {
             if (project.hasProperty("vbDeviceTest")) {
-                applicationIdSuffix ".devicetest"
-                versionNameSuffix "-device-test"
+                // Keep the previous test installation and its local cards accessible.
+                applicationIdSuffix ".devicetest2"
+                versionNameSuffix "-device-test.2"
             }
         }
         release {

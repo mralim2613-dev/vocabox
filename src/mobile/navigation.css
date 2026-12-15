@@ -39,7 +39,6 @@ body .study-grid{display:grid;grid-template-columns:1fr;gap:14px}
 #setup .field:has(#episodeStart){grid-column:1/-1;grid-row:4}
 #setup .field label{margin:0;font-size:12px;color:#486359}
 body #setup select{height:44px;min-height:44px;padding:0 8px;background-color:#fafbf8;border-color:#dfe6df;border-radius:12px;font-size:14px;width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
-#setup .practice-toggle{margin:12px 0 10px;min-height:32px;font-size:13px;color:#39564b}
 #setup #levelNote{margin:0 0 12px!important}
 #setup .start-block{display:flex;flex-direction:column-reverse;align-items:stretch;gap:9px;margin:0;padding:0;border:0;text-align:center}
 #setup #start,#cardActions #reveal,#cardActions #nextCard{background:var(--pine);border:none;min-height:52px;font-size:16px;width:100%;border-radius:15px;font-weight:700;color:#fff}
@@ -133,7 +132,6 @@ body[data-page="settings"] #accountStorageStatus{overflow-wrap:anywhere}
  #overview #stats{padding:13px 0}
  #overview .stat:first-child{padding-bottom:12px;margin-bottom:10px}
  #setup .formgrid{gap:8px}
- #setup .practice-toggle{font-size:12px;margin:5px 0}
  #overview .stat:nth-child(4) span{display:block;padding-inline:4px}
  #setup .field select,.shortValue{font-size:13px}
  #setup .field select{min-width:0!important}

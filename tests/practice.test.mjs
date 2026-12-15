@@ -40,3 +40,8 @@ test('merge most recent preferences independently by deck and preserve local rul
   assert.equal(result.sessions.a.box,'1');
   assert.equal(result.sessions.b.box,'3');
 });
+
+test('a saved session retains its filters without the retired frozen-card override',()=>{
+  const result=settings({sessions:{deck:{mode:'flip',size:'20',time:7,includeFrozen:true}}});
+  assert.deepEqual(result.sessions.deck,{mode:'flip',size:'20',time:7});
+});
