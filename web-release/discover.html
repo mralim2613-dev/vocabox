@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Hazır dəstlər · Vocabox</title>
+<link rel="stylesheet" href="/assets/index-CpLzPiXy.css">
+<style>
+body{padding:0 0 3rem;background:#f5f7f6}main{max-width:1080px;margin:auto;padding:24px 16px}h1{font-size:clamp(26px,5vw,40px);margin:10px 0}a{color:#16563f;font-weight:700}#notice{position:sticky;top:4px;background:#e2f1e6;padding:14px;border-radius:12px;z-index:10}#notice:empty{display:none}#discoverChips{overflow:auto}footer{margin-top:2rem}
+</style></head><body><main>
+<a href="/">Vocabox</a><h1>Hazır dəstləri kəşf et</h1>
+<p>Nümunələrə bax və istədiyin dəsti telefonundakı Vocabox tətbiqinə əlavə et.</p>
+<p id="notice" role="status"></p>
+<div id="discoverChips" class="discover-chips"></div><div id="discoverGrid" class="discover-grid"></div>
+<footer><a href="/privacy.html">Məxfilik siyasəti</a> · <a href="/support.html">Dəstək</a></footer></main>
+<script type="module">
+import {drawDiscovery,loadDiscoverDeck} from './assets/episode-discovery.mjs';
+const notice=document.querySelector('#notice');
+function render(){
+  drawDiscovery(document.querySelector('#discoverChips'),document.querySelector('#discoverGrid'),{
+    language:'en',base:'/',isInstalled:()=>false,load:entry=>loadDiscoverDeck(entry,'/'),
+    add(entry){
+      const link=document.createElement('a');
+      link.textContent='Tətbiqdə aç';
+      link.href='vocabox://deck/'+encodeURIComponent(entry.id);
+      notice.replaceChildren('“'+entry.title+'” üçün Vocabox-u açın. Açılmırsa, telefonda uyğun versiyanın quraşdırıldığını yoxlayın. ',link);
+      render();
+      link.click();
+    }
+  });
+}
+render();
+</script></body></html>

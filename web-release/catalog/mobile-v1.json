@@ -1,0 +1,610 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "zootopia-2016",
+      "deckId": "film-zootopia-2016",
+      "deckName": "Zootopia (2016)",
+      "file": "zootopia-2016.json",
+      "language": "en",
+      "category": "cartoon",
+      "label": "Cizgi filmi",
+      "title": "Zootopia (2016)",
+      "level": "A2–B2",
+      "cards": 323,
+      "words": 138,
+      "phrases": 185,
+      "cover": "covers/zootopia-2016.webp",
+      "color": [
+        "#4f8fd6",
+        "#1d3f7a"
+      ],
+      "emoji": "🦊",
+      "description": "Polis və dedektiv lüğəti, gündəlik danışıq ifadələri. Personajlar aydın və tempdə danışır.",
+      "bytes": 93967,
+      "sha256": "67508269f05b8ba68681703fb9b939fc851980762b594ce7c8cc0aa4ebec21e6",
+      "samples": [
+        {
+          "en": "just as long as",
+          "az": "bir şərtlə ki",
+          "example": "Yeah, just as long as you don't believe in em too much."
+        },
+        {
+          "en": "back up",
+          "az": "geri çəkil",
+          "example": "Okay, we're sending back up!"
+        },
+        {
+          "en": "to be fair",
+          "az": "ədalətli olsaq",
+          "example": "but to be fair, you did stop a master criminal from stealing two dozen..."
+        },
+        {
+          "en": "sore loser",
+          "az": "məğlubiyyəti qəbul etməyən adam",
+          "example": "First off, you throw like a bunny, second, you're a very sore loser."
+        },
+        {
+          "en": "go nuts",
+          "az": "dəli olmaq, özünü itirmək",
+          "example": "Do you think I might go nuts?"
+        },
+        {
+          "en": "out-number",
+          "az": "sayca üstün olmaq",
+          "example": "They may be strong and loud, but prey out-number predators 10 to one."
+        }
+      ]
+    },
+    {
+      "id": "inside-out-2015",
+      "deckId": "film-inside-out-2015",
+      "deckName": "Inside Out (2015)",
+      "file": "inside-out-2015.json",
+      "language": "en",
+      "category": "cartoon",
+      "label": "Cizgi filmi",
+      "title": "Inside Out (2015)",
+      "level": "A2–B1",
+      "cards": 591,
+      "words": 479,
+      "phrases": 112,
+      "cover": "covers/inside-out-2015.webp",
+      "color": [
+        "#f2b134",
+        "#d0453a"
+      ],
+      "emoji": "😊",
+      "description": "Hisslər və emosiyalar lüğəti: bunu başqa yerdə tapmaq çətindir. Uşaq və böyük üçün eyni dərəcədə maraqlı.",
+      "bytes": 157896,
+      "sha256": "f1ba291686ba0bbf174958a0bfc2f1f5c32455f9b87361eb31d4380013cba25c",
+      "samples": [
+        {
+          "en": "bust",
+          "az": "uğursuzluq (danışıq)",
+          "example": "The party was a total bust."
+        },
+        {
+          "en": "exhilaration",
+          "az": "coşqu",
+          "example": "She felt exhilaration on the roller coaster."
+        },
+        {
+          "en": "mayor",
+          "az": "mer, şəhər başçısı",
+          "example": "The mayor opened the new park."
+        },
+        {
+          "en": "sadness",
+          "az": "kədər",
+          "example": "There was sadness in her eyes."
+        },
+        {
+          "en": "tiny",
+          "az": "balaca, xırda",
+          "example": "The baby has tiny hands."
+        },
+        {
+          "en": "lay off",
+          "az": "işdən çıxarmaq",
+          "example": "The company laid off fifty workers."
+        }
+      ]
+    },
+    {
+      "id": "kung-fu-panda-2008",
+      "deckId": "film-kung-fu-panda-2008",
+      "deckName": "Kung Fu Panda (2008)",
+      "file": "kung-fu-panda-2008.json",
+      "language": "en",
+      "category": "cartoon",
+      "label": "Cizgi filmi",
+      "title": "Kung Fu Panda (2008)",
+      "level": "A2–B1",
+      "cards": 390,
+      "words": 325,
+      "phrases": 65,
+      "cover": "covers/kung-fu-panda-2008.webp",
+      "color": [
+        "#e0a040",
+        "#7a3d12"
+      ],
+      "emoji": "🐼",
+      "description": "Danışıq aydın, cümlələr qısadır. Motivasiya və “özünə inan” ifadələri ilə doludur.",
+      "bytes": 107639,
+      "sha256": "8ac5b9f5973dc21eea2a2376420a933fe61a4346f2b8ed6ee80a8df76a851ce9",
+      "samples": [
+        {
+          "en": "belly",
+          "az": "qarın",
+          "example": "The cat lay on its belly in the sun."
+        },
+        {
+          "en": "disgust",
+          "az": "ikrah, iyrənmə",
+          "example": "She looked at the food with disgust."
+        },
+        {
+          "en": "idiot",
+          "az": "axmaq, səfeh",
+          "example": "I felt like an idiot when I lost my keys again."
+        },
+        {
+          "en": "quit",
+          "az": "atmaq, tərk etmək",
+          "example": "He quit his job."
+        },
+        {
+          "en": "tender",
+          "az": "incə; ağrıyan",
+          "example": "My knee is still tender."
+        },
+        {
+          "en": "in front of",
+          "az": "qarşısında, önündə",
+          "example": "Meet me in front of the school."
+        }
+      ]
+    },
+    {
+      "id": "shrek-2001",
+      "deckId": "film-shrek-2001",
+      "deckName": "Shrek (2001)",
+      "file": "shrek-2001.json",
+      "language": "en",
+      "category": "cartoon",
+      "label": "Cizgi filmi",
+      "title": "Shrek (2001)",
+      "level": "B1",
+      "cards": 683,
+      "words": 566,
+      "phrases": 117,
+      "cover": "covers/shrek-2001.webp",
+      "color": [
+        "#8cbf3f",
+        "#2f5a1c"
+      ],
+      "emoji": "🧅",
+      "description": "Danışıq aydın və gündəlikdir, çoxlu idiom və zarafat var. Danışıq dilini tutmaq üçün ideal.",
+      "bytes": 172374,
+      "sha256": "5df2c9163de2c05cb58b0b8561e42c32dc1ae2bf0d018c8a7345812586e97751",
+      "samples": [
+        {
+          "en": "boiling",
+          "az": "qaynar, qaynayan",
+          "example": "Pour the boiling water carefully."
+        },
+        {
+          "en": "ending",
+          "az": "son, sonluq",
+          "example": "I love the happy ending."
+        },
+        {
+          "en": "lid",
+          "az": "qapaq",
+          "example": "Put the lid on the pot."
+        },
+        {
+          "en": "rest",
+          "az": "istirahət; qalan hissə",
+          "example": "Take a rest. / Eat the rest later."
+        },
+        {
+          "en": "thorn",
+          "az": "tikan",
+          "example": "Roses have thorns."
+        },
+        {
+          "en": "keep going",
+          "az": "davam et",
+          "example": "Don't stop, keep going!"
+        }
+      ]
+    },
+    {
+      "id": "harry-potter-1-2001",
+      "deckId": "film-harry-potter-1-2001",
+      "deckName": "Harry Potter və Fəlsəfə Daşı (2001)",
+      "file": "harry-potter-1-2001.json",
+      "language": "en",
+      "category": "film",
+      "label": "Film",
+      "title": "Harry Potter və Fəlsəfə Daşı (2001)",
+      "level": "B1–B2",
+      "cards": 575,
+      "words": 488,
+      "phrases": 87,
+      "cover": "covers/harry-potter-1-2001.webp",
+      "color": [
+        "#5a2a2a",
+        "#1b1d3a"
+      ],
+      "emoji": "⚡",
+      "description": "Britaniya ingiliscəsi ilə tanışlıq. Məktəb həyatı, sehr və dostluq sözləri; seriyanın davamına körpü.",
+      "bytes": 190322,
+      "sha256": "6ca053878525d239bb368b0c6e2e752d2e522151b0470e262ee9ef4bfa65791a",
+      "samples": [
+        {
+          "en": "breach",
+          "az": "pozuntu; yarıq",
+          "example": "That is a breach of school rules."
+        },
+        {
+          "en": "equip",
+          "az": "təchiz etmək",
+          "example": "The room is equipped with computers."
+        },
+        {
+          "en": "lip",
+          "az": "dodaq",
+          "example": "She bit her lip."
+        },
+        {
+          "en": "rat",
+          "az": "siçovul",
+          "example": "A rat ran across the road."
+        },
+        {
+          "en": "tale",
+          "az": "nağıl, hekayə",
+          "example": "Grandpa told us an old tale."
+        },
+        {
+          "en": "keep up",
+          "az": "ayaqlaşmaq; davam etmək",
+          "example": "Keep up the good work!"
+        }
+      ]
+    },
+    {
+      "id": "friends-s01",
+      "deckId": "film-friends-s01",
+      "deckName": "Friends · 1-ci sezon",
+      "file": "friends-s01.json",
+      "language": "en",
+      "category": "series",
+      "label": "Serial · 24 bölüm",
+      "title": "Friends · 1-ci sezon",
+      "level": "B1–B2",
+      "cards": 2946,
+      "words": 1436,
+      "phrases": 1510,
+      "cover": "covers/friends-s01.webp",
+      "color": [
+        "#7b4bb3",
+        "#3a1f63"
+      ],
+      "emoji": "☕",
+      "description": "Gündəlik danışıq ingiliscəsi üçün klassik. Kartlar bölüm-bölüm açılır, izlədiyin bölümlə birgə öyrən.",
+      "bytes": 908164,
+      "sha256": "c6d7aefb0b40910f857ccc2905ba77b953a206e0a0f729a56409f67efa86dd45",
+      "samples": [
+        {
+          "en": "honestly",
+          "az": "düzünü desəm; açığı",
+          "example": "Honestly, I don't remember his name."
+        },
+        {
+          "en": "for a second",
+          "az": "bir anlıq, bir saniyəlik",
+          "example": "Could you hold the door for a second?"
+        },
+        {
+          "en": "put someone on the phone",
+          "az": "telefonu birinə vermək",
+          "example": "Can you put your sister on the phone?"
+        },
+        {
+          "en": "plunge into",
+          "az": "birdən bir vəziyyətə salmaq, sürükləmək",
+          "example": "The blackout plunged the street into darkness."
+        },
+        {
+          "en": "filth",
+          "az": "çirk, murdar məzmun",
+          "example": "The shelves were covered in filth."
+        },
+        {
+          "en": "start all over again",
+          "az": "lap əvvəldən yenidən başlamaq",
+          "example": "I entered the wrong address and had to start all over again."
+        }
+      ]
+    },
+    {
+      "id": "what-a-wonderful-world",
+      "deckId": "film-what-a-wonderful-world",
+      "deckName": "What a Wonderful World",
+      "file": "what-a-wonderful-world.json",
+      "language": "en",
+      "category": "song",
+      "label": "Mahnı · Louis Armstrong",
+      "title": "What a Wonderful World",
+      "level": "A2–B1",
+      "cards": 98,
+      "words": 68,
+      "phrases": 30,
+      "cover": "covers/what-a-wonderful-world.webp",
+      "color": [
+        "#47704a",
+        "#274657"
+      ],
+      "emoji": "🌈",
+      "description": "Təbiəti və gündəlik görüşləri təsvir edən sözlər və ifadələr.",
+      "bytes": 33538,
+      "sha256": "afc17bfba3cc0358124ef279fc72a98a96758d4daadfa4883b31446493edafba",
+      "samples": [
+        {
+          "en": "rainbow",
+          "az": "göy qurşağı",
+          "example": "A rainbow appeared above the hills after the shower."
+        },
+        {
+          "en": "more than you'll ever know",
+          "az": "heç vaxt təsəvvür edə bilməyəcəyin qədər çox",
+          "example": "What you said helped me more than you'll ever know."
+        },
+        {
+          "en": "what",
+          "az": "nə; hansı",
+          "example": "What did you find under the chair?"
+        },
+        {
+          "en": "go",
+          "az": "getmək; davam etmək",
+          "example": "Can we go now?"
+        },
+        {
+          "en": "more",
+          "az": "daha çox; əlavə",
+          "example": "She wanted more time to think."
+        },
+        {
+          "en": "sacred night",
+          "az": "müqəddəs gecə",
+          "example": "People gathered to mark the sacred night."
+        }
+      ]
+    },
+    {
+      "id": "another-love",
+      "deckId": "film-another-love",
+      "deckName": "Another Love",
+      "file": "another-love.json",
+      "language": "en",
+      "category": "song",
+      "label": "Mahnı · Tom Odell",
+      "title": "Another Love",
+      "level": "A2–B2",
+      "cards": 121,
+      "words": 80,
+      "phrases": 41,
+      "cover": "covers/another-love.webp",
+      "color": [
+        "#536779",
+        "#263148"
+      ],
+      "emoji": "🌼",
+      "description": "Hissləri ifadə etmək, qayğı göstərmək və münasibətlər barədə danışmaq üçün sözlər.",
+      "bytes": 36371,
+      "sha256": "e11c5e42d41081c55b2f3dc57b2d4f796be951212ad7dbb41e5829b2c617d5aa",
+      "samples": [
+        {
+          "en": "use up",
+          "az": "tamamilə sərf etmək, tükətmək",
+          "example": "We used up all the flour making pancakes."
+        },
+        {
+          "en": "win",
+          "az": "qalib gəlmək, üstün gəlmək",
+          "example": "He knew he could win the debate if he stayed calm."
+        },
+        {
+          "en": "it's",
+          "az": "bu o deməkdir / bu ...-dır (it is); olub (it has)",
+          "example": "It's been cold all week."
+        },
+        {
+          "en": "all",
+          "az": "bütün; hamısı",
+          "example": "All the windows were open."
+        },
+        {
+          "en": "that'd",
+          "az": "bu elə olardı (that would)",
+          "example": "That'd be easier after lunch."
+        },
+        {
+          "en": "hurt someone",
+          "az": "kimisə incitmək",
+          "example": "I didn't intend to hurt anyone with my remark."
+        }
+      ]
+    },
+    {
+      "id": "i-will-survive",
+      "deckId": "film-i-will-survive",
+      "deckName": "I Will Survive",
+      "file": "i-will-survive.json",
+      "language": "en",
+      "category": "song",
+      "label": "Mahnı · Gloria Gaynor",
+      "title": "I Will Survive",
+      "level": "B1–B2",
+      "cards": 203,
+      "words": 131,
+      "phrases": 72,
+      "cover": "covers/i-will-survive.webp",
+      "color": [
+        "#a92069",
+        "#531a55"
+      ],
+      "emoji": "🪩",
+      "description": "Ayrılıqdan sonra özünə inamı bərpa etmək haqqında sözlər və frazeoloji ifadələr.",
+      "bytes": 63983,
+      "sha256": "9a7dda034e36f10fcedd5cf16e542fe02252ead86d3c9b1ba4909327ef740591",
+      "samples": [
+        {
+          "en": "turn around",
+          "az": "geri dönmək, üzünü çevirmək",
+          "example": "Turn around so I can take your picture."
+        },
+        {
+          "en": "leave",
+          "az": "qoyub getmək, saxlamaq",
+          "example": "Leave the documents on my desk, please."
+        },
+        {
+          "en": "afraid",
+          "az": "qorxan; qorxmuş",
+          "example": "The little dog was afraid of the vacuum cleaner."
+        },
+        {
+          "en": "I'd've",
+          "az": "edərdim (I would have)",
+          "example": "If I'd've taken the bus, I'd be home now."
+        },
+        {
+          "en": "so",
+          "az": "elə; çox; buna görə",
+          "example": "It was so windy that we went home."
+        },
+        {
+          "en": "lie down and die",
+          "az": "tam təslim olmaq, mübarizədən əl çəkmək",
+          "example": "We lost our funding, but we weren't about to lie down and die."
+        }
+      ]
+    },
+    {
+      "id": "we-are-the-champions",
+      "deckId": "film-we-are-the-champions",
+      "deckName": "We Are the Champions",
+      "file": "we-are-the-champions.json",
+      "language": "en",
+      "category": "song",
+      "label": "Mahnı · Queen",
+      "title": "We Are the Champions",
+      "level": "B1–B2",
+      "cards": 126,
+      "words": 76,
+      "phrases": 50,
+      "cover": "covers/we-are-the-champions.webp",
+      "color": [
+        "#b85729",
+        "#681f25"
+      ],
+      "emoji": "🏆",
+      "description": "Qələbə, səhnə və çətinliklərin öhdəsindən gəlmək haqqında sözlər və ifadələr.",
+      "bytes": 40437,
+      "sha256": "a69ea9a04a29be93080bde42e8ad402e15179eeb77834df13535cc9ec0ee9524",
+      "samples": [
+        {
+          "en": "kick sand in someone's face",
+          "az": "kimisə alçaltmaq, güc göstərib əzmək",
+          "example": "The rival kicked sand in their faces by calling their first win a fluke."
+        },
+        {
+          "en": "challenge",
+          "az": "çətin sınaq, çətinlik",
+          "example": "Organizing the event was a challenge."
+        },
+        {
+          "en": "keep on fighting",
+          "az": "mübarizəyə davam etmək",
+          "example": "The workers decided to keep on fighting for safer conditions."
+        },
+        {
+          "en": "of",
+          "az": "-ın, -in; ...-dan",
+          "example": "She drew the outline of the lake."
+        },
+        {
+          "en": "bring",
+          "az": "gətirmək",
+          "example": "Please bring some fresh bread."
+        },
+        {
+          "en": "on and on",
+          "az": "uzun-uzadı, dayanmadan",
+          "example": "The couple argued on and on about the route."
+        }
+      ]
+    },
+    {
+      "id": "the-winner-takes-it-all",
+      "deckId": "film-the-winner-takes-it-all",
+      "deckName": "The Winner Takes It All",
+      "file": "the-winner-takes-it-all.json",
+      "language": "en",
+      "category": "song",
+      "label": "Mahnı · ABBA",
+      "title": "The Winner Takes It All",
+      "level": "B1–B2",
+      "cards": 206,
+      "words": 135,
+      "phrases": 71,
+      "cover": "covers/the-winner-takes-it-all.webp",
+      "color": [
+        "#487d85",
+        "#173944"
+      ],
+      "emoji": "🃏",
+      "description": "Münasibətləri oyun və yarış dili ilə təsvir edən sözlər və ifadələr.",
+      "bytes": 67409,
+      "sha256": "c3d3b4ea238f0c9faac13cfc537216ad7b780030f7cfd61203591028de1a07f7",
+      "samples": [
+        {
+          "en": "figure",
+          "az": "düşünmək, belə qənaətə gəlmək",
+          "example": "I figured you'd want a seat near the front."
+        },
+        {
+          "en": "stand",
+          "az": "ayaq üstə durmaq, dayanmaq",
+          "example": "She stood beside the piano during the song."
+        },
+        {
+          "en": "I",
+          "az": "mən",
+          "example": "I keep a spare key in my bag."
+        },
+        {
+          "en": "think",
+          "az": "düşünmək; hesab etmək",
+          "example": "I think this is the right platform."
+        },
+        {
+          "en": "can",
+          "az": "bacarmaq; edə bilmək",
+          "example": "Can I ask a question?"
+        },
+        {
+          "en": "as cold as ice",
+          "az": "buz kimi soyuq, çox hissiz",
+          "example": "The water in the bucket was as cold as ice."
+        }
+      ]
+    }
+  ]
+}
