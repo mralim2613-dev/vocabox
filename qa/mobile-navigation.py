@@ -15,6 +15,7 @@ with sync_playwright() as p:
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.route('**/assets/vocabox-account.js',lambda r:r.fulfill(content_type='text/javascript',body=''))
+        page.route('https://**/*',lambda r:r.abort())
         page.goto('http://127.0.0.1:'+str(server.server_port))
         expect(page.locator('#start')).to_be_enabled()
         def fit():

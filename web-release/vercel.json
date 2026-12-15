@@ -1,1 +1,41 @@
-{"git":{"deploymentEnabled":{"feature/mobile-web-parity":false,"feature/practice-settings":false,"feature/mobile-practice":false,"feature/mobile-sqlite":false,"feature/mobile-offline-sync":false,"feature/mobile-navigation":false}}}
+{
+  "git": {
+    "deploymentEnabled": {
+      "feature/mobile-web-parity": false,
+      "feature/practice-settings": false,
+      "feature/mobile-practice": false,
+      "feature/mobile-sqlite": false,
+      "feature/mobile-offline-sync": false,
+      "feature/mobile-navigation": false,
+      "feature/mobile-deck-downloads": false
+    }
+  },
+  "headers": [
+    {
+      "source": "/catalog/mobile-v1.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/catalog/films/:path*",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ]
+}

@@ -44,6 +44,10 @@ if(process.argv.includes('--assets')) {
  assert.match(await read('android/app/capacitor.build.gradle'),/capacitor-community-sqlite/);
  assert.equal(await read('dist/assets/mobile-cloud.mjs'),await read('src/mobile/mobile-cloud.mjs'));
  assert.ok(files.some(f=>f.name==='merge-study.mjs'));
+ assert.ok(files.some(f=>f.name==='remote-decks.mjs'));
+ for(const dir of ['dist','android/app/src/main/assets/public','ios/App/App/public']){
+   assert.ok(!(await fs.readdir(join(dir,'catalog/films'),{recursive:true})).some(name=>name.endsWith('.json')),dir+': full deck in app');
+ }
  const digest=async path=>createHash('sha256').update(await fs.readFile(path)).digest('hex');
  for(const target of ['android/app/src/main/assets/public','ios/App/App/public']) {
   for(const file of files){

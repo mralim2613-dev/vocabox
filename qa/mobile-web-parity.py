@@ -1,4 +1,5 @@
 """Run after npm run sync. Chromium WebView simulation, no production writes."""
+from pathlib import Path
 from sqlite_bridge import install_bridge
 import os, time, threading, functools, http.server
 from playwright.sync_api import sync_playwright, expect
@@ -17,6 +18,10 @@ def backend(route):
     if req.method=='OPTIONS':
         return route.fulfill(status=204,headers=headers)
     requests.append(path)
+    if path in ('https://vocaboxmd.vercel.app/catalog/mobile-v1.json',
+                'https://vocaboxmd.vercel.app/catalog/films/another-love.json'):
+        return route.fulfill(body=Path('web-release/'+path.split('.app/')[1]).read_bytes(),
+                             headers=headers,content_type='application/json')
     data={}
     if path.endswith('/auth/v1/token'):
         assert req.post_data_json['email']=='trial_user@vocabox-account.example'
@@ -100,7 +105,13 @@ with sync_playwright() as p:
             page.get_by_role('button',name='Mahnılar',exact=True).tap()
             expect(page.locator('#discoverGrid .discover-card')).to_have_count(5)
             song=page.locator('.discover-card',has_text='Another Love')
-            song.get_by_role('button',name='Əlavə et').tap()
+            song.get_by_role('button',name='Bax').tap()
+            expect(page.locator('#discoverPreview .discover-sample')).to_have_count(6)
+            assert not any('/catalog/films/' in url for url in requests)
+            page.locator('#discoverPreview').get_by_role('button',name='Bağla').tap()
+            song.get_by_role('button',name='Yüklə',exact=True).tap()
+            expect(song.get_by_role('button',name='✓ Yüklənib')).to_be_visible()
+            expect(page.locator('#deck')).to_have_value('film-another-love')
             menu('study')
             page.select_option('#kind','word')
             page.select_option('#size','10')
@@ -179,6 +190,7 @@ with sync_playwright() as p:
         db.close()
         server.shutdown()
         server.server_close()
+    assert requests.count('https://vocaboxmd.vercel.app/catalog/films/another-love.json')==1
     assert requests.count('https://vocaboxmd.vercel.app/api/register')==1
     assert any(x.endswith('/vocabox_guides') for x in requests)
     assert not errors,errors

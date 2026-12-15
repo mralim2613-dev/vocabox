@@ -1,3 +1,4 @@
+import {attachCatalog} from './attach-catalog.mjs';
 import {attachSQLite} from './attach-sqlite.mjs';
 // The deployed web app is the canonical client. Package it locally for both WebViews.
 import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
@@ -17,7 +18,8 @@ function replaceOnce(text,fragment,replacement){
 await rm(target,{recursive:true,force:true});
 await mkdir(target);
 for(const name of ['assets','catalog','icons','favicon.svg','index.html','privacy.html','terms.html','support.html','delete-account.html']){
-  await cp(join(source,name),join(target,name),{recursive:true});
+  await cp(join(source,name),join(target,name),{recursive:true,
+    filter:path=>!(path.startsWith(join(source,'catalog','films'))&&path.endsWith('.json'))});
 }
 await rm(join(target,'assets/install-vocabox.js'));
 const updatePrivacy=text=>replaceOnce(text,'Lokal məlumat brauzer/WebView yaddaşında saxlanır.',
@@ -55,7 +57,7 @@ const legacy=/ct=\(\)=>Ze\(Qe\+"user_number"\).*?Il=\(\)=>Ze\(Qe\+"user_language
 const hooks=code.match(legacy);
 assert.equal(hooks?.length,1,'Review legacy identity adapter');
 code=replaceOnce(code,hooks[0],'ct=()=>null,Il=()=>null');
-// The packaged release includes every catalog locally and has no PWA worker.
+// Native builds keep core dictionaries locally and fetch optional content on demand.
 code=replaceOnce(code,'"serviceWorker"in navigator&&!window.Capacitor?.isNativePlatform?.()','false');
 assert.ok(code.includes('window.vocaboxAccountStorage'));
 ({auth,code}=await attachSQLite({read,write,replaceOnce,auth,code,source:name=>readFile(join(root,name),'utf8')}));
@@ -75,6 +77,7 @@ guide=guide.replace('Menyudakı “Dəstləri kəşf et” bölməsində film v�
   .replace('Qiymətləndirdiyin kartlar bu gün təkrar göstərilmir.','Təkrar vaxtını qutu qaydaların müəyyən edir.');
 await write(guidePath,guide);
 await write(account,auth);
+code=await attachCatalog({root,target,read,write,code,replaceOnce});
 await write(main,code);
 
 // Native Filesystem/Share chunks still reference the filename from before the
