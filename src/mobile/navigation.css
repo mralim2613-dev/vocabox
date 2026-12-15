@@ -1,0 +1,162 @@
+:root{--pine:#164b3c;--mint:#d7ef9a;--paper:#f6f6f0;--edge:#dfe6df;--bottom:calc(79px + env(safe-area-inset-bottom,0px));--gutter:clamp(12px,4.5vw,22px)}
+html{background:var(--paper);scroll-padding:16px 0 var(--bottom);-webkit-tap-highlight-color:transparent}
+body{background:var(--paper);padding:env(safe-area-inset-top,0px) max(env(safe-area-inset-right),var(--gutter)) var(--bottom) max(env(safe-area-inset-left),var(--gutter));max-width:760px;margin:auto;color:#19392f}
+body header,body main{padding:0;margin:0;width:100%}
+body header{background:none;box-shadow:none;border:0;position:static}
+body header>.row{display:flex;align-items:center;gap:8px;min-height:68px;flex-wrap:nowrap}
+header nav,#mobileNavButton,body footer,#tab-study>.topline,#setup .study-title,body:not([data-page="study"]):not([data-page="library"]):not([data-page="import"]) .selectbar{display:none!important}
+body .header-actions{gap:7px}
+body .brand{font-size:21px;gap:8px}
+body .brand svg{width:34px;height:34px}
+button.appIcon,#languagePicker,#addSheet h2+button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:14px;background:white;border:1px solid var(--edge);color:var(--pine)}
+body button{touch-action:manipulation}
+body button:active:not(:disabled){transform:scale(.97)}
+body button:focus-visible,body a:focus-visible{outline:3px solid #72a477;outline-offset:2px}
+body .topline{margin:8px 0 18px}
+body h1{font-size:27px;letter-spacing:-.8px}
+body h2{font-size:19px;letter-spacing:-.4px}
+body .panel{border-color:var(--edge);border-radius:20px;box-shadow:none;padding:16px}
+body .selectbar{display:block;margin:2px 0 12px}
+body .selectbar .deck{max-width:none!important;width:100%}
+.selectbar label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+body #deck{padding:0 36px 0 14px;font-weight:650;color:var(--pine);border-radius:14px;font-size:16px;height:47px}
+#overview{position:relative;background:linear-gradient(118deg,#143e34,#235c46);border-radius:21px;color:#fff;overflow:hidden;margin-bottom:14px}
+.deckArt{position:absolute;right:10px;top:4px;width:104px;pointer-events:none}
+#overview #stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:17px 0 15px}
+#overview .stat,.profileData .stat{border:0;box-shadow:none;background:none;border-radius:0;min-width:0;padding:0;text-align:center}
+#overview .stat:first-child{grid-column:1/-1;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px;text-align:left;margin:0 18px 13px;padding-bottom:15px;border-bottom:1px solid #ffffff30}
+#overview .stat strong{font-size:21px;color:white;line-height:1.15;font-weight:700;letter-spacing:-.5px}
+#overview .stat span{color:#e3efe6;font-size:11px;margin:4px 0 0;line-height:1.3}
+#overview .stat:first-child strong{font-size:clamp(22px,6.6vw,31px);max-width:70%;letter-spacing:-.8px}
+#overview .stat:first-child span{color:var(--mint);font-weight:650;font-size:13px;margin:0}
+#overview .stat:nth-child(n+3){border-left:1px solid #ffffff27}
+body .study-grid{display:grid;grid-template-columns:1fr;gap:14px}
+#setup .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#setup .field{min-width:0;gap:5px;position:relative}
+#setup .field:has(#box){grid-column:1/-1}
+#setup .field:has(#kind){grid-column:1}
+#setup .field:has(#size){grid-column:2;grid-row:3}
+#setup .field:has(#episodeStart){grid-column:1/-1;grid-row:4}
+#setup .field label{margin:0;font-size:12px;color:#486359}
+body #setup select{height:44px;min-height:44px;padding:0 8px;background-color:#fafbf8;border-color:#dfe6df;border-radius:12px;font-size:14px;width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+#setup .practice-toggle{margin:12px 0 10px;min-height:32px;font-size:13px;color:#39564b}
+#setup #levelNote{margin:0 0 12px!important}
+#setup .start-block{display:flex;flex-direction:column-reverse;align-items:stretch;gap:9px;margin:0;padding:0;border:0;text-align:center}
+#setup #start,#cardActions #reveal,#cardActions #nextCard{background:var(--pine);border:none;min-height:52px;font-size:16px;width:100%;border-radius:15px;font-weight:700;color:#fff}
+#poolInfo{font-size:12px}
+#boxes .box{min-height:52px}
+body #appNav{position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));inset:auto 0 0;z-index:45;max-width:760px;margin:auto;overflow:visible;padding:6px max(4px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));background:#fff;border-top:1px solid var(--edge);box-shadow:0 -5px 22px #15372e08}
+#appNav button{padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:clamp(10px,2.85vw,12px);font-weight:600;gap:3px;border:0;min-height:55px;min-width:0;color:#61776f;white-space:nowrap;background:none;letter-spacing:-.2px}
+#appNav button span{height:32px;width:48px;border-radius:18px;display:grid;place-items:center}
+#appNav [aria-current]{color:var(--pine);font-weight:750}
+#appNav [aria-current] span{background:#e3f1de}
+#appNav #quickAdd span{width:46px;height:46px;margin-top:-12px;border-radius:16px;background:var(--pine);color:var(--mint);box-shadow:0 0 0 4px white}
+#quickAdd svg{width:28px;height:28px}
+#addSheet{margin:auto auto 0;inset:auto 0 0;width:100%;max-width:590px;padding:20px var(--gutter) calc(22px + env(safe-area-inset-bottom));border:0;border-radius:26px 26px 0 0;background:#fff}
+#addSheet::backdrop{background:#0b241e85}
+#addSheet .row{margin:0 0 10px}
+#addSheet h2{margin:0;font-size:23px}
+.appRow{display:flex;align-items:center;gap:12px;padding:12px 0;border:0;background:none;width:100%;font-weight:600;font-size:15px;border-radius:0;color:#1b3b31;text-decoration:none;text-align:left}
+.appRow+.appRow{border-top:1px solid var(--edge)}
+.appRow span,.profileHead>span{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;background:#ecf4e8;color:var(--pine);border-radius:12px}
+.appRow>svg{margin-left:auto;width:18px;color:#7f918b}
+.profileHead,.profileLinks,.profileData,.appLinks{border-radius:20px;padding:5px 15px;background:#fff;border:1px solid var(--edge);margin-bottom:14px}
+.profileHead{display:flex;gap:12px;align-items:center;padding:18px 14px;color:white;background:var(--pine);border:none}
+.profileHead>span{width:46px;height:46px;border-radius:50%;background:var(--mint)}
+.profileHead>div{min-width:0;display:grid;gap:4px}
+.profileHead strong{overflow-wrap:anywhere;font-size:16px}
+.profileHead small{color:#dbeadc}
+.profileHead #accountButton{margin-left:auto;white-space:nowrap;flex-shrink:0;border:0;border-radius:12px;min-height:44px}
+.profileData{padding:16px}
+.profileData h2{overflow-wrap:anywhere;margin:0 0 12px}
+.profileData>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.profileData .stat{background:#f2f6ef;padding:12px;border-radius:14px}
+.profileData .stat strong{font-size:18px}
+body.in-practice header,body.in-practice #appNav,body.in-practice #overview{display:none!important}
+body.in-practice{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+body.in-practice #tab-study .panel{border:none;background:transparent;padding:0}
+#session:not([hidden]){display:flex;flex-direction:column;min-height:calc(100vh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:10px 0}
+#session .session-bar{justify-content:space-between;margin:0}
+#session .session-bar h2{margin:0;font-size:21px}
+#endSession{min-height:44px;border:1px solid var(--edge);border-radius:14px}
+#sessionCount{margin:0 0 10px}
+#session .track{margin:0 0 16px;height:7px;border-radius:8px}
+#session .track i{background:#40885b}
+#session #card{padding:20px 15px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:1px solid var(--edge);border-radius:24px;min-height:244px;margin:0;box-shadow:0 6px 0 #e3eadf}
+#card>*{max-width:100%}
+#card .term{font-size:clamp(26px,8.4vw,40px);letter-spacing:-.8px;overflow-wrap:anywhere}
+#card .practice-card-tools{align-self:stretch;justify-content:space-between;margin-bottom:14px}
+#card .practice-card-tools button{width:44px;height:44px;border-radius:50%;font-size:21px}
+#card .practice-card-tools [aria-pressed=true]{background:#f7efc3;color:#926317}
+#card #answerBack{width:100%}
+#session #cardActions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+#session #cardActions button{flex:1 1 0;min-height:52px;border-radius:15px;font-size:15px;padding:10px 6px}
+#session #cardActions #wrong{background:#fce5e0;color:#9c332e;border-color:#f0c9c2}
+#feedback:empty{display:none}
+#feedback{margin-bottom:0}
+body #toast{bottom:calc(var(--bottom) + 10px)}
+@media(max-width:360px){
+ .deckArt{width:90px}
+ #overview .stat span{font-size:10px}
+ .profileHead>span{display:none}
+ .appRow{font-size:14px}
+ body .panel{padding:12px}
+ body .topline h1{font-size:22px}
+ #setup .field label{font-size:11px}
+ #session #cardActions button{font-size:14px}
+}
+@media(min-width:600px){#overview .stat span{font-size:13px}#overview .stat:first-child strong{font-size:32px}.deckArt{right:30px}}
+@media(prefers-reduced-motion:no-preference){#addSheet[open]{animation:slideIn .18s ease-out}@keyframes slideIn{from{transform:translateY(35px);opacity:.4}}}
+
+#setup .field:has(.shortValue) select{color:transparent;appearance:none}
+#setup .field:has(.shortValue) option{color:#19392f}
+.shortValue{pointer-events:none;position:absolute;bottom:0;left:10px;right:10px;height:44px;line-height:44px;white-space:nowrap;overflow:hidden;font-size:14px;padding-right:14px;text-overflow:ellipsis}
+.shortValue:after{content:"";position:absolute;top:17px;right:1px;width:7px;height:7px;border:solid var(--pine);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#session #answerBack .answer{font-size:21px;line-height:1.35;overflow-wrap:anywhere}
+#session #answerBack .set-answer+.set-answer .answer{font-size:17px;font-weight:500}
+#session #answerBack{margin-top:20px;padding-top:16px}
+#session .term{margin-block:8px}
+#session #cardActions:not(:empty){position:sticky;bottom:0;background:var(--paper);padding:10px 0;z-index:2}
+#session #cardActions:empty{display:none}
+#session #typed{font-size:16px}
+#session .practice-card-tools{margin-bottom:12px}
+#session .card:has(#answerBack[hidden]):not(:has(.choices)) .practice-card-tools{margin-bottom:auto}
+#session .card:has(#answerBack[hidden]):not(:has(.choices)):after{content:'';margin-top:auto;height:48px}
+#session .card .choices{width:100%}
+#overview .stat:first-child strong{font-variant-numeric:tabular-nums}
+#overview .stat:nth-child(4) span{font-size:clamp(10px,2.75vw,12px)}
+body .panel:not(:has(#session:not([hidden]))),body .discover-card{background:#fff}
+#tab-discover .discover-card button{min-height:42px}
+body[data-page="settings"] #accountStorageStatus{overflow-wrap:anywhere}
+@media(max-width:360px){
+ body header>.row{min-height:60px}
+ #overview #stats{padding:13px 0}
+ #overview .stat:first-child{padding-bottom:12px;margin-bottom:10px}
+ #setup .formgrid{gap:8px}
+ #setup .practice-toggle{font-size:12px;margin:5px 0}
+ #overview .stat:nth-child(4) span{display:block;padding-inline:4px}
+ #setup .field select,.shortValue{font-size:13px}
+ #setup .field select{min-width:0!important}
+ body .brand{font-size:18px;gap:5px}
+ .appRow>span{width:32px;height:32px}
+ #session #card{padding:12px}
+}
+@media(max-height:755px){
+ #setup:not([hidden]){display:flex;flex-direction:column}
+ #setup .start-block{order:-1;margin-bottom:14px}
+ #session:not([hidden]){padding:4px 0}
+ #session #card{min-height:210px}
+ #session .track{margin-bottom:9px}
+ #session #cardActions:not(:empty){margin-top:10px}
+}
+@media(max-height:480px){
+ body.in-practice #session #cardActions{position:static}
+ body:has(input:focus,textarea:focus) #appNav{display:none}
+}
+
+body.keyboard-open #appNav{display:none}
+body #appNav button:focus-visible{outline-offset:-3px}
+#appNav button,#quickAdd span{-webkit-user-select:none;user-select:none}
+#session .practice-card-tools button[aria-label="Kartı sil"]{font-size:0}
+#session .practice-card-tools button[aria-label="Kartı sil"]:before{content:'';display:block;width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23705c55' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7'/%3E%3C/svg%3E")}
+#session .practice-card-tools button{display:grid;place-items:center;padding:0}

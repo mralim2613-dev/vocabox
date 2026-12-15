@@ -33,10 +33,10 @@ html=html.replace(panel,match=>match.replace('<div class="panel">','<div class="
 // The cached session may start the tour before a later deferred menu script runs.
 const menu='<script defer src="/assets/mobile-navigation.js"></script>';
 const login='<script type="module" src="/assets/vocabox-account.js"></script>';
-html=replaceOnce(replaceOnce(html,menu,''),login,menu+'\n  '+login);
+html=replaceOnce(replaceOnce(html,menu,''),login,menu+'\n  <script defer src="/assets/navigation.js"></script>\n  '+login);
 const entry=html.match(/src="\/assets\/(index-episode-[\da-f]+\.js)"/)?.[1];
 assert.ok(entry,'Missing shared app entry');
-await write('index.html',html);
+await write('index.html',replaceOnce(html,'</head>','<link rel="stylesheet" href="/assets/navigation.css"></head>'));
 
 // A relative registration URL would point at the phone. Only the public HTTPS endpoint
 // belongs in the app. iOS may return an opaque origin for capacitor://localhost.
@@ -59,6 +59,21 @@ code=replaceOnce(code,hooks[0],'ct=()=>null,Il=()=>null');
 code=replaceOnce(code,'"serviceWorker"in navigator&&!window.Capacitor?.isNativePlatform?.()','false');
 assert.ok(code.includes('window.vocaboxAccountStorage'));
 ({auth,code}=await attachSQLite({read,write,replaceOnce,auth,code,source:name=>readFile(join(root,name),'utf8')}));
+for(const name of ['navigation.js','navigation.css']){
+  await cp(join(root,'src/mobile',name),join(target,'assets',name));
+}
+const guidePath='assets/guide.js';
+let guide=await read(guidePath);
+guide=replaceOnce(guide,guide.match(/  menu: .*?,\n/)[0],`  menu: () => [
+    ['#appNav [data-tab="study"]','Ana səhifə','Dəsti və məşq rejimini seç.'],
+    ['#appNav [data-tab="discover"]','Kəşf et','Film, serial və mahnı dəstlərini tap.'],
+    ['#quickAdd','Əlavə et','Yeni kart, dəst yarat və ya mətndən sözlər əlavə et.'],
+    ['#appNav [data-tab="decks"]','Dəstlərim','Dəstlərini, sözlərini və yadda saxlananları aç.'],
+    ['#appNav [data-tab="profile"]','Profil','Hesabı, statistikanı və məşq qaydalarını buradan idarə et.']
+  ],\n`);
+guide=guide.replace('Menyudakı “Dəstləri kəşf et” bölməsində film və seriallar da var.','Aşağıdakı “Kəşf et” bölməsində film, serial və mahnılar da var.')
+  .replace('Qiymətləndirdiyin kartlar bu gün təkrar göstərilmir.','Təkrar vaxtını qutu qaydaların müəyyən edir.');
+await write(guidePath,guide);
 await write(account,auth);
 await write(main,code);
 

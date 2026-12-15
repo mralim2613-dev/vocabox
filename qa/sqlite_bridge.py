@@ -27,7 +27,11 @@ def install_bridge(page, platform):
     page.add_init_script("""
         window.CapacitorCustomPlatform={name:"""+json.dumps(platform)+"""};
         window.Capacitor={
-          PluginHeaders:[{name:'CapacitorSQLite',methods:
+          nativeCallback:(plugin,method,options,callback)=>{
+            if(plugin==='App'&&options.eventName==='backButton')window.pressAndroidBack=callback;
+            return 'listener';
+          },
+          PluginHeaders:[{name:'App',methods:[{name:'addListener',rtype:'callback'}]},{name:'CapacitorSQLite',methods:
             ['execute','query','executeSet','run','checkConnectionsConsistency','open','createConnection']
               .map(name=>({name,rtype:'promise'}))}],
           nativePromise:(...args)=>window.testSQLite(...args)

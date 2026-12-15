@@ -74,9 +74,23 @@ with sync_playwright() as p:
           const files=[...js.matchAll(/import\\("\\.\\/(index-[\\w-]+\\.js)"\\)/g)];
           for(const [,chunk] of files)await import(new URL(chunk,file));return new Set(files.map(m=>m[1])).size}}''')==2
         def menu(name):
-            page.tap('#mobileNavButton')
-            page.tap('#mobileNavigation [data-tab="'+name+'"]')
+            if name=='settings':
+                page.tap('#appNav [data-tab=profile]')
+                page.tap('#tab-profile [data-tab=settings]')
+            elif name=='saved':
+                page.tap('.header-actions [data-tab=saved]')
+            else:
+                page.tap('#appNav [data-tab="'+name+'"]')
         if not i:
+            page.tap('#quickAdd')
+            page.evaluate('window.pressAndroidBack()')
+            expect(page.locator('#addSheet')).to_be_hidden()
+            menu('settings')
+            page.evaluate('window.pressAndroidBack()')
+            expect(page.locator('#tab-profile')).to_be_visible()
+            expect(page.locator('#profileName')).to_have_text('trial_user')
+            page.evaluate('window.pressAndroidBack()')
+            expect(page.locator('#tab-study')).to_be_visible()
             menu('settings')
             page.select_option('#boxCount','8')
             page.fill('[aria-label="Qutu 4 gün"]','5')
