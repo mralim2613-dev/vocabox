@@ -1,1 +1,1 @@
-{"git":{"deploymentEnabled":{"feature/mobile-web-parity":false,"feature/practice-settings":false,"feature/mobile-practice":false}}}
+{"git":{"deploymentEnabled":{"feature/mobile-web-parity":false,"feature/practice-settings":false,"feature/mobile-practice":false,"feature/mobile-sqlite":false}}}

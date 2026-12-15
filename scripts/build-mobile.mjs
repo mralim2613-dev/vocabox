@@ -1,3 +1,4 @@
+import {attachSQLite} from './attach-sqlite.mjs';
 // The deployed web app is the canonical client. Package it locally for both WebViews.
 import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {strict as assert} from 'node:assert';
@@ -19,7 +20,10 @@ for(const name of ['assets','catalog','icons','favicon.svg','index.html','privac
   await cp(join(source,name),join(target,name),{recursive:true});
 }
 await rm(join(target,'assets/install-vocabox.js'));
-let html=await read('index.html');
+const updatePrivacy=text=>replaceOnce(text,'Lokal məlumat brauzer/WebView yaddaşında saxlanır.',
+  'Kartlar, məşq nəticələri və seçimlər cihazdakı SQLite bazasında saxlanır. Giriş sessiyası və bəzi interfeys seçimləri WebView yaddaşında qalır.');
+await write('privacy.html',updatePrivacy(await read('privacy.html')));
+let html=updatePrivacy(await read('index.html'));
 html=replaceOnce(html,'<script defer src="/assets/install-vocabox.js"></script>','');
 html=html.replace(/<link rel="manifest"[^>]+>/g,'');
 // Keep the original DOM nodes for the shared JS, but hide the obsolete numbered login.
@@ -41,7 +45,7 @@ let auth=await read(account);
 auth=replaceOnce(auth,'fetch("/api/register",','fetch("https://vocaboxmd.vercel.app/api/register",');
 auth=replaceOnce(auth,'new URL("/",location.origin)','new URL("/",location.href)');
 assert.ok(auth.includes('vocabox_account_state') && auth.includes('signInWithPassword'));
-await write(account,auth);
+
 
 // Old numbered sessions must neither restrict the active language nor upload their
 // data to a new identity. Keep their storage intact for a separate migration.
@@ -54,6 +58,8 @@ code=replaceOnce(code,hooks[0],'ct=()=>null,Il=()=>null');
 // The packaged release includes every catalog locally and has no PWA worker.
 code=replaceOnce(code,'"serviceWorker"in navigator&&!window.Capacitor?.isNativePlatform?.()','false');
 assert.ok(code.includes('window.vocaboxAccountStorage'));
+({auth,code}=await attachSQLite({read,write,replaceOnce,auth,code,source:name=>readFile(join(root,name),'utf8')}));
+await write(account,auth);
 await write(main,code);
 
 // Native Filesystem/Share chunks still reference the filename from before the

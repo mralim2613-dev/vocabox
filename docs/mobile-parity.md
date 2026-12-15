@@ -30,7 +30,8 @@ and a test registration on each device. Never ship a Supabase server secret.
 Existing accounts sign in through Supabase Auth and use vocabox_account_state.
 The legacy verify:cloud command checks the old numbered RPC, not the new login.
 Practice settings now travel inside the existing snapshot. No schema migration is needed.
-SQLite remains a separate step.
+Mobile builds now store snapshots and revision markers in SQLite. The shared web
+release still uses browser storage. See [SQLite checks](mobile-sqlite.md).
 
 ## Practice checks
 

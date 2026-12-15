@@ -34,6 +34,10 @@ if(process.argv.includes('--assets')) {
  const files=(await fs.readdir('dist',{recursive:true,withFileTypes:true})).filter(f=>f.isFile());
  assert.ok(files.some(f=>f.name==='vocabox-account.js'));
  assert.ok(files.some(f=>f.name==='guide.js'));
+ assert.ok(files.some(f=>f.name==='sqlite-store.mjs'));
+ assert.match(await read('ios/App/Podfile'),/CapacitorCommunitySqlite/);
+ assert.match(await read('android/app/capacitor.build.gradle'),/capacitor-community-sqlite/);
+ assert.match(await read('dist/assets/mobile-cloud.mjs'),/await flushClient/);
  const digest=async path=>createHash('sha256').update(await fs.readFile(path)).digest('hex');
  for(const target of ['android/app/src/main/assets/public','ios/App/App/public']) {
   for(const file of files){

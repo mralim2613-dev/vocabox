@@ -6,6 +6,9 @@
     "androidScheme": "https"
   },
   "plugins": {
+    "CapacitorSQLite": {
+      "iosDatabaseLocation": "Library/CapacitorDatabase"
+    },
     "SplashScreen": {
       "launchShowDuration": 1500,
       "backgroundColor": "#173f35",

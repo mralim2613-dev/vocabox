@@ -1,4 +1,5 @@
 """Run after npm run sync. Chromium WebView simulation, no production writes."""
+from sqlite_bridge import install_bridge
 import os, time, threading, functools, http.server
 from playwright.sync_api import sync_playwright, expect
 
@@ -52,7 +53,8 @@ with sync_playwright() as p:
         page.on('requestfailed',lambda r:print('failed',r.url,r.failure))
         page.add_init_script("""localStorage.setItem('vocabox.user_language','ru');
             localStorage.setItem('vocabox.user_number','old-user');
-            window.Capacitor={isNativePlatform:()=>true};""")
+            """)
+        db=install_bridge(page,"ios" if i else "android")
         page.goto('http://127.0.0.1:'+str(server.server_port))
         expect(page.locator('#vocaboxAccount')).to_be_visible()
         if not i: page.click('[data-register]')
@@ -113,8 +115,32 @@ with sync_playwright() as p:
             page.tap('#again')
             menu('saved')
             expect(page.locator('#savedCards')).to_contain_text('Another Love')
-        print(folder,'OK')
+        page.evaluate("async()=>await (await import('/assets/sqlite-store.mjs')).flushClient()")
+        assert not page.evaluate("Object.keys(localStorage).some(k=>k.startsWith('vocabox.sales.v1'))")
+        name='vocabox.sales.v1.auth.'+user
+        raw=''.join(row[0] for row in db.execute('SELECT payload FROM app_chunks WHERE name=? ORDER BY part',(name,)))
+        import json
+        assert json.loads(raw)['progress']
+        # Reopen with the server disabled to ensure the state really came from SQLite.
+        page.context.route('**/rest/v1/**',lambda route:route.fulfill(status=400,json={'message':'offline'},headers={'Access-Control-Allow-Origin':'*'}))
+        page.reload()
+        expect(page.locator('#deck')).to_have_value('film-another-love')
+        expect(page.locator('#boxes .box')).to_have_count(8)
+        assert not page.is_visible('#storageWarning')
+        # Simulate a pre-upgrade WebView holding only a local, user-specific snapshot.
+        # This resets the disposable fixture database, never an application database.
+        page.evaluate('([k,v])=>localStorage.setItem(k,v)',[name,raw])
+        with db:
+            db.execute('DELETE FROM app_chunks')
+        page.reload()
+        expect(page.locator('#deck')).to_have_value('film-another-love')
+        expect(page.locator('#boxes .box')).to_have_count(8)
+        assert page.evaluate('k=>localStorage.getItem(k)',name) is None
+        archive=''.join(row[0] for row in db.execute('SELECT payload FROM app_chunks WHERE name=? ORDER BY part',(name+'.migration',)))
+        assert raw==archive
+        print(folder,'SQLite offline reopen and legacy migration OK')
         page.close()
+        db.close()
         server.shutdown()
         server.server_close()
     assert requests.count('https://vocaboxmd.vercel.app/api/register')==1
