@@ -1,3 +1,4 @@
+import {serviceConfig,adaptServices} from './mobile-services.mjs';
 import {join,relative} from 'node:path';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -48,7 +49,7 @@ if(process.argv.includes('--assets')) {
  assert.ok(files.some(f=>f.name==='vocabox-account.js'));
  assert.ok(files.some(f=>f.name==='guide.js'));
  for(const name of ['navigation.js','navigation.css','reminders.mjs','account-settings.mjs']){
-   assert.equal(await read('dist/assets/'+name),await read('src/mobile/'+name));
+   assert.equal(await read('dist/assets/'+name),adaptServices(await read('src/mobile/'+name),serviceConfig()));
  }
  assert.match(await read('ios/App/Podfile'),/CapacitorApp'/);
  assert.match(await read('android/app/capacitor.build.gradle'),/capacitor-app'/);

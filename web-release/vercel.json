@@ -11,7 +11,8 @@
       "feature/mobile-reminders": false,
       "feature/mobile-account-settings": false,
       "feature/mobile-release-visuals": false,
-      "feature/mobile-build-profiles": false
+      "feature/mobile-build-profiles": false,
+      "feature/mobile-service-tests": false
     }
   },
   "headers": [

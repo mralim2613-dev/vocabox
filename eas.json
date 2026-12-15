@@ -22,7 +22,8 @@
       },
       "environment": "production",
       "env": {
-        "SHARP_IGNORE_GLOBAL_LIBVIPS": "1"
+        "SHARP_IGNORE_GLOBAL_LIBVIPS": "1",
+        "VOCABOX_TARGET": "production"
       }
     },
     "preview": {
@@ -37,7 +38,8 @@
         "applicationArchivePath": "android/app/build/outputs/apk/debug/app-debug.apk"
       },
       "env": {
-        "SHARP_IGNORE_GLOBAL_LIBVIPS": "1"
+        "SHARP_IGNORE_GLOBAL_LIBVIPS": "1",
+        "VOCABOX_TARGET": "staging"
       }
     },
     "simulator": {
@@ -54,7 +56,8 @@
         "buildConfiguration": "Release"
       },
       "env": {
-        "SHARP_IGNORE_GLOBAL_LIBVIPS": "1"
+        "SHARP_IGNORE_GLOBAL_LIBVIPS": "1",
+        "VOCABOX_TARGET": "staging"
       }
     }
   }

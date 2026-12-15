@@ -28,12 +28,18 @@ com.vocabox.app and iOS uses com.zehniapp.vocabox. Keep these IDs distinct.
 Production also runs `npm run verify:cloud` after the web bundle is prepared.
 It reads the public Auth settings, checks the registration and deletion API
 preflights from both mobile origins and validates the public discovery index.
-A missing endpoint blocks production. Account lifecycle and data isolation
-still need staging tests. Never include a Supabase server secret in mobile builds.
+A missing endpoint blocks production. The local integration suite covers account
+lifecycle and isolation. Hosted networking and device tests remain separate.
 
-The preview profiles currently inherit the packaged app's service URLs.
-Configure and verify staging destinations before exercising account operations
-on a test device. The preview environment label alone does not redirect requests.
+The preview and simulator profiles use VOCABOX_TARGET=staging. Set VB_STAGE_REF
+to the separate Supabase project reference, VB_STAGE_KEY to its publishable key
+and VB_STAGE_ORIGIN to the HTTPS staging deployment (a vercel.app host with
+stage or staging in the name, without a trailing slash). For the corresponding
+Vercel Preview deployment, set VB_STAGE_REF and server-only VB_STAGE_SECRET.
+Never add the secret to EAS. Use a dedicated preview URL that serves both
+the catalog and APIs. Verify its protection settings and CORS from a test
+device. The production URL and key are unchanged in the hosted web client.
+See [local service checks](../qa/services/README.md).
 
 When ready, use the pinned local EAS CLI with the project account at
 https://expo.dev/accounts/zehniboop/projects/vocabox. A simulator output cannot

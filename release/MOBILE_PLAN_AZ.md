@@ -33,8 +33,10 @@ Görüntülər Chromium-da mobil ölçülərdə, qonaq rejimində və lokal kata
 
 ## 3. Server və məlumat bütövlüyü
 
-- [ ] Ayrı sınaq mühitində kataloq, qeydiyyat və hesab silmə ünvanlarını, mobil giriş icazələrini və bazadakı əlaqələri yoxla. Sınaq paketinin sorğularını həmin mühitə yönləndir.
-- [ ] Birdəfəlik hesabla iki cihaz arasında giriş, oflayn məşq, yenidən qoşulma, məlumatların bərpası və silinməni sına. Kataloqu yenilə və yeni dəst yüklə.
+- [x] Canlı Vercel buraxılışının vəziyyəti, Supabase layihəsinin açıq tətbiq açarı və iki cədvəlin hesabla əlaqələri oxuma rejimində yoxlanıldı.
+- [x] Sınaq yığımlarına ayrıca server ünvanları əlavə olundu. Lokal PostgreSQL, Supabase Auth və PostgREST mühitində qeydiyyat, giriş, kataloq, dəst yükləmə və silinmə yoxlanıldı.
+- [x] Android və iOS simulyasiyalarında oflayn məşq, paralel dəyişikliklərin birləşdirilməsi, ikinci hesabın təcridi və silinmədən sonrakı qeydlər yoxlanıldı. [Təkrar sınaq](../qa/services/README.md)
+- [ ] Fiziki cihaz sınağından əvvəl ayrıca bulud mühitini qoş və orada real mobil şəbəkə ilə yoxla. Canlı istifadəçi bazasını sınaq üçün istifadə etmə.
 - [ ] İstehsal serverinə keçidi ayrıca razılaşdır. Landing page və krossvordu bu buraxılışa daxil etmə.
 
 ## 4. Mağaza məlumatları və məxfilik

@@ -1,6 +1,6 @@
 // Only the verified session determines which account can be removed.
 const origins = new Set(['https://localhost', 'capacitor://localhost']);
-const base = 'https://mhegdrwpqtemmsxemyql.supabase.co/auth/v1';
+const authTarget=require('./_auth-target.js');
 module.exports = async function removeSelf(req, res) {
   const fail = status => res.status(status).json({ok:false});
   res.setHeader('Cache-Control', 'no-store');
@@ -17,7 +17,7 @@ module.exports = async function removeSelf(req, res) {
   const authorization = req.headers.authorization;
   if (!/^Bearer [^\s]+$/.test(authorization)) return fail(401);
   if (req.body?.confirm !== 'DELETE_SELF' || Object.keys(req.body).length !== 1) return fail(400);
-  const apikey = process.env.SUPABASE_SECRET_KEY;
+  const {secret:apikey,base} = authTarget() || {};
   if (!apikey) return fail(503);
   try {
     const signal = AbortSignal.timeout(9000);

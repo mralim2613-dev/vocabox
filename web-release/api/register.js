@@ -1,3 +1,4 @@
+const authTarget=require('./_auth-target.js');
 const allowedOrigins = new Set([
   'https://vocaboxmd.vercel.app',
   'https://localhost',       // Android Capacitor
@@ -30,7 +31,7 @@ module.exports = async function register(req, res) {
     return res.status(400).json({ code: 'invalid_signup' });
   }
 
-  const secret = process.env.SUPABASE_SECRET_KEY;
+  const {secret,base} = authTarget() || {};
   if (!secret) return res.status(503).json({ code: 'signup_unavailable' });
 
   const now = Date.now();
@@ -46,7 +47,7 @@ module.exports = async function register(req, res) {
   signupWindows.set(ip, entry);
 
   try {
-    const response = await fetch('https://mhegdrwpqtemmsxemyql.supabase.co/auth/v1/admin/users', {
+    const response = await fetch(base+'/admin/users', {
       method: 'POST',
       headers: { apikey: secret, 'Content-Type': 'application/json' },
       body: JSON.stringify({

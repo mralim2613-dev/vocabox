@@ -1,3 +1,4 @@
+import {serviceConfig,adaptServices} from './mobile-services.mjs';
 import {accountPages} from './mobile-account-pages.mjs';
 import {attachCatalog} from './attach-catalog.mjs';
 import {attachSQLite} from './attach-sqlite.mjs';
@@ -7,6 +8,7 @@ import {strict as assert} from 'node:assert';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 
+const services=serviceConfig();
 const root=fileURLToPath(new URL('../',import.meta.url));
 const source=join(root,'web-release');
 const target=join(root,'dist');
@@ -94,5 +96,13 @@ for(const chunk of [ ...new Set([...code.matchAll(/import\("\.\/(index-[\w-]+\.j
     await write(fallback,(await read(fallback)).replaceAll('index-BLhpsdAO.js',entry));
   }
   await write(path,plugin.replaceAll('index-BLhpsdAO.js',entry));
+}
+if(services){
+  for(const file of [account,main,'assets/account-settings.mjs','assets/remote-decks.mjs']){
+    const source=await read(file);
+    const output=adaptServices(source,services);
+    assert.notEqual(source,output,'Missing staging adapter: '+file);
+    await write(file,output);
+  }
 }
 console.log('Capacitor client prepared from web-release:',entry);
