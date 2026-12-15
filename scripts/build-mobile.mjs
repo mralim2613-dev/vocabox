@@ -1,0 +1,70 @@
+// The deployed web app is the canonical client. Package it locally for both WebViews.
+import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
+import {strict as assert} from 'node:assert';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const source=join(root,'web-release');
+const target=join(root,'dist');
+const read=name=>readFile(join(target,name),'utf8');
+const write=(name,data)=>writeFile(join(target,name),data);
+function replaceOnce(text,fragment,replacement){
+  assert.equal(text.split(fragment).length,2,'Review changed web integration: '+fragment);
+  return text.replace(fragment,()=>replacement);
+}
+await rm(target,{recursive:true,force:true});
+await mkdir(target);
+for(const name of ['assets','catalog','icons','favicon.svg','index.html','privacy.html','terms.html','support.html','delete-account.html']){
+  await cp(join(source,name),join(target,name),{recursive:true});
+}
+await rm(join(target,'assets/install-vocabox.js'));
+let html=await read('index.html');
+html=replaceOnce(html,'<script defer src="/assets/install-vocabox.js"></script>','');
+html=html.replace(/<link rel="manifest"[^>]+>/g,'');
+// Keep the original DOM nodes for the shared JS, but hide the obsolete numbered login.
+const panel=/<div class="panel">\s*<h2>İstifadəçi Hesabı və Sinxronizasiya<\/h2>/g;
+assert.equal(html.match(panel)?.length,1);
+html=html.replace(panel,match=>match.replace('<div class="panel">','<div class="panel" hidden inert>'));
+// The cached session may start the tour before a later deferred menu script runs.
+const menu='<script defer src="/assets/mobile-navigation.js"></script>';
+const login='<script type="module" src="/assets/vocabox-account.js"></script>';
+html=replaceOnce(replaceOnce(html,menu,''),login,menu+'\n  '+login);
+const entry=html.match(/src="\/assets\/(index-episode-[\da-f]+\.js)"/)?.[1];
+assert.ok(entry,'Missing shared app entry');
+await write('index.html',html);
+
+// A relative registration URL would point at the phone. Only the public HTTPS endpoint
+// belongs in the app. iOS may return an opaque origin for capacitor://localhost.
+const account='assets/vocabox-account.js';
+let auth=await read(account);
+auth=replaceOnce(auth,'fetch("/api/register",','fetch("https://vocaboxmd.vercel.app/api/register",');
+auth=replaceOnce(auth,'new URL("/",location.origin)','new URL("/",location.href)');
+assert.ok(auth.includes('vocabox_account_state') && auth.includes('signInWithPassword'));
+await write(account,auth);
+
+// Old numbered sessions must neither restrict the active language nor upload their
+// data to a new identity. Keep their storage intact for a separate migration.
+const main='assets/'+entry;
+let code=await read(main);
+const legacy=/ct=\(\)=>Ze\(Qe\+"user_number"\).*?Il=\(\)=>Ze\(Qe\+"user_language"\)\|\|Ze\("soz-qutusu.user_language"\)/g;
+const hooks=code.match(legacy);
+assert.equal(hooks?.length,1,'Review legacy identity adapter');
+code=replaceOnce(code,hooks[0],'ct=()=>null,Il=()=>null');
+// The packaged release includes every catalog locally and has no PWA worker.
+code=replaceOnce(code,'"serviceWorker"in navigator&&!window.Capacitor?.isNativePlatform?.()','false');
+assert.ok(code.includes('window.vocaboxAccountStorage'));
+await write(main,code);
+
+// Native Filesystem/Share chunks still reference the filename from before the
+// web release was hashed. Resolve those imports to the real, single entry.
+for(const chunk of [ ...new Set([...code.matchAll(/import\("\.\/(index-[\w-]+\.js)"\)/g)].map(m=>m[1])) ]){
+  const path='assets/'+chunk;
+  const plugin=await read(path);
+  for(const match of plugin.matchAll(/import\("\.\/(web-[\w-]+\.js)"\)/g)){
+    const fallback='assets/'+match[1];
+    await write(fallback,(await read(fallback)).replaceAll('index-BLhpsdAO.js',entry));
+  }
+  await write(path,plugin.replaceAll('index-BLhpsdAO.js',entry));
+}
+console.log('Capacitor client prepared from web-release:',entry);

@@ -1,0 +1,100 @@
+"""Run after npm run sync. Chromium WebView simulation, no production writes."""
+import os, time, threading, functools, http.server
+from playwright.sync_api import sync_playwright, expect
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.mjs':'text/javascript'}
+
+user='00000000-0000-4000-a000-000000000001'
+errors, requests, snapshots = [], [], []
+def backend(route):
+    req=route.request
+    path=req.url.split('?')[0]
+    headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*',
+             'Access-Control-Allow-Methods':'POST, GET, PATCH, OPTIONS'}
+    if req.method=='OPTIONS':
+        return route.fulfill(status=204,headers=headers)
+    requests.append(path)
+    data={}
+    if path.endswith('/auth/v1/token'):
+        assert req.post_data_json['email']=='trial_user@vocabox-account.example'
+        data=dict(access_token='local-test',refresh_token='local-refresh',expires_in=3600,
+                  token_type='bearer',expires_at=int(time.time())+3600,
+                  user=dict(id=user,email='trial_user@vocabox-account.example'))
+    elif path.endswith('/auth/v1/settings'):
+        data={'external':{'email':True}}
+    elif path=='https://vocaboxmd.vercel.app/api/register':
+        assert req.post_data_json['username']=='trial_user'
+        data={'ok':True}
+    elif path.endswith('/vocabox_account_state'):
+        if req.method=='GET':
+            data=snapshots[-1:]
+        else:
+            snapshots.append(req.post_data_json)
+            data=[{'revision':snapshots[-1]['revision']}]
+    elif path.endswith('/vocabox_guides'):
+        data=[{'guide':'v1.'+name} for name in ('home','study','menu','session','card','discover','intro','start','library')]
+    else:
+        errors.append(path)
+        return route.abort()
+    route.fulfill(json=data,headers=headers)
+
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'),args=['--no-sandbox'])
+    for i,folder in enumerate(['android/app/src/main/assets/public','ios/App/App/public']):
+        server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=folder))
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        page=browser.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
+        page.set_default_timeout(5500)
+        page.on('pageerror',lambda e:errors.append(e.stack or str(e)))
+        page.context.route('**/*',lambda r: r.continue_() if r.request.url.startswith('http://127.0.0.1:') else backend(r))
+        page.on('requestfailed',lambda r:print('failed',r.url,r.failure))
+        page.add_init_script("""localStorage.setItem('vocabox.user_language','ru');
+            localStorage.setItem('vocabox.user_number','old-user');
+            window.Capacitor={isNativePlatform:()=>true};""")
+        page.goto('http://127.0.0.1:'+str(server.server_port))
+        expect(page.locator('#vocaboxAccount')).to_be_visible()
+        if not i: page.click('[data-register]')
+        page.fill('#accountIdentity','trial_user')
+        page.fill('#accountPassword','local-fake-password')
+        with page.expect_navigation():
+            page.click('[data-submit]')
+        expect(page.locator('#accountButton')).to_have_text('Hesabım')
+        expect(page.locator('#start')).to_be_enabled()
+        expect(page.locator('#vb-help')).to_have_count(1)
+        assert page.input_value('#language')=='en'
+        assert page.evaluate("localStorage.getItem('vocabox.user_number')")=='old-user'
+        assert not page.is_visible('#installVocabox')
+        assert page.evaluate('''async()=>{for(const file of performance.getEntriesByType("resource")
+          .map(e=>e.name).filter(n=>n.includes("/assets/index-episode-"))){
+          const js=await (await fetch(file)).text();
+          const files=[...js.matchAll(/import\\("\\.\\/(index-[\\w-]+\\.js)"\\)/g)];
+          for(const [,chunk] of files)await import(new URL(chunk,file));return new Set(files.map(m=>m[1])).size}}''')==2
+        def menu(name):
+            page.tap('#mobileNavButton')
+            page.tap('#mobileNavigation [data-tab="'+name+'"]')
+        if not i:
+            menu('discover')
+            page.get_by_role('button',name='Mahnılar',exact=True).tap()
+            song=page.locator('.discover-card',has_text='Another Love')
+            song.get_by_role('button',name='Əlavə et').tap()
+            menu('study')
+            page.tap('#start')
+            page.locator('#card [aria-pressed]').first.tap()
+            page.tap('#reveal')
+            page.tap('#right')
+            page.wait_for_timeout(1600)
+            assert snapshots and snapshots[-1]['snapshot']['progress']
+            assert any(v>0 for v in snapshots[-1]['snapshot']['savedCards'].values())
+        else:
+            menu('saved')
+            expect(page.locator('#savedCards')).to_contain_text('Another Love')
+        print(folder,'OK')
+        page.close()
+        server.shutdown()
+        server.server_close()
+    assert requests.count('https://vocaboxmd.vercel.app/api/register')==1
+    assert any(x.endswith('/vocabox_guides') for x in requests)
+    assert not errors,errors
+    browser.close()

@@ -1,15 +1,26 @@
+const allowedOrigins = new Set([
+  'https://vocaboxmd.vercel.app',
+  'https://localhost',       // Android Capacitor
+  'capacitor://localhost',   // iOS Capacitor
+]);
 const signupWindows = new Map();
 const windowMs = 15 * 60 * 1000;
 const usernamePattern = /^[a-z0-9_]{3,24}$/;
 
 module.exports = async function register(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    return res.status(405).json({ code: 'method_not_allowed' });
+  const origin = req.headers.origin;
+  res.setHeader('Vary', 'Origin');
+  if (!allowedOrigins.has(origin)) return res.status(403).json({ code: 'forbidden' });
+  res.setHeader('Access-Control-Allow-Origin', origin);
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Methods', 'POST');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    return res.status(204).end();
   }
-  if (req.headers.origin !== 'https://vocaboxmd.vercel.app') {
-    return res.status(403).json({ code: 'forbidden' });
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST, OPTIONS');
+    return res.status(405).json({ code: 'method_not_allowed' });
   }
 
   const { username, password } = req.body || {};

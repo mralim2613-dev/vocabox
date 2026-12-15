@@ -1,3 +1,4 @@
+import {join,relative} from 'node:path';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -30,10 +31,16 @@ for(const name of ['core','android','ios','cli']) {
 }
 assert.equal(await read('ios/example.xcodeproj/xcshareddata/xcschemes/App.xcscheme'),await read('ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme'),'Shared scheme mirror differs');
 if(process.argv.includes('--assets')) {
- const expected=await read('dist/index.html');
+ const files=(await fs.readdir('dist',{recursive:true,withFileTypes:true})).filter(f=>f.isFile());
+ assert.ok(files.some(f=>f.name==='vocabox-account.js'));
+ assert.ok(files.some(f=>f.name==='guide.js'));
+ const digest=async path=>createHash('sha256').update(await fs.readFile(path)).digest('hex');
  for(const target of ['android/app/src/main/assets/public','ios/App/App/public']) {
-  assert.equal(await read(`${target}/index.html`),expected,`${target}: stale web build`);
-  for(const file of ['catalog/en.json','catalog/ru.json','catalog/de.json','catalog/es.json'])assert.equal(createHash('sha256').update(await fs.readFile(`${target}/${file}`)).digest('hex'),createHash('sha256').update(await fs.readFile(`dist/${file}`)).digest('hex'),`${target}/${file}: stale catalog`);
+  for(const file of files){
+   const name=relative('dist',join(file.parentPath,file.name));
+   assert.equal(await digest(join(target,name)),await digest(join('dist',name)),target+': stale '+name);
+  }
  }
+ console.log('Verified '+files.length+' shared client files per native platform.');
 }
 console.log(`Native configuration OK: Android ${config.appId}, iOS ${expo.expo.ios.bundleIdentifier}, version ${pkg.version}, Android API 36, iOS 15.4+, Capacitor 8.6.0.`);
