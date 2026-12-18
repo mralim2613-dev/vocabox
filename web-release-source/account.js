@@ -24,6 +24,7 @@ dialog.innerHTML = `
       <div class="field">
         <label for="accountIdentity">İstifadəçi adı və ya e-poçt</label>
         <input id="accountIdentity" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <p id="accountUsernameHint" class="helper" hidden>Ad və soyadınızı deyil, istifadəçi adı yazın. 3–24 simvol: ingilis əlifbası (a–z), rəqəm və alt xətt (_). Boşluq və Azərbaycan dilinin xüsusi hərfləri qəbul edilmir. Məsələn: ad_soyad.</p>
       </div>
       <div class="field">
         <label for="accountPassword">Şifrə</label>
@@ -48,6 +49,7 @@ const emailForm = find('[data-email-form]');
 const password = find('#accountPassword');
 const identity = find('#accountIdentity');
 const identityLabel = find('label[for="accountIdentity"]');
+const usernameHint = find('#accountUsernameHint');
 const accountDomain = '@vocabox-account.example';
 const usernamePattern = /^[a-z0-9_]{3,24}$/;
 const registration = find('[data-register]');
@@ -83,6 +85,10 @@ function setRegistration(enabled) {
   submit.textContent = enabled ? 'Qeydiyyatdan keç' : 'Daxil ol';
   registration.textContent = enabled ? 'Girişə qayıt' : 'Hesab yarat';
   identityLabel.textContent = enabled ? 'İstifadəçi adı' : 'İstifadəçi adı və ya e-poçt';
+  usernameHint.hidden = !enabled;
+  identity.placeholder = enabled ? 'ad_soyad' : '';
+  if (enabled) identity.setAttribute('aria-describedby', 'accountUsernameHint');
+  else identity.removeAttribute('aria-describedby');
   password.autocomplete = enabled ? 'new-password' : 'current-password';
   password.minLength = enabled ? 8 : 0;
 }
@@ -104,7 +110,8 @@ function displaySession(session) {
 
 function errorText(error) {
   const messages = {
-    invalid_credentials: 'İstifadəçi adı, e-poçt və ya şifrə yanlışdır.',
+    invalid_credentials: 'İstifadəçi adı, e-poçt və ya şifrə yanlışdır. Hesabınız yoxdursa, «Hesab yarat» düyməsini seçin.',
+    invalid_username: 'İstifadəçi adını yuxarıdakı qaydaya uyğun yazın. Məsələn: ad_soyad.',
     invalid_signup: 'İstifadəçi adı 3–24 latın hərfi, rəqəm və ya alt xətdən ibarət olmalıdır. Şifrə ən azı 8 simvol və ən çoxu 72 bayt olmalıdır.',
     username_taken: 'Bu istifadəçi adı artıq götürülüb.',
     signup_unavailable: 'Qeydiyyat hazırda mümkün deyil. Bir qədər sonra yenidən cəhd edin.',
@@ -158,7 +165,11 @@ emailForm.addEventListener('submit', (event) => {
   };
   void run(async () => {
     if (creating) {
-      if (!usernamePattern.test(login) || new TextEncoder().encode(credentials.password).length > 72) {
+      if (!usernamePattern.test(login)) {
+        identity.focus();
+        throw { code: 'invalid_username' };
+      }
+      if (new TextEncoder().encode(credentials.password).length > 72) {
         throw { code: 'invalid_signup' };
       }
       const response = await fetch('/api/register', {
