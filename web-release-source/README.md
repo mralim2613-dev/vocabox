@@ -44,8 +44,9 @@ Run `npm test` before reviewing the web branch. Git auto-deploy is disabled for
   cannot create accounts. Confirm that existing users can sign in and the server Admin API can
   create an account using an issued invitation. Coordinate the production migration and
   configuration with the approved web rollout.
-- Set `VB_WHATSAPP_NUMBER` to the confirmed international number, digits only. The old landing
-  prototype's link was a placeholder. Set a long random `VB_ANALYTICS_KEY` as an environment
+- The default WhatsApp destination is `@vocabox`. Verify that it opens a conversation and the
+  prepared message on a phone before release. To use a number link, set `VB_WHATSAPP_NUMBER`
+  to the confirmed international number, digits only. Set a long random `VB_ANALYTICS_KEY` as an environment
   secret for the owner dashboard. Set `VB_WEB_ORIGIN` to the primary web origin if it differs
   from the established Vercel origin. Confirm the final one-time price and future access terms
   before publishing the offer.

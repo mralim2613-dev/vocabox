@@ -61,6 +61,10 @@ test('only the owner can read the heatmap and WhatsApp opens the configured numb
   const destination = new URL(redirect.headers.Location);
   assert.equal(destination.origin + destination.pathname, 'https://wa.me/994501234567');
   assert.match(destination.searchParams.get('text'), /Vocabox abcdef123456/);
+  delete process.env.VB_WHATSAPP_NUMBER;
+  const usernameLink = new URL(whatsapp({ method: 'GET', query: { ref: 'abcdef123456' } }, response()).headers.Location);
+  assert.equal(usernameLink.origin + usernameLink.pathname, 'https://wa.me/vocabox');
+  assert.match(usernameLink.searchParams.get('text'), /Vocabox abcdef123456/);
 });
 
 test('SQL persists attributed leads and enforces invitation expiry and one-time use', async () => {

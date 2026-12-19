@@ -37,6 +37,10 @@ create table if not exists vocabox_early_access.invites (
   used_at timestamptz
 );
 
+alter table vocabox_early_access.landing_events enable row level security;
+alter table vocabox_early_access.whatsapp_leads enable row level security;
+alter table vocabox_early_access.invites enable row level security;
+
 create or replace function public.vocabox_landing_record(
   p_visit uuid, p_device text, p_kind text, p_section text, p_x smallint, p_y smallint
 ) returns void language sql security definer set search_path = '' as $$
