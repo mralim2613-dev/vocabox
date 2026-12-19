@@ -14,7 +14,8 @@
       "feature/mobile-build-profiles": false,
       "feature/mobile-web-decks": false,
       "feature/mobile-store-readiness": false,
-      "feature/mobile-service-tests": false
+      "feature/mobile-service-tests": false,
+      "feature/early-access-landing": false
     }
   },
   "headers": [
@@ -41,6 +42,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/heatmap.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
         }
       ]
     }

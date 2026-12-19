@@ -1,3 +1,1 @@
-#vocaboxAccount{width:min(440px,calc(100% - 24px))}#vocaboxAccount h2{margin:0}#vocaboxAccount form{display:grid;gap:14px;margin-top:14px}#vocaboxAccount [data-member-email]{overflow-wrap:anywhere}#vocaboxAccount [data-status]:empty,#vocaboxAccount [data-availability]:empty{display:none}#accountButton{margin-inline-start:auto}
-
-#accountUsernameHint{margin:4px 0 0;line-height:1.45}#accountUsernameHint[hidden]{display:none}
+#vocaboxAccount{width:min(440px,calc(100% - 24px))}#vocaboxAccount h2{margin:0}#vocaboxAccount form{display:grid;gap:14px;margin-top:14px}#vocaboxAccount [data-member-email]{overflow-wrap:anywhere}#vocaboxAccount [data-status]:empty,#vocaboxAccount [data-availability]:empty{display:none}#accountButton{margin-inline-start:auto}#accountUsernameHint{margin:4px 0 0;line-height:1.45}#accountUsernameHint[hidden]{display:none}

@@ -5,7 +5,7 @@ for (const file of ['driver.js.mjs','driver.css','license']) {
   fs.copyFileSync('node_modules/driver.js/'+(file==='license'?'':'dist/')+file,dir+(file==='license'?'driver-LICENSE.txt':file));
 }
 const files=['driver.js.mjs','driver.css','guide.js','guide.css'];
-const html='web-release/index.html',sw='web-release/sw.js';
+const html='web-release/practice.html',sw='web-release/sw.js';
 let page=fs.readFileSync(html,'utf8');
 if(!page.includes('/assets/guide.css'))page=page.replace('</head>','<link rel="stylesheet" href="/assets/driver.css"><link rel="stylesheet" href="/assets/guide.css">\n</head>');
 fs.writeFileSync(html,page);

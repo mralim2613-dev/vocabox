@@ -2,14 +2,33 @@ import { createClient } from '@supabase/supabase-js';
 import './account.css';
 import { connectAccountStorage } from './account-storage.js';
 
-const project = 'https://mhegdrwpqtemmsxemyql.supabase.co';
-const publishableKey = 'sb_publishable_Ox0qNdr4xuGdmMOeU-h4Vg_jIqU0Vji';
+const config = window.vocaboxAccountConfig;
+if (config) initializeAccount(config);
+
+function initializeAccount({ project, publishableKey }) {
 const client = createClient(project, publishableKey, {
-  auth: { flowType: 'pkce', storageKey: 'vocabox-mhegdrwpqtemmsxemyql-session' },
+  auth: { flowType: 'pkce', storageKey: 'vocabox-' + new URL(project).hostname.split('.')[0] + '-session' },
 });
 const { auth } = client;
 window.vocaboxAccountStorage = connectAccountStorage(client, auth);
-const returnUrl = new URL('/', location.origin).href;
+const callback = new URL(location.href);
+const returnUrl = new URL('/practice.html', location.origin).href;
+const inviteParams = new URLSearchParams(callback.hash.slice(1));
+const inviteValue = inviteParams.get('invite') ?? readPendingInvite();
+function readPendingInvite() {
+  try { return sessionStorage.getItem('vocabox.pendingInvite'); } catch { return null; }
+}
+function savePendingInvite(value) {
+  try {
+    if (value) sessionStorage.setItem('vocabox.pendingInvite', value);
+    else sessionStorage.removeItem('vocabox.pendingInvite');
+  } catch {}
+}
+let invite = /^[a-f0-9]{64}$/.test(inviteValue || '') ? inviteValue : '';
+if (inviteParams.has('invite')) {
+  savePendingInvite(invite);
+  history.replaceState(null, '', returnUrl);
+}
 const trigger = document.querySelector('#accountButton');
 const dialog = document.createElement('dialog');
 dialog.id = 'vocaboxAccount';
@@ -35,6 +54,7 @@ dialog.innerHTML = `
         <button type="button" data-register>Hesab yarat</button>
       </div>
     </form>
+    <p class="helper" data-early-access hidden><a href="/api/whatsapp" target="_blank" rel="noopener">Hesab açmaq üçün WhatsApp-da bizə yaz</a></p>
   </div>
   <div data-member hidden>
     <p data-member-email></p>
@@ -73,7 +93,6 @@ async function refreshAvailability() {
     });
     if (!response.ok) throw new Error('Auth settings unavailable');
     settings = await response.json();
-
   } catch {
     settings = undefined;
   }
@@ -84,6 +103,8 @@ function setRegistration(enabled) {
   registering = enabled;
   submit.textContent = enabled ? 'Qeydiyyatdan keç' : 'Daxil ol';
   registration.textContent = enabled ? 'Girişə qayıt' : 'Hesab yarat';
+  registration.hidden = !invite;
+  find('[data-early-access]').hidden = Boolean(invite);
   identityLabel.textContent = enabled ? 'İstifadəçi adı' : 'İstifadəçi adı və ya e-poçt';
   usernameHint.hidden = !enabled;
   identity.placeholder = enabled ? 'ad_soyad' : '';
@@ -110,10 +131,12 @@ function displaySession(session) {
 
 function errorText(error) {
   const messages = {
-    invalid_credentials: 'İstifadəçi adı, e-poçt və ya şifrə yanlışdır. Hesabınız yoxdursa, «Hesab yarat» düyməsini seçin.',
+    invalid_credentials: 'İstifadəçi adı, e-poçt və ya şifrə yanlışdır. Hesab açmaq üçün WhatsApp-da bizə yazın.',
     invalid_username: 'İstifadəçi adını yuxarıdakı qaydaya uyğun yazın. Məsələn: ad_soyad.',
     invalid_signup: 'İstifadəçi adı 3–24 latın hərfi, rəqəm və ya alt xətdən ibarət olmalıdır. Şifrə ən azı 8 simvol və ən çoxu 72 bayt olmalıdır.',
-    username_taken: 'Bu istifadəçi adı artıq götürülüb.',
+    username_taken: 'Bu istifadəçi adı artıq mövcuddur. Şifrənizlə daxil olmağa çalışın və ya WhatsApp-da bizə yazın.',
+    invite_required: 'Hesab açmaq üçün WhatsApp-dan aldığınız dəvət linkini açın.',
+    invite_unavailable: 'Dəvət istifadə olunub, müddəti bitib və ya hazırda yoxlanılır. Bir qədər sonra yenidən cəhd edin və ya WhatsApp-da bizə yazın.',
     signup_unavailable: 'Qeydiyyat hazırda mümkün deyil. Bir qədər sonra yenidən cəhd edin.',
     email_not_confirmed: 'Əvvəlcə e-poçt ünvanınızı təsdiqləyin.',
     email_address_not_authorized: 'Bu ünvana təsdiq e-poçtu göndərilə bilmədi.',
@@ -156,7 +179,7 @@ registration.addEventListener('click', () => {
 });
 emailForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  if (registering && registration.disabled) return;
+  if (registering && (!invite || registration.disabled)) return;
   const login = identity.value.trim().toLowerCase();
   const creating = registering;
   const credentials = {
@@ -175,9 +198,11 @@ emailForm.addEventListener('submit', (event) => {
       const response = await fetch('/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: login, password: credentials.password }),
+        body: JSON.stringify({ username: login, password: credentials.password, invite }),
       });
       if (!response.ok) throw await response.json();
+      invite = '';
+      savePendingInvite('');
       setRegistration(false);
     }
     const { error } = await auth.signInWithPassword(credentials);
@@ -190,11 +215,14 @@ find('[data-sign-out]').addEventListener('click', () => void run(async () => {
   if (error) throw error;
 }));
 
+setRegistration(Boolean(invite));
 auth.onAuthStateChange((event, session) => {
   displaySession(session);
-  if (event === 'INITIAL_SESSION' && !session && !dialog.open) openAccount();
+  if (event === 'INITIAL_SESSION' && !session && !dialog.open) {
+    openAccount();
+    if (inviteValue !== null && !invite) status.textContent = errorText({ code: 'invite_unavailable' });
+  }
 });
-const callback = new URL(location.href);
 const callbackError = callback.searchParams.get('error_code') ||
   new URLSearchParams(callback.hash.slice(1)).get('error_code');
 if (callbackError) {
@@ -204,5 +232,6 @@ if (callbackError) {
 }
 
 window.vocaboxAccountStorage.ready.then(id => {
-  if (id) return import("../web-release/assets/guide.js").then(m => m.startGuides(client, id));
+  if (id) return import("/assets/guide.js").then(m => m.startGuides(client, id));
 }).catch(() => console.warn("Təlim yüklənmədi."));
+}
