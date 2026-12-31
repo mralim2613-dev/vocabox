@@ -180,7 +180,7 @@ function app(t,a,b){
 }
 function time(t,a,b){
  sceneStyle(true);
- const year=a===at(84), u=seg(t,a,a+(year?1.45:.72));
+ const year=a===at(84), u=seg(t,a,a+(year?at(87)-a+.15:.72));
  const title=part('minutes','.head'), label=part('minutes','.label');
  title.innerHTML=year?'İlin sonunda':'Hər gün';
  label.textContent=year?'dərs':'dəqiqə';
@@ -220,6 +220,6 @@ function render(t){const f=Math.round(t*FPS);
  const cur=SCENES.filter(s=>t>=s[1]).at(-1);$('world').style.transform=`scale(${1+.012*eio(seg(t,cur[1],cur[2]))})`;   // idle Ken Burns
  for(const [id,a,b,fn] of SCENES){const on=t>=a&&t<b;$(id).style.display=id===cur[0]?'block':'none';if(on)fn(t,a,b)}
  tone(t);grain(f);caption(t);$('rail').style.left=(-220+80*Math.sin(t*.6))+'px';
- $('prog').style.width=(1080*(1-4**-cl(t/TT))/(1-1/4))+'px'}
+ $('prog').style.width=(1080*(1-4**-cl(t/(TT-1/FPS)))/(1-1/4))+'px'}
 window.render=render;window.E=E;window.TT=TT;
 </script></body></html>

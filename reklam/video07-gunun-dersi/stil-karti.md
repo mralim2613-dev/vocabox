@@ -1,6 +1,6 @@
 # Bir şəkil. İki ehtimal.
 
-2027 · Günün dərsi · İngilis dili · 9:16 · 48,6 saniyə
+2027 · Günün dərsi · İngilis dili · 9:16 · 48,2 saniyə
 
 Ana səhifədə dərsə giriş üçün hazırlanıb. Yeni il kampaniyasının pulsuz təklifi yalnız hər gün açılan bir dərsə aiddir. Son kadrın çağırışı birbaşa həmin dərsə aparır. Ekran görüntüləri 390 × 844 ölçülü mobil brauzerdə Vocabox dərs səhifəsindən çəkilib. Şəxsi rəy üçün istifadəçi faylları öz köməkçisinə əlavə edir.
 
@@ -23,4 +23,4 @@ H2 və H3 gələcək sınaq ideyalarıdır. Bu montaj H1-dən istifadə edir.
 
 ## Təkrar yığma
 
-Node.js, Playwright Chromium, Python 3, NumPy, Pillow və FFmpeg ilə bu qovluqda `bash prepare.sh` icra et. Alternativ Chromium yolu üçün CHROMIUM_PATH təyin edilə bilər. `presentation.mp4` veb nüsxəsidir. Əsas montaj 1080 × 1920, 30 kadr/s, 1458 kadrdır. Üz qabığı ilk kadrdır. Görünən hərəkət 2-ci kadrda başlayır, ən uzun sabit hissə 5 kadrdır.
+Node.js, Playwright Chromium, Python 3, NumPy, SciPy, Pillow və FFmpeg ilə bu qovluqda əvvəl `bash prepare.sh`, sonra `bash finish.sh /path/to/narration.wav` icra et. Alternativ Chromium yolu üçün CHROMIUM_PATH təyin edilə bilər. `presentation.mp4` veb nüsxəsidir. Əsas montaj 1080 × 1920, 30 kadr/s, 1446 kadrdır. Üz qabığı ilk kadrdır. Görünən hərəkət 1-ci kadrda başlayır, ən uzun sabit hissə 3 kadrdır.

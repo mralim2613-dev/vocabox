@@ -279,4 +279,4 @@ Hər gün sıfırdan çəkmək 20 günü yarımçıq qoydurur. Həftədə **2 ç
 
 ## 2027-ci il üçün ayrıca kampaniya
 
-[Bir şəkil. İki ehtimal.](reklam/video07-gunun-dersi/stil-karti.md) · Ana səhifədə günün pulsuz ingilis dili dərsi · 1 yanvar. Altyazılı səssiz veb versiyası hazırdır. Səsləndirmə və səs montajı gözləmədədir. Bu təqdimat əsas məzmun təqvimindəki 7-ci günü əvəz etmir.
+[Bir şəkil. İki ehtimal.](reklam/video07-gunun-dersi/stil-karti.md) · Ana səhifədə günün pulsuz ingilis dili dərsi · 1 yanvar. Səsləndirilmiş 48,2 saniyəlik versiya hazırdır. İstifadəçinin səsi və Codex Sound effektləri ilə montaj tamamlanıb. Bu təqdimat əsas məzmun təqvimindəki 7-ci günü əvəz etmir.

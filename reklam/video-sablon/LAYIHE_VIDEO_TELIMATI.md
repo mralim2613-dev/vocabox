@@ -1,6 +1,6 @@
 ---
 name: layihe-video
-description: İstənilən layihə üçün hazır skriptdən Reels, Shorts, TikTok və tanıtım/lansman videoları hazırla — brend rəngləri, loqo, şrift və məhsul görüntüləri aktiv layihənin fayllarından avtomatik götürülür; ElevenLabs səsləndirmə, Epidemic Sound musiqi və effektləri, sözə bağlı yaşıl altyazı, irəliləyiş xətti, 30 FPS kadr-kadr render. İstifadəçi “reels düzəlt”, “video hazırla”, “tanıtım animasiyası”, “bu skripti videoya çevir”, “promo”, “lansman videosu”, “sosial media üçün video” deyəndə və ya skript/hook şəkli göndərəndə, hətta “video” sözünü işlətməsə belə animasiyalı sosial paylaşım istəyəndə bu təlimatı tətbiq et.
+description: İstənilən layihə üçün hazır skriptdən Reels, Shorts, TikTok və tanıtım/lansman videoları hazırla — brend rəngləri, loqo, şrift və məhsul görüntüləri aktiv layihənin fayllarından avtomatik götürülür; ElevenLabs səsləndirmə, Codex Sound effektləri və ayrıca fon musiqisi, sözə bağlı yaşıl altyazı, irəliləyiş xətti, 30 FPS kadr-kadr render. İstifadəçi “reels düzəlt”, “video hazırla”, “tanıtım animasiyası”, “bu skripti videoya çevir”, “promo”, “lansman videosu”, “sosial media üçün video” deyəndə və ya skript/hook şəkli göndərəndə, hətta “video” sözünü işlətməsə belə animasiyalı sosial paylaşım istəyəndə bu təlimatı tətbiq et.
 ---
 
 # Layihə videosu (universal)
@@ -20,10 +20,10 @@ Bu qaydalar layihədən asılı deyil. Yalnız istifadəçi açıq şəkildə is
 **Skript.** İstifadəçinin verdiyi skriptlə işlə: sözləri, sırasını və mənasını dəyişmə, yeni skript yazma. Skript yoxdursa, istifadəçidən istə.
 
 **Səs.**
-- Səsləndirməni ElevenLabs MCP ilə, `eleven_v4` modelində et.
+- İstifadəçinin verdiyi səs yazısı varsa onu olduğu kimi istifadə et. Hazır səs yoxdursa səsləndirməni ElevenLabs MCP ilə, `eleven_v4` modelində et.
 - Xüsusi göstəriş yoxdursa, səs **“Abbas - Engaging Delivery”**dir (`creative_list_voices(search="Abbas")`). Skript başqa dildədirsə, həmin dildə danışan səs seç və bunu istifadəçiyə de.
-- Fon musiqisini və səs effektlərini Epidemic Sound MCP ilə seç və yüklə. Bağlantı yoxdursa, hansı səs işinin gözlədiyini de və səhnələr üzərində davam et. Başqa xidmətə keçmə, səsin hazır olduğunu iddia etmə.
-- Musiqinin və hər effektin montaj üçün seçilmiş səviyyəsini bir dəfə **×1,5** et (təxminən +3,5 dB). ElevenLabs səsinə bu artımı tətbiq etmə.
+- **Səs effektlərini və mühit səslərini Codex Sound vasitəsilə yarat.** Hərəkətin vaxtını, mənbəyini, məsafəsini, müddətini və sönməsini təsvir et. Danışıq və musiqidən ayrı yarat. Effekti ekrandakı hadisəyə bağla, nitqi örtmədiyini yoxla. Bu seçim fon musiqisi qaydasını dəyişmir. Epidemic Sound yalnız fon musiqisi üçündür.
+- Musiqinin və hər effektin montaj üçün seçilmiş səviyyəsini bir dəfə **×1,5** et (təxminən +3,5 dB). Danışıq səsinə bu artımı tətbiq etmə.
 - Yekun qarışıq **−14 LUFS** (inteqral), pik ≤ −1 dBTP — `mix.py` iki keçidli loudnorm ilə avtomatik edir. Musiqi danışıqdan ≥10 dB aşağı qalır.
 
 **Format.**
@@ -48,6 +48,16 @@ Bu qaydalar layihədən asılı deyil. Yalnız istifadəçi açıq şəkildə is
 **Təhlükəsiz zona.** Bütün mətn, altyazı və vacib vizual **x 96–888, y 288–1248** qutusunda olsun (yuxarı 288, aşağı 672, sol 96, sağ 192 px istisna). Mərkəzlənmiş mətn hər iki tərəfdən 192 px (x 192–888). Boşluqlar açıq `px` ilə.
 
 **Texniki yazı yoxdur.** Kadrda BPM, FPS, kadr nömrəsi, "HOOK", "SƏHNƏ 01", spring/damping, mühərrik adı kimi istehsal məlumatı heç vaxt görünmür — yalnız kod şərhində. İstisna: real tətbiq ekranındakı real məlumat sübutdursa.
+
+### Ödəniş problemi
+
+**ElevenLabs ödəniş xətası verərsə** (məsələn, `charging_failed`, ödənilməmiş hesab və ya ödənişə bağlı kredit çatışmazlığı), təkrar ödəniş cəhdi etmə və başqa səs seçmə. İstifadəçidən əlavə təsdiq gözləmədən eyni cavabda birbaşa köçürülə bilən peşəkar səsləndirmə təlimatını və tam transkripti ver.
+
+1. Səs adı, model, dil, hədəf müddət, danışıq tempi, səsin xarakteri və fasilələri göstər. Başqa alətdə əvvəlki söhbətə ehtiyac qalmasın. Azərbaycan dilində Vocabox üçün bir nəfərlə danışan gənc, səmimi, inamlı və dinamik ton seç. Süni reklam intonasiyasından qaç. Xüsusi adların, rəqəmlərin və alınma sözlərin oxunuşunu ayrıca göstər.
+2. Rejissor təlimatını və oxunacaq tam mətni iki ayrı köçürülə bilən blokda ver. Skriptin bütün cümlələrini və ardıcıllığını saxla. Hər cümlənin və mühüm məna keçidinin önündə kvadrat mötərizədə həmin cümləyə uyğun emosiya, ton, sürət, məna vurğusu və lazım olan fasiləni qeyd et. Məsələn, [Maraqla, “qırx saniyə” sözlərini vurğula, sualın sonunda tonu qaldır], [Qısa fasilə, 0,3 saniyə], [Həyəcanla, gülümsəyərək]. Bu qeydlərin səsləndirilməməsini, yalnız təmiz danışıq ixrac edilməsini yaz. Qısa nümunə ilə kifayətlənmə.
+3. İstifadəçiyə səsi WAV və ya MP3 kimi göndərməyi de. Hazır səs gələndə onu birbaşa istifadə et. TTS-i yenidən çağırma. Söz vaxtlarını həmin yazıdan çıxar, səhnələri, yaşıl altyazı vurğularını və effektləri yenidən vaxtla. Son qarışığı dinlə və yoxla.
+
+### Oxunuş
 
 **Vurğu.** Skriptin dilində hər sözün vurğulu hecasını ayrıca yoxlama qeydində göstər. Azərbaycan dili üçün orfoepiya normalarının 6-cı bölməsinə əsaslan. ElevenLabs-ə gedən mətndə vurğu üçün apostrof, kəskin vurğu və ya əlavə simvol işlətmə, mətni adi orfoqrafiyada saxla. Hər cümlənin əsas fikir sözünü və tonun istiqamətini qeyd et.
 
@@ -138,17 +148,18 @@ Məhsul görüntüləri: playstore_assets/screenshots/*.jpg, lokal veb: npm run 
 1. **Brend** — 2-ci bölmə → `brend.md`.
 2. **Material** — skript (`skript.txt`), hook/CTA şəkilləri, yayım yeri, çağırış. Çatışmayanları bir mesajda soruş; əldə olanı təkrar istəmə.
 3. **Vurğu qeydi** — `vurgu-yoxlama.md`.
-4. **Səsləndirmə** — `creative_generate_speech(model_id="eleven_v4", voice_id=<Abbas>)`.
+4. **Hazır səs yoxdursa səsləndirmə** — `creative_generate_speech(model_id="eleven_v4", voice_id=<Abbas>)`.
    - Mətnin başına bir ümumi oxunuş teqi qoy (məs. `[curious] [engaging]`).
    - Əlavə teq yalnız vacib məna keçidlərinə: tanıtım hissəsinə `[excited]`, CTA-ya `[warmly]`.
    - Standart olaraq 2 variant gəlir. Təkrar çağırma, çünki hər çağırış kredit xərcləyir.
-5. **Söz vaxtları:**
+5. **Söz vaxtları**
+   - İstifadəçi WAV və ya MP3 göndərəndə faktiki səsi skriptlə tutuşdur, söz vaxtlarını həmin fayldan çıxar. Aşağıdakı node addımlarını yalnız ElevenLabs daxilində yaradılmış audio üçün icra et.
    - `creative_add_flow_asset_node(modality="audio", generation_id=…)` ilə node yarat.
    - Sonra `creative_transcribe_audio(model_id="eleven_scribe_v1", connect_from=[node])` çağır.
    - Nəticəni `creative_get_flow_run_status` ilə gözlə və `words` siyahısını götür.
    - Fasilələri ölç: `ffmpeg -i vo.mp3 -af silencedetect=noise=-38dB:d=0.18 -f null -`. Fikirlər arası fasiləsi 0,2–0,45 s olan variantı seç.
    - Diqqət: transkripsiya skriptin mətnini olduğu kimi qaytarır. Bu, səsin skriptə uyğunlaşdırılmasıdır, tələffüzün yoxlanması deyil. Tələffüzü istifadəçinin dinləməsini xahiş et.
-6. **Musiqi və effektlər** — `SearchRecordings` (vokalsız, mövzuya uyğun ovqat), `SearchSoundEffects` (yalnız ekranda görünən hərəkətlər üçün), sonra `DownloadRecording`/`DownloadSoundEffect`. Linklər ~15 dəqiqəyə köhnəlir: dərhal yüklə, köhnəlibsə yükləmə linkini yenidən al.
+6. **Effektlər** üçün Codex Sound `generate_audio` ilə ayrıca səs yarat. Səhnəyə uyğunlaşdır, vaxtı və səviyyəni yoxla. Fon musiqisini ayrıca idarə et.
 7. **Stil kartı** — `stil-karti.md`:
    1. əsas fikir və onu göstərən vizual üsul;
    2. material, səhnələrin düzülüşü və ritm;
@@ -259,10 +270,10 @@ Kadr sayı `T×30`, `r_frame_rate` isə `30/1` olmalıdır. Sonra 0/1/3/6/10/son
 
 ## 6. Lisenziyalar
 `lisenziyalar.txt`-yə aşağıdakıları yaz:
-- səsləndirmə: ElevenLabs, model və səs adı;
+- səsləndirmənin faktiki mənbəyi və məlumdursa səsin adı
 - Epidemic Sound treklərinin adları və müəllifləri;
-- effektlər;
+- Codex Sound ilə yaradılmış effektlər və onların səhnələri
 - istifadə olunan açıq lisenziyalı şəkillər və onların lisenziyası;
 - istifadəçinin verdiyi materiallar.
 
-İstifadəçiyə xatırlat: Epidemic Sound materialları onun hesabının lisenziyası ilə işlənir, paylaşmadan əvvəl kanalının hesaba bağlı olduğunu yoxlasın.
+Epidemic Sound musiqisi işlənibsə, istifadəçiyə paylaşmadan əvvəl həmin musiqinin lisenziyasını yoxlamağı xatırlat.
