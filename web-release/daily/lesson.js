@@ -3,6 +3,7 @@ const DEMO = false;
 const $ = (id) => document.getElementById(id);
 const pics = [];
 const paths = {
+  link: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71",
   share:
     "M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.6 10.5l6.8-4m-6.8 7 6.8 4",
   copy: "M9 9h12v12H9zM4 15H3V3h12v2",
@@ -231,7 +232,7 @@ function guide(n = 0) {
     ],
     [
       "Möhürünü paylaş",
-      "“Nəticəni paylaş” düyməsinə toxun və tətbiqi seç. Keçid görünməsə, onu şəklin altına əlavə et. İlk nəticən albomda qalır." +
+      "“Nəticəni paylaş” düyməsinə toxun və tətbiqi seç. Hekayədə keçid üçün “Hekayə üçün linki kopyala” düyməsindən istifadə et və linki stikerə yapışdır. İlk nəticən albomda qalır." +
         (DEMO ? " Sınaqda 1–3 yanvarı seçə bilərsən." : ""),
       4,
     ],
@@ -1027,6 +1028,7 @@ function result() {
       "</div>" +
       (answers.length ? btn("review", "Cavabların izahı", "tiny") : "") +
       btn("shareResult", icon("share") + "Nəticəni paylaş", "pale") +
+      btn("storyOpen", icon("link", 18) + "Hekayə üçün linki kopyala", "tiny") +
       (files.length
         ? btn("feedback", icon("save") + "Fərdi rəy al")
         : btn("talk", icon("mic") + "Danışığı məşq et")) +
@@ -1164,11 +1166,11 @@ async function picture(src) {
   });
   return im;
 }
-async function poster(data) {
+async function poster(data, story = false) {
   const { url, date, title, pts, sum, img } = data;
   const canvas = document.createElement("canvas");
   canvas.width = 1080;
-  canvas.height = 1350;
+  canvas.height = story ? 1920 : 1350;
   const c = canvas.getContext("2d"),
     ink = "#103f33",
     ivory = "#fffdef",
@@ -1207,11 +1209,30 @@ async function poster(data) {
       picture(src).catch(() => null),
     ),
   );
-  let grad = c.createLinearGradient(0, 0, 960, 1350);
+  let grad = c.createLinearGradient(0, 0, 960, canvas.height);
   grad.addColorStop(0, "#225d48");
   grad.addColorStop(1, "#0b342e");
   c.fillStyle = grad;
-  c.fillRect(0, 0, 1080, 1350);
+  c.fillRect(0, 0, 1080, canvas.height);
+  if (story) {
+    // Keep the photo below the header and leave the bottom free for a real link sticker.
+    c.save();
+    for (const [x, y] of [
+      [-90, 1900],
+      [1220, -80],
+      [1160, 2000],
+    ]) {
+      for (let r = 290; r <= 600; r += 38) {
+        c.beginPath();
+        c.arc(x, y, r, 0, Math.PI * 2);
+        c.strokeStyle = "rgba(198,239,147,.095)";
+        c.lineWidth = 3;
+        c.stroke();
+      }
+    }
+    c.restore();
+    c.translate(0, 155);
+  }
   c.save();
   box(42, 42, 996, 978, 44, ivory);
   c.clip();
@@ -1276,17 +1297,124 @@ async function poster(data) {
     c.arc(x, 789, 21, 0, Math.PI * 2);
     c.fill();
   }
-  line("Gündəlik 5 dəqiqəni", 64, 1135, 66, 800, ivory, 697);
-  line("ingilis dilinə ayır", 64, 1211, 66, 800, lime, 697);
-  line(new URL(url).host + "/dailylesson", 68, 1288, 33, 500, "#deeee0", 683);
+  line("Gündəlik 5 dəqiqəni", 64, story ? 1162 : 1135, 66, 800, ivory, 697);
+  line("ingilis dilinə ayır", 64, story ? 1244 : 1211, 66, 800, lime, 697);
+  if (!story)
+    line(new URL(url).host + "/dailylesson", 68, 1288, 33, 500, "#deeee0", 683);
   box(782, 1064, 244, 244, 26, "#fff");
   drawCode(c, url, 782, 1064, 244);
   const blob = await new Promise((ok) => canvas.toBlob(ok, "image/png"));
   if (!blob) throw new Error("PNG");
-  return new File([blob], "Vocabox-" + data.iso + ".png", {
-    type: "image/png",
-  });
+  return new File(
+    [blob],
+    "Vocabox-" + data.iso + (story ? "-story" : "") + ".png",
+    { type: "image/png" },
+  );
 }
+
+// Link stickers belong to the Story editor. Keep URL and story image separate.
+async function copyAddress(area) {
+  try {
+    await navigator.clipboard.writeText(area.value);
+    return true;
+  } catch {}
+  if (!area.isConnected) return false;
+  area.focus({ preventScroll: true });
+  area.select();
+  area.setSelectionRange(0, area.value.length);
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  }
+}
+function storyPanel(data) {
+  modal(
+    "Hekayəyə keçid əlavə et",
+    '<div class="storySheet col">' +
+      '<div class="storyLink"><span class="row" role="status" id="storyStatus">Dərsin linki</span>' +
+      '<div class="row"><input id="storyURL" readonly aria-label="Dərsin linki"><button id="storyCopy" aria-label="Linki kopyala" class="iconbtn">' +
+      icon("copy", 18) +
+      "</button></div></div>" +
+      '<div class="storyBody"><div class="storyMini"><img hidden id="storyThumb" alt="Hekayə üçün nəticə şəkli"><span hidden id="stickerHint">' +
+      icon("link", 10) +
+      "Dərsə başla</span></div>" +
+      "<ol><li>Şəkli endir və yeni hekayə aç.</li><li>Şəkli seç. Yuxarıda <b>Stikerlər → Bağlantı (Link)</b> seç.</li><li>Linki yapışdır, stikerə <b>“Dərsə başla”</b> yaz və onu şəklin aşağısına yerləşdir.</li></ol></div>" +
+      '<p class="sm">Keçid yalnız stikeri əlavə edəndə işləyəcək.</p>' +
+      '<div class="col" id="storyActions"><small role="status">Şəkil hazırlanır…</small></div></div>',
+  );
+  const dialog = $("modal"),
+    area = $("storyURL"),
+    status = $("storyStatus"),
+    actions = $("storyActions"),
+    thumb = $("storyThumb"),
+    hint = $("stickerHint");
+  area.value = data.url;
+  area.onclick = () => area.select();
+  async function copy() {
+    const done = await copyAddress(area);
+    if (!area.isConnected) return;
+    status.innerHTML = done
+      ? icon("check", 18) + "Dərsin linki kopyalandı"
+      : "Linki seçib kopyala";
+    if (done) {
+      area.setSelectionRange(0, 0);
+      area.blur();
+      area.scrollLeft = 0;
+    }
+  }
+  click("storyCopy", copy);
+  copy();
+  let active = true,
+    objectURL;
+  function dispose() {
+    if (dialog.open && actions.isConnected) return;
+    dialog.removeEventListener("close", dispose);
+    active = false;
+    if (objectURL) URL.revokeObjectURL(objectURL);
+  }
+  dialog.addEventListener("close", dispose);
+  poster(data, true)
+    .then((file) => {
+      if (!active || !actions.isConnected) return;
+      objectURL = URL.createObjectURL(file);
+      thumb.src = objectURL;
+      thumb.hidden = hint.hidden = false;
+      const payload = { files: [file] };
+      let native = false;
+      try {
+        native =
+          !!navigator.share &&
+          (!navigator.canShare || navigator.canShare(payload));
+      } catch {}
+      actions.innerHTML =
+        '<a id="saveStory" class="primary" href="' +
+        objectURL +
+        '" download="' +
+        file.name +
+        '">' +
+        icon("save", 20) +
+        "Hekayə şəklini endir</a>" +
+        (native
+          ? btn("sendStory", icon("share", 18) + "Şəkli paylaş", "outline")
+          : "") +
+        '<small id="storyNote" role="status"></small>';
+      click("sendStory", async () => {
+        try {
+          await navigator.share(payload);
+        } catch (e) {
+          if (e.name !== "AbortError" && $("storyNote"))
+            $("storyNote").textContent = "Şəkli endirib qalereyadan seç.";
+        }
+      });
+    })
+    .catch(() => {
+      if (active)
+        actions.textContent =
+          "Şəkil hazırlanmadı. Pəncərəni bağla və yenidən sına.";
+    });
+}
+
 function shareOptions(data, file) {
   const all = data.text + "\n" + data.url;
   let objectURL = file ? URL.createObjectURL(file) : null;
@@ -1384,6 +1512,7 @@ function enableShare() {
     });
   $("shareOther").disabled = true;
   click("shareOther", () => shareOptions(data, file));
+  click("storyOpen", () => storyPanel(data));
   node.onclick = async () => {
     const payload = { text: data.text, url: data.url, files: [file] };
     try {

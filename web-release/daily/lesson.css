@@ -1375,6 +1375,136 @@ header .chip {
   }
 }
 
+#storyOpen {
+  min-height: 42px;
+  color: #174938;
+  background: #edf4e7;
+  border-radius: 14px;
+  font-size: 14px;
+  padding: 7px;
+}
+.storySheet,
+.storySheet * {
+  min-width: 0;
+}
+.storyLink {
+  background: #eef6e6;
+  padding: 12px;
+  border-radius: 15px;
+}
+#storyURL {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 9px 8px;
+  color: var(--pine);
+  font: 14px system-ui;
+}
+#storyStatus {
+  font-weight: 680;
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+#storyCopy {
+  flex: none;
+  padding: 6px;
+  width: 38px;
+  min-height: 38px;
+}
+.storyBody {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.storyMini {
+  position: relative;
+  aspect-ratio: 9/16;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #edf3e9;
+}
+#storyThumb {
+  width: 100%;
+}
+#storyThumb[hidden],
+#stickerHint[hidden] {
+  display: none;
+}
+#stickerHint {
+  position: absolute;
+  left: 50%;
+  top: 81%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 4px;
+  color: #145e9a;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: clamp(7px, 2vw, 9px);
+  font-weight: 750;
+  padding: 3px 5px;
+  white-space: nowrap;
+}
+.storySheet ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.storySheet li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 25px;
+}
+.storySheet li + li {
+  margin-top: 11px;
+}
+.storySheet li:before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--pine);
+  background: #e1efce;
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+}
+.storySheet .sm {
+  font-size: 13px;
+  color: var(--pine);
+  text-align: center;
+}
+#storyNote:empty {
+  display: none;
+}
+@media (max-width: 380px) {
+  dialog:has(.storySheet) {
+    padding: 17px;
+  }
+  .storySheet ol {
+    font-size: 13px;
+  }
+  .storyBody {
+    gap: 9px;
+  }
+  .storySheet li {
+    padding-left: 22px;
+  }
+  .storySheet .primary {
+    font-size: 15px;
+  }
+}
+
 footer.foot {
   padding: 0 0 24px;
 }
