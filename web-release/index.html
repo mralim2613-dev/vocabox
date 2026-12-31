@@ -15,6 +15,17 @@ if (authCallback || matchMedia('(display-mode: standalone), (display-mode: fulls
 @media(max-width:900px){.links{display:none}.hero,.pair{gap:30px}.hero .actions{gap:12px;flex-wrap:wrap}.postcards img{width:69px;height:100px}.postcards{height:123px}.puzzle{padding:14px}.hero h1{font-size:42px}.disc{width:90px}}
 @media(max-width:740px){nav{height:60px}.brand{font-size:19px;gap:6px}.brand svg{width:32px;height:32px}nav .btn{font-size:12px;padding:9px 11px;border-radius:10px}nav .actions{gap:12px;font-size:13px}.wrap{width:92%}.hero,.pair{grid-template-columns:1fr}.hero{padding:24px 0 38px;gap:22px}.hero h1{font-size:clamp(32px,9.1vw,47px)}.intro{align-items:center}.postcards{display:none}.puzzle{justify-self:center;padding:12px;border-radius:20px;max-width:490px}.puzzle h3{font-size:17px}.hero .muted{font-size:15px;margin:8px 0 12px}.hero .actions .btn{padding:10px 14px;font-size:13px}.hero .actions{font-size:13px;gap:19px}.dots{margin:3px 0 0}.poster{min-width:133px}.rail{margin-right:-4vw;padding-right:4vw}.scene{padding:52px 0}.pair .muted,.scene .muted{margin:13px 0 0}.pair{gap:24px}.movieFooter{margin-top:10px}.movieFooter strong{font-size:19px}.movieFooter .btn{padding:12px 15px}.flash{min-height:220px}.player .space{font-size:14px}.end{padding:70px 0}.disc{width:95px}.box{height:49px}.boxes{height:75px}.quizCard h3{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+#top .dailyLink{display:flex;align-items:center;gap:12px;margin-top:17px;text-align:left;background:#fff1;border:1px solid #fff3;border-radius:16px;padding:9px 11px;font-size:16px;color:#fff}
+#top .dailyLink img{width:58px;height:55px;object-fit:cover;border-radius:10px}
+#top .dailyLink a{display:block;flex:1;line-height:1.35}
+#top .dailyLink small{display:block;color:var(--lime);font-size:13px}
+#top .dailyLink button{min-height:44px;min-width:44px;border-radius:50%;background:var(--lime);color:var(--ink)}
+#presentation{background:#102f27;color:white;border:0;border-radius:15px;padding:0;max-width:96vw;max-height:96dvh}
+#presentation::backdrop{background:#061810da}
+#presentation video{height:min(78dvh,162vw);width:auto;display:block;margin:auto;max-width:95vw}
+#presentation div{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;gap:12px;font-size:15px}
+#presentation a{color:var(--lime);font-weight:bold}
+#presentation button{padding:9px}
 </style><style>html,body{overflow:hidden;width:100%;height:100%;scroll-padding:0}
 body{background:#102520;overscroll-behavior:none}
 #stage{width:405px;height:720px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1));overflow:hidden;background:var(--cream);border-radius:20px;box-shadow:0 10px 80px #00140f44}
@@ -94,7 +105,7 @@ footer>button{flex:none}#segments{min-width:0}#segments button{min-width:0;width
 #join .offer{margin-top:15px}
 .analytics-notice{margin-top:18px;font-size:12px}
 .analytics-notice a,.analytics-notice button{text-decoration:underline}
-</style><script defer src="/assets/landing-analytics.js"></script></head><body>
+</style><script defer src="/assets/landing-analytics.js"></script><style>#top .postcards{transform:scale(.82);transform-origin:center bottom;height:185px} #top .intro{min-height:84px} #top .muted{margin-bottom:11px} #top .dailyLink{margin-top:12px} #playDaily{font-family:Arial,sans-serif}</style></head><body>
 <div id="stage" class="inverse"><header><nav class="wrap"><a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
@@ -138,7 +149,8 @@ footer>button{flex:none}#segments{min-width:0}#segments button{min-width:0;width
 <div class="intro"><h1 id="headline"></h1></div>
 <div class="dots" id="dots"></div>
 <p class="muted">Sevdiyin filmdəki sözləri əvvəlcədən məşq et. Sonra onları eşidəndə tanı.</p>
-<div class="actions"><a class="btn" href="#films">Filmini seç ↓</a><a href="#upcoming" class="line">Tezliklə →</a></div></div>
+<div class="actions"><a class="btn" href="#films">Filmini seç ↓</a><a href="#upcoming" class="line">Tezliklə →</a></div>
+<div class="dailyLink"><img src="/daily/train.webp" alt=""><a href="/dailylesson"><small>Hər gün bir pulsuz dərs</small><b>Bugünkü dərsə başla</b></a><button id="playDaily" aria-label="Dərsin təqdimatını izlə">▶︎</button></div></div>
 </section><section id="upcoming" class="scene mint" aria-labelledby="upcoming-title">
   <div class="wrap enter">
     <h2 id="upcoming-title">Tezliklə Vocabox-da</h2>
@@ -390,4 +402,18 @@ window.addEventListener('wheel',event=>{
  if(performance.now()-lastWheel>600)go(slide+Math.sign(event.deltaY));
  lastWheel=performance.now();
 },{passive:true});
+</script><dialog id="presentation">
+<video controls playsinline preload="none" poster="/daily/cover.webp" src="/daily/presentation.mp4" aria-label="Gündəlik dərsin təqdimatı"></video>
+<div><a href="/dailylesson">Dərsə başla</a><button type="button">Bağla</button></div>
+</dialog>
+<script>
+const presentation = document.getElementById('presentation');
+const dailyVideo = presentation.querySelector('video');
+document.getElementById('playDaily').onclick = () => {
+  if (ctx) stop();
+  presentation.showModal();
+  dailyVideo.play().catch(()=>{});
+};
+presentation.querySelector('button').onclick = () => presentation.close();
+presentation.onclose = () => dailyVideo.pause();
 </script></body></html>

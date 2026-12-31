@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f4ef">
+<title>Günün dərsi · Vocabox</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/daily/lesson.css">
+<script defer src="/daily/lesson.js"></script>
+</head>
+<body>
+<header><a href="/"><img src="/favicon.svg" width="34" height="34" alt="">Vocabox</a><button id="help" disabled>Təlimat</button></header>
+<main>
+<div id="loading" role="status">Günün dərsi açılır…</div>
+<div id="lesson" hidden>
+<div class="line"><strong id="day"></strong><span>5 dəqiqə</span></div>
+<nav aria-label="Dərs"><button data-page="speak">Danışıq</button><button data-page="quiz">Quiz</button><button data-page="review">Fərdi rəy</button></nav>
+<section id="speak">
+<div id="story">
+<h1 id="title" lang="en"></h1>
+<p>Şəklə bax. Səncə, nə baş verib? İngiliscə 30–40 saniyə danış.</p>
+<button id="zoom" aria-label="Şəkli böyüt"><img id="photo" alt=""><span aria-hidden="true">⛶</span></button>
+</div>
+<div id="ideas" class="card">
+<div class="line"><h2>İpucları</h2><span id="counter"></span></div>
+<div class="hint"><button id="prev" aria-label="Əvvəlki ipucu">‹</button><div lang="en" aria-live="polite"><strong id="ask"></strong><em id="stem"></em></div><button id="next" aria-label="Növbəti ipucu">›</button></div>
+</div>
+<div id="controls">
+<button id="record" class="primary"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3M8 22h8"/></svg><span id="recordLabel">Səs yaz</span></button>
+<button id="stop" hidden class="primary"><span class="square"></span>Dayandır <time id="timer">00:00</time></button>
+<p id="notice" role="status"></p>
+<audio id="player" controls hidden></audio>
+</div>
+<button class="secondary" id="toQuiz">Quizə keç</button>
+</section>
+<section id="quiz" hidden>
+<h1>Özünü yoxla</h1>
+<div class="card" id="questionBox">
+<div class="line"><strong id="count"></strong><span id="score"></span></div>
+<progress max="5" value="0"></progress>
+<h2 id="question" tabindex="-1"></h2>
+<div id="options"></div>
+<p role="status" id="reason"></p>
+<button class="primary" id="advance" hidden>Növbəti sual</button>
+</div>
+<div id="result" class="card" hidden>
+<h2 id="points" tabindex="-1"></h2>
+<p id="tip"></p>
+<button class="primary" id="toReview">Fərdi rəy al</button>
+<button id="again" class="secondary">Quizi təkrarla</button>
+</div>
+</section>
+<section id="review" hidden>
+<h1>Fərdi rəy al</h1>
+<div id="needVoice" class="card"><p>Əvvəlcə şəklə öz şərhini ver və səsini yaz.</p><button id="backSpeak" class="primary">Danışığa qayıt</button></div>
+<div id="files" hidden>
+<div id="links" class="card">
+<h2>1. Üç faylı endir</h2><p>Hər birinə ayrıca toxun.</p>
+<a download id="voice">Səs yazım</a>
+<a download id="prompt">Dərs təlimatı</a>
+<a download id="context">Şəkil təsviri</a>
+</div>
+<div class="card" id="directions">
+<h2>2. Faylları əlavə et</h2>
+<p>Səs fayllarını qəbul edən süni intellekt tətbiqində yeni söhbət aç.</p>
+<p><b>+ → Fayllar → Endirilənlər</b> bölməsindən indicə endirdiyin üç faylı seç. Lazım olsa, onları bir-bir əlavə et.</p>
+<h2>3. Göndər</h2>
+<p>Üç faylı da görəndə <b>Göndər</b> düyməsinə toxun. Mətn istənilsə, bunu yaz.</p>
+<blockquote>Təlimata uyğun olaraq səsimi təhlil et.</blockquote>
+<button id="copy">Cümləni kopyala</button>
+</div>
+<button class="secondary" id="practice">Yenidən danış</button>
+</div>
+</section>
+</div>
+</main>
+<dialog id="picture"><button id="closePic">Bağla</button><img alt=""></dialog>
+<dialog id="guide" aria-labelledby="guideHead">
+<div class="line"><strong id="stepCount"></strong><button id="skip">Keç</button></div>
+<h2 id="guideHead"></h2><p id="detail"></p>
+<div class="line"><button id="before">Geri</button><button id="after" class="primary">Növbəti</button></div>
+</dialog>
+</body></html>

@@ -1,0 +1,14 @@
+{
+  "days": {
+    "2027-01-01": "train"
+  },
+  "reserve": [
+    "market",
+    "birthday",
+    "cafe",
+    "airport",
+    "beach",
+    "museum",
+    "garden"
+  ]
+}

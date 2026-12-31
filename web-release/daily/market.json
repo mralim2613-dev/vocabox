@@ -1,0 +1,79 @@
+{
+  "title": "A Market Mishap",
+  "photo": "market.webp",
+  "alt": "Bazarda portağallar daş döşəməyə səpələnib. Velosipedli oğlan dayanıb, satıcı əllərini açıb, qadın meyvələri yığır.",
+  "ideas": [
+    [
+      "What is happening at the market?",
+      "I can see…"
+    ],
+    [
+      "Why is the vendor upset?",
+      "I think…"
+    ],
+    [
+      "Who do you think is responsible?",
+      "My guess is that…"
+    ],
+    [
+      "What would you say to the vendor?",
+      "Personally, I would…"
+    ],
+    [
+      "How could the strangers help each other?",
+      "Perhaps…"
+    ]
+  ],
+  "quiz": [
+    [
+      "What is a vendor?",
+      [
+        "Alıcı",
+        "Satıcı",
+        "Sürücü"
+      ],
+      1,
+      "Bazarda mal satan şəxsə “vendor” deyilir."
+    ],
+    [
+      "Pick up the oranges.",
+      [
+        "Portağalları yerdən götür.",
+        "Portağalları sat.",
+        "Portağalları soy."
+      ],
+      0,
+      "“Pick up” burada yerdən götürməkdir."
+    ],
+    [
+      "The oranges ___ rolling away.",
+      [
+        "is",
+        "am",
+        "are"
+      ],
+      2,
+      "“Oranges” cəm olduğu üçün “are” seçilir."
+    ],
+    [
+      "He stopped ___ help.",
+      [
+        "to",
+        "at",
+        "from"
+      ],
+      0,
+      "Məqsədi bildirmək üçün “to help” işlənir."
+    ],
+    [
+      "How would you offer help?",
+      [
+        "Whose bike is it?",
+        "Can I give you a hand?",
+        "How much is this?"
+      ],
+      1,
+      "“Give someone a hand” kiməsə kömək etməkdir."
+    ]
+  ]
+}

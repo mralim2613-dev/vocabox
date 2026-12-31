@@ -1,0 +1,79 @@
+{
+  "title": "Whose Coffee Is It?",
+  "photo": "cafe.webp",
+  "alt": "Kafedə mavi şərfli qadınla çamadanlı kişi eyni stəkana əl uzadır. Barista onlara baxır. Masada bir-birinə bənzəyən üç stəkan var.",
+  "ideas": [
+    [
+      "What are the two customers reaching for?",
+      "I can see…"
+    ],
+    [
+      "Why might they be confused?",
+      "I think…"
+    ],
+    [
+      "Who seems to be in a hurry?",
+      "My guess is that…"
+    ],
+    [
+      "How would you settle this?",
+      "Personally, I would…"
+    ],
+    [
+      "What might the barista say next?",
+      "Perhaps…"
+    ]
+  ],
+  "quiz": [
+    [
+      "“In a hurry” nə deməkdir?",
+      [
+        "Növbədə",
+        "Tələsik",
+        "Sakitcə"
+      ],
+      1,
+      "“I’m in a hurry” tələsirəm deməkdir."
+    ],
+    [
+      "What is a takeaway cup?",
+      [
+        "Birdəfəlik qaşıq",
+        "Boşqab",
+        "İçkini aparmaq üçün stəkan"
+      ],
+      2,
+      "“Takeaway” sifarişi özü ilə aparmağı bildirir."
+    ],
+    [
+      "___ coffee is this?",
+      [
+        "Whose",
+        "Who",
+        "Where"
+      ],
+      0,
+      "Əşyanın kimə aid olduğunu “whose” ilə soruşuruq."
+    ],
+    [
+      "They both reached ___ the cup.",
+      [
+        "by",
+        "for",
+        "with"
+      ],
+      1,
+      "“Reach for” bir şeyə əl uzatmaqdır."
+    ],
+    [
+      "How do you check the order politely?",
+      [
+        "Go away.",
+        "Take a seat.",
+        "Could you check the name, please?"
+      ],
+      2,
+      "“Could you …, please?” nəzakətli xahişdir."
+    ]
+  ]
+}

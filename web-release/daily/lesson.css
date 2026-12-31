@@ -1,0 +1,62 @@
+*{box-sizing:border-box}
+:root{--ink:#172f29;--pine:#204e40;--lime:#d8ed9b;--line:#dce4da;--dim:#52685e;--pale:#edf3e7}
+body{background:#f5f4ef;margin:0 auto;padding:0 16px 60px;width:min(100%,610px);font:16px/1.45 system-ui,sans-serif;color:var(--ink)}
+[hidden]{display:none!important}
+header,.line,nav,.hint,header a,button,#links a{display:flex;align-items:center}
+header,.line,.hint{justify-content:space-between}
+header{padding:18px 0 20px}
+a,button{color:inherit;font:inherit;font-weight:650;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button{background:white;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:13px;min-height:44px;padding:9px 14px}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #75a640;outline-offset:2px}
+header a{font-size:21px;font-weight:780;letter-spacing:-.7px;gap:9px}
+#help,#skip,#before{border:0;background:none;color:var(--pine);padding:8px;font-size:15px}
+.line{font-size:14px;color:var(--dim)}
+#day{color:var(--pine)}
+nav{background:#e4e9df;padding:4px;border-radius:15px;margin:12px 0 18px}
+nav button{background:none;border:0;flex:1;min-height:36px;font-size:14px;padding:7px 2px}
+nav [aria-current=true]{background:white;box-shadow:0 1px 4px #172f291c}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.9rem,7.2vw,2.4rem);letter-spacing:-.045em;line-height:1.12}
+h2{font-size:19px;line-height:1.3;letter-spacing:-.02em}
+p{color:var(--dim);margin-top:7px}
+#zoom{position:relative;background:none;display:block;overflow:hidden;padding:0;border:0;width:100%;margin-top:14px;border-radius:20px}
+#zoom img{width:100%;display:block;aspect-ratio:1.65;object-fit:cover}
+#zoom span{position:absolute;bottom:10px;right:10px;color:white;background:#102a21ce;border-radius:10px;padding:4px 10px;font-size:20px}
+.card,dialog{background:white;border:1px solid var(--line);border-radius:22px;padding:18px;color:var(--ink);margin:14px auto}
+#ideas{padding:13px 14px}
+#ideas h2{font-size:15px;color:var(--pine)}
+.hint{gap:8px;text-align:center;min-height:85px}
+.hint button{min-width:36px;font-size:26px;line-height:1;padding:0;border:0;color:var(--pine);background:var(--pale)}
+.hint em{display:block;font-size:15px;color:var(--dim);margin-top:4px}
+.primary,.secondary{width:100%;min-height:50px;background:var(--pine);color:white;border:0}
+.secondary{background:var(--lime);color:var(--ink);margin-top:10px}
+#stop{background:#983b32;font-variant-numeric:tabular-nums}
+.square{width:14px;height:14px;border-radius:3px;background:white}
+#timer{margin-left:10px}
+#notice:empty,#reason:empty{display:none}
+audio{width:100%;margin-top:10px}
+progress{accent-color:var(--pine);width:100%;height:10px;margin:12px 0 20px}
+#question{font-size:22px;margin-bottom:18px}
+#options button,#links a{justify-content:flex-start;text-align:left;padding:13px;width:100%;margin-top:8px;border-radius:12px;border:1px solid var(--line)}
+#options button.right{background:var(--pale);color:var(--pine);border-color:#629344}
+#options button.wrong{background:#fff1e9;border-color:#b04e3c;color:#862f21}
+#reason,#result p,#needVoice p{margin:16px 0}
+#points{font-size:30px;color:var(--pine)}
+#links a{justify-content:space-between;background:var(--pale)}
+#links a:after{content:"Endir ↓";color:var(--pine);font-size:14px}
+#links a.used:after{content:"Yenidən endir"}
+#directions h2:not(:first-child){margin-top:22px}
+blockquote{margin:12px 0;padding-left:12px;border-left:4px solid var(--lime)}
+dialog{margin:auto;box-shadow:0 20px 68px #0003;width:min(94vw,440px)}
+dialog::backdrop{background:#10261eb0}
+#picture{width:min(98vw,1050px);padding:8px}
+#picture img{display:block;width:100%;max-height:76vh;object-fit:contain}
+#closePic{margin:0 0 6px auto}
+#guide{position:fixed;inset:auto 0 auto;margin:0 auto;padding:12px 18px 17px}
+#guide::backdrop{background:transparent}
+#guide p{margin-bottom:12px}
+#guide .primary{width:auto;min-height:44px;padding-inline:24px}
+.spot{position:relative;z-index:4;box-shadow:0 0 0 5px #d8ed9b,0 0 0 300vmax #0a281dc2;border-radius:15px;background:#fff}
+@media(max-width:360px){body{padding-inline:11px}.hint strong{font-size:15px}.hint em{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.right,#result{animation:pop .28s ease-out}@keyframes pop{50%{transform:scale(1.02)}}}

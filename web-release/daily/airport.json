@@ -1,0 +1,79 @@
+{
+  "title": "Three Red Suitcases",
+  "photo": "airport.webp",
+  "alt": "Hava limanında sərnişin telefonunda qırmızı çamadan şəklinə baxır. Lentdə üç qırmızı çamadan var. Birinə sarı lent bağlanıb.",
+  "ideas": [
+    [
+      "What is unusual about the bags?",
+      "The first thing I notice is…"
+    ],
+    [
+      "Why might he be checking his phone?",
+      "Maybe…"
+    ],
+    [
+      "Which suitcase would you check first?",
+      "It seems to me that…"
+    ],
+    [
+      "How would you recognise your own bag?",
+      "If I were there,…"
+    ],
+    [
+      "What could go wrong if he rushed?",
+      "I imagine…"
+    ]
+  ],
+  "quiz": [
+    [
+      "Where do you collect checked bags?",
+      [
+        "Baggage claim",
+        "Boarding gate",
+        "Ticket office"
+      ],
+      0,
+      "Baqajı təhvil aldığın yer “baggage claim” adlanır."
+    ],
+    [
+      "Which word means “lent, bant”?",
+      [
+        "Pocket",
+        "Handle",
+        "Ribbon"
+      ],
+      2,
+      "“A yellow ribbon” sarı lent deməkdir."
+    ],
+    [
+      "These suitcases ___ alike.",
+      [
+        "looks",
+        "look",
+        "looking"
+      ],
+      1,
+      "Cəm mübtəda ilə “look” işlənir."
+    ],
+    [
+      "This suitcase belongs ___ me.",
+      [
+        "to",
+        "by",
+        "of"
+      ],
+      0,
+      "“Belong to” kiməsə məxsus olmaqdır."
+    ],
+    [
+      "How can he ask for assistance?",
+      [
+        "Have a nice trip!",
+        "I like red.",
+        "Could you help me find my bag?"
+      ],
+      2,
+      "“Help me find” tapmaqda kömək istəməyin bir yoludur."
+    ]
+  ]
+}

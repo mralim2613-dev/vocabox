@@ -1,0 +1,79 @@
+{
+  "title": "The Little Artist",
+  "photo": "museum.webp",
+  "alt": "Muzeydə bir qız dəftərində qırmızı yelkənli qayığın rəsmini çəkir. Yaşlı kişi əyilib onun işinə baxır. Qapının yanında mühafizəçi dayanıb.",
+  "ideas": [
+    [
+      "Which painting has caught her eye?",
+      "The first thing I notice is…"
+    ],
+    [
+      "What do you think the man is saying?",
+      "Maybe…"
+    ],
+    [
+      "Why did she choose this picture?",
+      "It seems to me that…"
+    ],
+    [
+      "Which detail would you draw first?",
+      "If I were there,…"
+    ],
+    [
+      "What story could the boat tell?",
+      "I imagine…"
+    ]
+  ],
+  "quiz": [
+    [
+      "What is a sketchbook?",
+      [
+        "Şəkil çərçivəsi",
+        "Bilet",
+        "Eskiz dəftəri"
+      ],
+      2,
+      "Rəsm və qaralamalar üçün “sketchbook” işlədilir."
+    ],
+    [
+      "What is a sailboat?",
+      [
+        "Yelkənli qayıq",
+        "Dalğa",
+        "Mayak"
+      ],
+      0,
+      "“Sail” yelkəndir."
+    ],
+    [
+      "She is ___ a boat.",
+      [
+        "draw",
+        "drawing",
+        "drew"
+      ],
+      1,
+      "İndi davam edən hərəkət üçün “is drawing” deyirik."
+    ],
+    [
+      "He is looking ___ her sketch.",
+      [
+        "on",
+        "for",
+        "at"
+      ],
+      2,
+      "“Look at” baxmaq, “look for” axtarmaq deməkdir."
+    ],
+    [
+      "How can you praise her drawing?",
+      [
+        "What a beautiful sketch!",
+        "Is this seat free?",
+        "Where is the exit?"
+      ],
+      0,
+      "“What a …!” ilə heyranlıq ifadə olunur."
+    ]
+  ]
+}

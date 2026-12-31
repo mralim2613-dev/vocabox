@@ -1,0 +1,79 @@
+{
+  "title": "A Sudden Gust",
+  "photo": "beach.webp",
+  "alt": "Gün batanda külək çimərlik çətirini suya tərəf aparır. Bir nəfər çətirə əl uzadır, digəri örtüyü yığır. Qumda piknik səbəti var.",
+  "ideas": [
+    [
+      "What is happening to the umbrella?",
+      "I can see…"
+    ],
+    [
+      "What changed during the picnic?",
+      "I think…"
+    ],
+    [
+      "What do you think the friends are saying?",
+      "My guess is that…"
+    ],
+    [
+      "Would you stay or leave? Why?",
+      "Personally, I would…"
+    ],
+    [
+      "How would you plan their next picnic?",
+      "Perhaps…"
+    ]
+  ],
+  "quiz": [
+    [
+      "What is a gust?",
+      [
+        "Dalğa",
+        "Ani külək",
+        "Sahil"
+      ],
+      1,
+      "“A gust of wind” qəfil əsən küləkdir."
+    ],
+    [
+      "What is a picnic basket?",
+      [
+        "Piknik səbəti",
+        "Çimərlik çətiri",
+        "Yemək örtüyü"
+      ],
+      0,
+      "“Basket” səbət deməkdir."
+    ],
+    [
+      "The wind ___ the umbrella away yesterday.",
+      [
+        "blow",
+        "blows",
+        "blew"
+      ],
+      2,
+      "“Blow” feilinin keçmiş zaman forması “blew”dur."
+    ],
+    [
+      "Let's pack ___ and go home.",
+      [
+        "over",
+        "up",
+        "on"
+      ],
+      1,
+      "“Pack up” əşyaları yığmaqdır."
+    ],
+    [
+      "How would you suggest leaving?",
+      [
+        "Shall we go home?",
+        "Where did we meet?",
+        "Who packed lunch?"
+      ],
+      0,
+      "“Shall we …?” ilə birgə hərəkət təklif edirik."
+    ]
+  ]
+}

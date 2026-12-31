@@ -57,6 +57,21 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/daily/calendar.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/dailylesson",
+      "destination": "/dailylesson.html"
     }
   ]
 }

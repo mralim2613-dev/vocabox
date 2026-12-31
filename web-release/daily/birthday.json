@@ -1,0 +1,79 @@
+{
+  "title": "A Quiet Surprise",
+  "photo": "birthday.webp",
+  "alt": "Əlində alış-veriş torbası olan qadın qapıda təəccüblə dayanıb. Divanın arxasında üç dost, masada şamları yanan tort, yanında bayram papaqlı it var.",
+  "ideas": [
+    [
+      "What do you see by the door?",
+      "The first thing I notice is…"
+    ],
+    [
+      "Why are the friends hiding?",
+      "Maybe…"
+    ],
+    [
+      "How does the woman feel?",
+      "It seems to me that…"
+    ],
+    [
+      "Would you enjoy this kind of surprise?",
+      "If I were there,…"
+    ],
+    [
+      "What might the dog do next?",
+      "I imagine…"
+    ]
+  ],
+  "quiz": [
+    [
+      "What does “hide” mean?",
+      [
+        "Gizlənmək",
+        "Gülmək",
+        "Çağırmaq"
+      ],
+      0,
+      "“Hide behind the sofa” divanın arxasında gizlənməkdir."
+    ],
+    [
+      "What is on the cake?",
+      [
+        "Coins",
+        "Candles",
+        "Keys"
+      ],
+      1,
+      "“Candle” şam deməkdir."
+    ],
+    [
+      "Her friends ___ waiting for her.",
+      [
+        "am",
+        "is",
+        "are"
+      ],
+      2,
+      "“Friends” cəmdir. Ona görə “are waiting” deyirik."
+    ],
+    [
+      "She looks ___.",
+      [
+        "surprised",
+        "surprise",
+        "surprisingly"
+      ],
+      0,
+      "Hissini ifadə etmək üçün “looks surprised” işlənir."
+    ],
+    [
+      "Which phrase invites her inside?",
+      [
+        "See you later!",
+        "Come on in!",
+        "Keep out!"
+      ],
+      1,
+      "“Come on in!” səmimi dəvətdir."
+    ]
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "title": "Before the Storm",
+  "photo": "garden.webp",
+  "alt": "Şəhərdə dam bağında bir qrup insan bitkilərə qulluq edir. Əlində su qabı olan kişi yaxınlaşan qara buludları göstərir. Qadın dibçəyi sığınacağa aparır.",
+  "ideas": [
+    [
+      "What are the neighbours doing?",
+      "I can see…"
+    ],
+    [
+      "Why is the man pointing at the sky?",
+      "I think…"
+    ],
+    [
+      "What might happen in ten minutes?",
+      "My guess is that…"
+    ],
+    [
+      "Which plants would you move first?",
+      "Personally, I would…"
+    ],
+    [
+      "Would you join this garden project? Why?",
+      "Perhaps…"
+    ]
+  ],
+  "quiz": [
+    [
+      "What is a rooftop garden?",
+      [
+        "İstixana",
+        "Damda salınmış bağ",
+        "Meyvə bağı"
+      ],
+      1,
+      "“Rooftop” binanın damını bildirir."
+    ],
+    [
+      "What do you use to water plants by hand?",
+      [
+        "A watering can",
+        "A wheel",
+        "A ladder"
+      ],
+      0,
+      "“Watering can” bitkiləri sulamaq üçün qabdır."
+    ],
+    [
+      "Look at those clouds! It ___ rain.",
+      [
+        "are going to",
+        "going to",
+        "is going to"
+      ],
+      2,
+      "Gördüyün əlamətə əsasən “It is going to rain” deyə bilərsən."
+    ],
+    [
+      "They want to protect the plants ___ the storm.",
+      [
+        "for",
+        "from",
+        "of"
+      ],
+      1,
+      "“Protect … from” nəyisə təhlükədən qorumaqdır."
+    ],
+    [
+      "How would you suggest working together?",
+      [
+        "Let's move the pots together.",
+        "I was here yesterday.",
+        "What colour is this?"
+      ],
+      0,
+      "“Let’s” ilə birgə hərəkət təklif olunur."
+    ]
+  ]
+}

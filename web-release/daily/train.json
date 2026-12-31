@@ -1,0 +1,79 @@
+{
+  "title": "The Last Train",
+  "photo": "train.webp",
+  "alt": "Yağışlı axşam vağzalda çamadanlı bir oğlan qatarın arxasınca qaçır. Pəncərədə bir qadın görünür. Peronda məktub, skamyada bir kişi var.",
+  "ideas": [
+    [
+      "What catches your eye on the platform?",
+      "The first thing I notice is…"
+    ],
+    [
+      "Why is the man running?",
+      "He might be trying to…"
+    ],
+    [
+      "Who left the letter on the ground?",
+      "My guess is that…"
+    ],
+    [
+      "What would you do in his place?",
+      "If I were him, I would…"
+    ],
+    [
+      "How does the story end?",
+      "A few minutes later,…"
+    ]
+  ],
+  "quiz": [
+    [
+      "“Qatara gecikdim” fikrini necə deyərsən?",
+      [
+        "I lost the train.",
+        "I missed the train.",
+        "I left the train."
+      ],
+      1,
+      "Nəqliyyata gecikəndə “miss” işlənir. “I left the train” isə qatardan düşdüyünü bildirir."
+    ],
+    [
+      "What does “platform” mean here?",
+      [
+        "Peron",
+        "Bilet kassası",
+        "Vaqon"
+      ],
+      0,
+      "“On the platform” qatarın gözlənildiyi peronda deməkdir."
+    ],
+    [
+      "He might ___ goodbye.",
+      [
+        "saying",
+        "says",
+        "say"
+      ],
+      2,
+      "“Might” sözündən sonra feil əsas formada gəlir."
+    ],
+    [
+      "If I were him, I ___ call her.",
+      [
+        "will",
+        "would",
+        "am"
+      ],
+      1,
+      "Xəyali vəziyyət üçün “If I were …, I would …” deyirik."
+    ],
+    [
+      "Qadından bir az gözləməsini nəzakətlə necə istəyərdin?",
+      [
+        "Could you wait a moment?",
+        "Did you wait long?",
+        "Where are you going?"
+      ],
+      0,
+      "“Could you …?” ilə nəzakətlə xahiş edə bilərsən."
+    ]
+  ]
+}
