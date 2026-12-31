@@ -1,0 +1,4 @@
+Vocabox loqosu, tətbiq və dərs görüntüləri layihənin özünə aiddir.
+Vağzal, bazar və ad günü şəkilləri bu dərslər üçün yaradılıb.
+Şablon layihənin reklam/video-sablon qovluğundan götürülüb.
+Səssiz versiyada üçüncü tərəf səs yazısı, musiqi və effekt yoxdur.

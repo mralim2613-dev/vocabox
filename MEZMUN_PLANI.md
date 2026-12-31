@@ -276,3 +276,7 @@ Hər gün sıfırdan çəkmək 20 günü yarımçıq qoydurur. Həftədə **2 ç
 - [ ] REKLAM_QAYDALARI Q1–Q6: səhv cavab "bir qutu geri", qiymət/pulsuz yox, faiz/müddət vədi yox, "AI" yalnız istifadəçinin öz köməkçisi, ispan dili yox, rəqib/brend/serial adı yox?
 - [ ] Əsas CTA mesaja (DM) yönləndirir, tək və aydındır? Platforma adı/loqosu yoxdur?
 - [ ] Caption-un ilk sətri ikinci hook-dur?
+
+## 2027-ci il üçün ayrıca kampaniya
+
+[Bir şəkil. İki ehtimal.](reklam/video07-gunun-dersi/stil-karti.md) · Ana səhifədə günün pulsuz ingilis dili dərsi · 1 yanvar. Altyazılı səssiz veb versiyası hazırdır. Səsləndirmə və səs montajı gözləmədədir. Bu təqdimat əsas məzmun təqvimindəki 7-ci günü əvəz etmir.
