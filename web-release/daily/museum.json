@@ -1,8 +1,57 @@
 {
   "title": "The Little Artist",
-  "photo": "museum.webp",
   "alt": "Muzeydə bir qız dəftərində qırmızı yelkənli qayığın rəsmini çəkir. Yaşlı kişi əyilib onun işinə baxır. Qapının yanında mühafizəçi dayanıb.",
-  "ideas": [
+  "intro": "Qız yelkənli qayığı çəkir. Səncə, yanındakı kişi ona nə deyir?",
+  "target": [
+    9,
+    42,
+    7,
+    "Find the guard by the door.",
+    "Guard — mühafizəçi. Mühafizəçi solda, qapının yanında dayanıb."
+  ],
+  "q": [
+    "Muzeydə rəsm çəkmək üçün necə icazə istəyərsən?",
+    [
+      "I drew this last year.",
+      "May I sketch here?",
+      "How much is a ticket?",
+      "This painting is old."
+    ],
+    1,
+    "“May I …?” icazə istəmək üçündür. “Sketch” qaralama rəsm çəkmək deməkdir."
+  ],
+  "pairs": [
+    [
+      "sail",
+      "yelkən"
+    ],
+    [
+      "frame",
+      "çərçivə"
+    ],
+    [
+      "notebook",
+      "dəftər"
+    ]
+  ],
+  "order": [
+    "Qız qayıq şəkli çəkir.",
+    [
+      "The girl",
+      "is",
+      "drawing",
+      "a boat."
+    ],
+    "İndi davam edən hərəkət üçün “is drawing” işlənir."
+  ],
+  "num": [
+    "The tour starts at a quarter to three. It’s two thirty now.",
+    "Ekskursiyanın başlamasına neçə dəqiqə qalıb?",
+    15,
+    "“A quarter to three” saat 14:45 deməkdir. Saat 14:30-dan 15 dəqiqə sonra ekskursiya başlayır."
+  ],
+  "unit": "dəqiqə",
+  "hints": [
     [
       "Which painting has caught her eye?",
       "The first thing I notice is…"
@@ -24,56 +73,5 @@
       "I imagine…"
     ]
   ],
-  "quiz": [
-    [
-      "What is a sketchbook?",
-      [
-        "Şəkil çərçivəsi",
-        "Bilet",
-        "Eskiz dəftəri"
-      ],
-      2,
-      "Rəsm və qaralamalar üçün “sketchbook” işlədilir."
-    ],
-    [
-      "What is a sailboat?",
-      [
-        "Yelkənli qayıq",
-        "Dalğa",
-        "Mayak"
-      ],
-      0,
-      "“Sail” yelkəndir."
-    ],
-    [
-      "She is ___ a boat.",
-      [
-        "draw",
-        "drawing",
-        "drew"
-      ],
-      1,
-      "İndi davam edən hərəkət üçün “is drawing” deyirik."
-    ],
-    [
-      "He is looking ___ her sketch.",
-      [
-        "on",
-        "for",
-        "at"
-      ],
-      2,
-      "“Look at” baxmaq, “look for” axtarmaq deməkdir."
-    ],
-    [
-      "How can you praise her drawing?",
-      [
-        "What a beautiful sketch!",
-        "Is this seat free?",
-        "Where is the exit?"
-      ],
-      0,
-      "“What a …!” ilə heyranlıq ifadə olunur."
-    ]
-  ]
+  "photo": "museum.webp"
 }

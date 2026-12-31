@@ -1,79 +1,78 @@
 {
   "title": "A Quiet Surprise",
-  "photo": "birthday.webp",
-  "alt": "Əlində alış-veriş torbası olan qadın qapıda təəccüblə dayanıb. Divanın arxasında üç dost, masada şamları yanan tort, yanında bayram papaqlı it var.",
-  "ideas": [
+  "intro": "Qapı açıldı. Ad günü sürprizini ilk kim üzə çıxardı?",
+  "alt": "Əlində torba olan qadın qapıda təəccüblə dayanıb. Dostları divanın arxasında gizlənib. Masada şamlı tort, yanında papaqlı it var.",
+  "target": [
+    62.5,
+    58,
+    5.5,
+    "Find the dog’s party hat.",
+    "Party hat — şənlik papağı. İtin başındakı rəngli papağa bax."
+  ],
+  "q": [
+    "Otağa girən qadının hissini ifadə et.",
     [
-      "What do you see by the door?",
-      "The first thing I notice is…"
+      "She looks surprising.",
+      "She is a surprise.",
+      "She looks surprised.",
+      "She surprises us."
+    ],
+    2,
+    "“Surprised” insanın hissini, “surprising” isə həmin hissi yaradan hadisəni təsvir edir."
+  ],
+  "pairs": [
+    [
+      "hide",
+      "gizlənmək"
     ],
     [
-      "Why are the friends hiding?",
-      "Maybe…"
+      "candle",
+      "şam"
     ],
     [
-      "How does the woman feel?",
-      "It seems to me that…"
-    ],
-    [
-      "Would you enjoy this kind of surprise?",
-      "If I were there,…"
-    ],
-    [
-      "What might the dog do next?",
-      "I imagine…"
+      "gift",
+      "hədiyyə"
     ]
   ],
-  "quiz": [
+  "order": [
+    "Dostları divanın arxasında gizlənirlər.",
     [
-      "What does “hide” mean?",
-      [
-        "Gizlənmək",
-        "Gülmək",
-        "Çağırmaq"
-      ],
-      0,
-      "“Hide behind the sofa” divanın arxasında gizlənməkdir."
+      "Her friends",
+      "are",
+      "hiding",
+      "behind",
+      "the sofa."
+    ],
+    "Hazırda gedən hərəkəti ifadə edəndə “are hiding” deyirik."
+  ],
+  "num": [
+    "The party starts at a quarter past six. It’s six now.",
+    "Şənliyə neçə dəqiqə qalıb?",
+    15,
+    "“A quarter past six” saat 18:15 deməkdir. Saat altıdan 15 dəqiqə keçmiş."
+  ],
+  "hints": [
+    [
+      "What do you see?",
+      "There are candles on…"
     ],
     [
-      "What is on the cake?",
-      [
-        "Coins",
-        "Candles",
-        "Keys"
-      ],
-      1,
-      "“Candle” şam deməkdir."
+      "Who planned this surprise?",
+      "I think her friends…"
     ],
     [
-      "Her friends ___ waiting for her.",
-      [
-        "am",
-        "is",
-        "are"
-      ],
-      2,
-      "“Friends” cəmdir. Ona görə “are waiting” deyirik."
+      "What gave the secret away?",
+      "The dog might have…"
     ],
     [
-      "She looks ___.",
-      [
-        "surprised",
-        "surprise",
-        "surprisingly"
-      ],
-      0,
-      "Hissini ifadə etmək üçün “looks surprised” işlənir."
+      "How would you feel?",
+      "I would be… because…"
     ],
     [
-      "Which phrase invites her inside?",
-      [
-        "See you later!",
-        "Come on in!",
-        "Keep out!"
-      ],
-      1,
-      "“Come on in!” səmimi dəvətdir."
+      "What will she say?",
+      "She might say…"
     ]
-  ]
+  ],
+  "unit": "dəqiqə",
+  "photo": "birthday.webp"
 }

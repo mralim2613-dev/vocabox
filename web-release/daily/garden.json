@@ -1,8 +1,57 @@
 {
   "title": "Before the Storm",
-  "photo": "garden.webp",
-  "alt": "Şəhərdə dam bağında bir qrup insan bitkilərə qulluq edir. Əlində su qabı olan kişi yaxınlaşan qara buludları göstərir. Qadın dibçəyi sığınacağa aparır.",
-  "ideas": [
+  "alt": "Damdakı bağda bir qrup insan bitkilərə qulluq edir. Əlində su qabı olan kişi yaxınlaşan qara buludları göstərir. Bir qadın əlində dibçək tutub.",
+  "intro": "Buludlar yaxınlaşır. Yağış başlamadan hansı işi bitirərdin?",
+  "target": [
+    25,
+    47,
+    7,
+    "Find the watering can.",
+    "Watering can — suçiləyən qab. Göyə işarə edən kişi onu əlində tutub."
+  ],
+  "q": [
+    "Yağışın yağacağını ehtimal etdiyini necə deyərsən?",
+    [
+      "It rained yesterday.",
+      "It never rains here.",
+      "It is raining now.",
+      "It might rain soon."
+    ],
+    3,
+    "“Might” ehtimalı bildirir. “Soon” yaxın vaxtda deməkdir."
+  ],
+  "pairs": [
+    [
+      "rooftop",
+      "dam"
+    ],
+    [
+      "soil",
+      "torpaq"
+    ],
+    [
+      "point at",
+      "işarə etmək"
+    ]
+  ],
+  "order": [
+    "Gəlin bitkiləri içəri aparaq.",
+    [
+      "Let’s",
+      "take",
+      "the plants",
+      "inside."
+    ],
+    "Birlikdə görüləcək işi təklif etmək üçün “Let’s” və feilin əsas formasından istifadə edirik."
+  ],
+  "num": [
+    "There are eighteen pots. We move half of them inside.",
+    "Çöldə neçə dibçək qalır?",
+    9,
+    "“Half of them” onların yarısı deməkdir. On səkkizin yarısı doqquzdur."
+  ],
+  "unit": "ədəd",
+  "hints": [
     [
       "What are the neighbours doing?",
       "I can see…"
@@ -24,56 +73,5 @@
       "Perhaps…"
     ]
   ],
-  "quiz": [
-    [
-      "What is a rooftop garden?",
-      [
-        "İstixana",
-        "Damda salınmış bağ",
-        "Meyvə bağı"
-      ],
-      1,
-      "“Rooftop” binanın damını bildirir."
-    ],
-    [
-      "What do you use to water plants by hand?",
-      [
-        "A watering can",
-        "A wheel",
-        "A ladder"
-      ],
-      0,
-      "“Watering can” bitkiləri sulamaq üçün qabdır."
-    ],
-    [
-      "Look at those clouds! It ___ rain.",
-      [
-        "are going to",
-        "going to",
-        "is going to"
-      ],
-      2,
-      "Gördüyün əlamətə əsasən “It is going to rain” deyə bilərsən."
-    ],
-    [
-      "They want to protect the plants ___ the storm.",
-      [
-        "for",
-        "from",
-        "of"
-      ],
-      1,
-      "“Protect … from” nəyisə təhlükədən qorumaqdır."
-    ],
-    [
-      "How would you suggest working together?",
-      [
-        "Let's move the pots together.",
-        "I was here yesterday.",
-        "What colour is this?"
-      ],
-      0,
-      "“Let’s” ilə birgə hərəkət təklif olunur."
-    ]
-  ]
+  "photo": "garden.webp"
 }

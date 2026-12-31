@@ -1,8 +1,58 @@
 {
   "title": "Three Red Suitcases",
-  "photo": "airport.webp",
   "alt": "Hava limanında sərnişin telefonunda qırmızı çamadan şəklinə baxır. Lentdə üç qırmızı çamadan var. Birinə sarı lent bağlanıb.",
-  "ideas": [
+  "intro": "Üç eyni çamadan gəlir. Hansının sənə aid olduğunu necə yoxlayardın?",
+  "target": [
+    74,
+    46,
+    5,
+    "Find the yellow ribbon.",
+    "Ribbon — lent. Sarı lent ortadakı çamadanın üstündədir."
+  ],
+  "q": [
+    "Çamadanı tanımadığını necə deyərsən?",
+    [
+      "I can’t tell which bag is mine.",
+      "My bag is heavy.",
+      "I packed my bag.",
+      "I checked in online."
+    ],
+    0,
+    "“I can’t tell” burada “ayırd edə bilmirəm” deməkdir. “Mine” mənə aid olan əşyanı bildirir."
+  ],
+  "pairs": [
+    [
+      "luggage",
+      "baqaj"
+    ],
+    [
+      "ribbon",
+      "lent"
+    ],
+    [
+      "pick up",
+      "götürmək"
+    ]
+  ],
+  "order": [
+    "O, əvvəlcə etiketi yoxlamalıdır.",
+    [
+      "He",
+      "should",
+      "check",
+      "the tag",
+      "first."
+    ],
+    "Məsləhət verərkən “should” sözündən sonra feil əsas formada gəlir."
+  ],
+  "num": [
+    "The bus leaves at half past nine. It is nine eighteen now.",
+    "Avtobusun yola düşməsinə neçə dəqiqə qalıb?",
+    12,
+    "“Half past nine” saat 09:30 deməkdir. 09:18-dən 09:30-a 12 dəqiqə var."
+  ],
+  "unit": "dəqiqə",
+  "hints": [
     [
       "What is unusual about the bags?",
       "The first thing I notice is…"
@@ -24,56 +74,5 @@
       "I imagine…"
     ]
   ],
-  "quiz": [
-    [
-      "Where do you collect checked bags?",
-      [
-        "Baggage claim",
-        "Boarding gate",
-        "Ticket office"
-      ],
-      0,
-      "Baqajı təhvil aldığın yer “baggage claim” adlanır."
-    ],
-    [
-      "Which word means “lent, bant”?",
-      [
-        "Pocket",
-        "Handle",
-        "Ribbon"
-      ],
-      2,
-      "“A yellow ribbon” sarı lent deməkdir."
-    ],
-    [
-      "These suitcases ___ alike.",
-      [
-        "looks",
-        "look",
-        "looking"
-      ],
-      1,
-      "Cəm mübtəda ilə “look” işlənir."
-    ],
-    [
-      "This suitcase belongs ___ me.",
-      [
-        "to",
-        "by",
-        "of"
-      ],
-      0,
-      "“Belong to” kiməsə məxsus olmaqdır."
-    ],
-    [
-      "How can he ask for assistance?",
-      [
-        "Have a nice trip!",
-        "I like red.",
-        "Could you help me find my bag?"
-      ],
-      2,
-      "“Help me find” tapmaqda kömək istəməyin bir yoludur."
-    ]
-  ]
+  "photo": "airport.webp"
 }

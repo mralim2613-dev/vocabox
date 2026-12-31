@@ -1,8 +1,57 @@
 {
   "title": "A Sudden Gust",
-  "photo": "beach.webp",
   "alt": "Gün batanda külək çimərlik çətirini suya tərəf aparır. Bir nəfər çətirə əl uzadır, digəri örtüyü yığır. Qumda piknik səbəti var.",
-  "ideas": [
+  "intro": "Külək çətiri aparır. Sən olsan, əvvəlcə nəyi yığışdırardın?",
+  "target": [
+    54,
+    78,
+    10,
+    "Find the open picnic basket.",
+    "Picnic basket — piknik səbəti. Səbət qumun üstündə, örtüyün yanındadır."
+  ],
+  "q": [
+    "Küləyin gücləndiyini necə deyərsən?",
+    [
+      "The wind is dying down.",
+      "The sun is setting.",
+      "The wind is picking up.",
+      "The beach is empty."
+    ],
+    2,
+    "“Pick up” külək haqqında işlənəndə güclənmək deməkdir. “Die down” isə zəifləməkdir."
+  ],
+  "pairs": [
+    [
+      "gust",
+      "qəfil külək"
+    ],
+    [
+      "blanket",
+      "örtük"
+    ],
+    [
+      "chase",
+      "arxasınca qaçmaq"
+    ]
+  ],
+  "order": [
+    "Külək çətiri apardı.",
+    [
+      "The wind",
+      "blew",
+      "the umbrella",
+      "away."
+    ],
+    "“Blow away” küləyin bir şeyi uçurub aparmasıdır. “Blow” feilinin keçmiş zaman forması “blew” olur."
+  ],
+  "num": [
+    "We packed a dozen sandwiches and ate four.",
+    "Neçə sendviç qaldı?",
+    8,
+    "“A dozen” 12 ədəddir. Dördünü yeyəndən sonra səkkizi qalır."
+  ],
+  "unit": "ədəd",
+  "hints": [
     [
       "What is happening to the umbrella?",
       "I can see…"
@@ -24,56 +73,5 @@
       "Perhaps…"
     ]
   ],
-  "quiz": [
-    [
-      "What is a gust?",
-      [
-        "Dalğa",
-        "Ani külək",
-        "Sahil"
-      ],
-      1,
-      "“A gust of wind” qəfil əsən küləkdir."
-    ],
-    [
-      "What is a picnic basket?",
-      [
-        "Piknik səbəti",
-        "Çimərlik çətiri",
-        "Yemək örtüyü"
-      ],
-      0,
-      "“Basket” səbət deməkdir."
-    ],
-    [
-      "The wind ___ the umbrella away yesterday.",
-      [
-        "blow",
-        "blows",
-        "blew"
-      ],
-      2,
-      "“Blow” feilinin keçmiş zaman forması “blew”dur."
-    ],
-    [
-      "Let's pack ___ and go home.",
-      [
-        "over",
-        "up",
-        "on"
-      ],
-      1,
-      "“Pack up” əşyaları yığmaqdır."
-    ],
-    [
-      "How would you suggest leaving?",
-      [
-        "Shall we go home?",
-        "Where did we meet?",
-        "Who packed lunch?"
-      ],
-      0,
-      "“Shall we …?” ilə birgə hərəkət təklif edirik."
-    ]
-  ]
+  "photo": "beach.webp"
 }

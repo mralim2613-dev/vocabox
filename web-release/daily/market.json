@@ -1,79 +1,77 @@
 {
   "title": "A Market Mishap",
-  "photo": "market.webp",
-  "alt": "Bazarda portağallar daş döşəməyə səpələnib. Velosipedli oğlan dayanıb, satıcı əllərini açıb, qadın meyvələri yığır.",
-  "ideas": [
+  "intro": "Portağallar yerə tökülüb. Səncə, buna kim səbəb olub?",
+  "alt": "Bazarda velosipedli oğlan dayanıb. Satıcı qollarını açıb, bir qadın yerə səpələnən portağalları yığır. Solda taxta yeşik var.",
+  "target": [
+    37.5,
+    60,
+    11,
+    "Find the front wheel of the bike.",
+    "Front wheel — ön təkər. Yeşiyin yanındakı böyük təkərə bax."
+  ],
+  "q": [
+    "Satıcıya kömək təklif et.",
     [
-      "What is happening at the market?",
-      "I can see…"
+      "Can you give me a hand?",
+      "Can I give you a hand?",
+      "Can I have an orange?",
+      "What did you buy?"
+    ],
+    1,
+    "“Give someone a hand” kiməsə kömək etməkdir. “Can you give me a hand?” deyəndə isə sən kömək istəyirsən."
+  ],
+  "pairs": [
+    [
+      "vendor",
+      "satıcı"
     ],
     [
-      "Why is the vendor upset?",
-      "I think…"
+      "pick up",
+      "yerdən götürmək"
     ],
     [
-      "Who do you think is responsible?",
-      "My guess is that…"
-    ],
-    [
-      "What would you say to the vendor?",
-      "Personally, I would…"
-    ],
-    [
-      "How could the strangers help each other?",
-      "Perhaps…"
+      "basket",
+      "səbət"
     ]
   ],
-  "quiz": [
+  "order": [
+    "Oğlan kömək etmək üçün dayandı.",
     [
-      "What is a vendor?",
-      [
-        "Alıcı",
-        "Satıcı",
-        "Sürücü"
-      ],
-      1,
-      "Bazarda mal satan şəxsə “vendor” deyilir."
+      "The boy",
+      "stopped",
+      "to",
+      "help."
+    ],
+    "Məqsədi bildirmək üçün “to help” işlənir."
+  ],
+  "num": [
+    "A dozen oranges fell. She picked up five.",
+    "Yerdə neçə portağal qaldı?",
+    7,
+    "“A dozen” 12 ədəd deməkdir. Beşini götürəndən sonra 7 portağal qalır."
+  ],
+  "hints": [
+    [
+      "What has happened?",
+      "The oranges have…"
     ],
     [
-      "Pick up the oranges.",
-      [
-        "Portağalları yerdən götür.",
-        "Portağalları sat.",
-        "Portağalları soy."
-      ],
-      0,
-      "“Pick up” burada yerdən götürməkdir."
+      "How does the vendor feel?",
+      "He looks… because…"
     ],
     [
-      "The oranges ___ rolling away.",
-      [
-        "is",
-        "am",
-        "are"
-      ],
-      2,
-      "“Oranges” cəm olduğu üçün “are” seçilir."
-    ],
-    [
-      "He stopped ___ help.",
-      [
-        "to",
-        "at",
-        "from"
-      ],
-      0,
-      "Məqsədi bildirmək üçün “to help” işlənir."
+      "What happened just before this?",
+      "I think the boy…"
     ],
     [
       "How would you offer help?",
-      [
-        "Whose bike is it?",
-        "Can I give you a hand?",
-        "How much is this?"
-      ],
-      1,
-      "“Give someone a hand” kiməsə kömək etməkdir."
+      "Can I give you…"
+    ],
+    [
+      "What happens next?",
+      "After they pick up…"
     ]
-  ]
+  ],
+  "unit": "ədəd",
+  "photo": "market.webp"
 }
