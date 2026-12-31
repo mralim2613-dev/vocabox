@@ -1,0 +1,77 @@
+{
+  "title": "Before the Storm",
+  "alt": "Damdakı bağda bir qrup insan bitkilərə qulluq edir. Əlində su qabı olan kişi yaxınlaşan qara buludları göstərir. Bir qadın əlində dibçək tutub.",
+  "intro": "Buludlar yaxınlaşır. Yağış başlamadan hansı işi bitirərdin?",
+  "target": [
+    25,
+    47,
+    7,
+    "Find the watering can.",
+    "Watering can — suçiləyən qab. Göyə işarə edən kişi onu əlində tutub."
+  ],
+  "q": [
+    "Yağışın yağacağını ehtimal etdiyini necə deyərsən?",
+    [
+      "It rained yesterday.",
+      "It never rains here.",
+      "It is raining now.",
+      "It might rain soon."
+    ],
+    3,
+    "“Might” ehtimalı bildirir. “Soon” yaxın vaxtda deməkdir."
+  ],
+  "pairs": [
+    [
+      "rooftop",
+      "dam"
+    ],
+    [
+      "soil",
+      "torpaq"
+    ],
+    [
+      "point at",
+      "işarə etmək"
+    ]
+  ],
+  "order": [
+    "Gəlin bitkiləri içəri aparaq.",
+    [
+      "Let’s",
+      "take",
+      "the plants",
+      "inside."
+    ],
+    "Birlikdə görüləcək işi təklif etmək üçün “Let’s” və feilin əsas formasından istifadə edirik."
+  ],
+  "num": [
+    "There are eighteen pots. We move half of them inside.",
+    "Çöldə neçə dibçək qalır?",
+    9,
+    "“Half of them” onların yarısı deməkdir. On səkkizin yarısı doqquzdur."
+  ],
+  "unit": "ədəd",
+  "hints": [
+    [
+      "What are the neighbours doing?",
+      "I can see…"
+    ],
+    [
+      "Why is the man pointing at the sky?",
+      "I think…"
+    ],
+    [
+      "What might happen in ten minutes?",
+      "My guess is that…"
+    ],
+    [
+      "Which plants would you move first?",
+      "Personally, I would…"
+    ],
+    [
+      "Would you join this garden project? Why?",
+      "Perhaps…"
+    ]
+  ],
+  "photo": "garden.webp"
+}

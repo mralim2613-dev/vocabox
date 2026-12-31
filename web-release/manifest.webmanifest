@@ -4,7 +4,7 @@
   "short_name": "Vocabox",
   "description": "Sözləri öyrən, dəstlərini yarat və məşq et.",
   "lang": "az",
-  "start_url": "/",
+  "start_url": "/practice.html",
   "scope": "/",
   "display": "standalone",
   "theme_color": "#173f35",

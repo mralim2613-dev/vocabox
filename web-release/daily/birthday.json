@@ -1,0 +1,78 @@
+{
+  "title": "A Quiet Surprise",
+  "intro": "Qapı açıldı. Ad günü sürprizini ilk kim üzə çıxardı?",
+  "alt": "Əlində torba olan qadın qapıda təəccüblə dayanıb. Dostları divanın arxasında gizlənib. Masada şamlı tort, yanında papaqlı it var.",
+  "target": [
+    62.5,
+    58,
+    5.5,
+    "Find the dog’s party hat.",
+    "Party hat — şənlik papağı. İtin başındakı rəngli papağa bax."
+  ],
+  "q": [
+    "Otağa girən qadının hissini ifadə et.",
+    [
+      "She looks surprising.",
+      "She is a surprise.",
+      "She looks surprised.",
+      "She surprises us."
+    ],
+    2,
+    "“Surprised” insanın hissini, “surprising” isə həmin hissi yaradan hadisəni təsvir edir."
+  ],
+  "pairs": [
+    [
+      "hide",
+      "gizlənmək"
+    ],
+    [
+      "candle",
+      "şam"
+    ],
+    [
+      "gift",
+      "hədiyyə"
+    ]
+  ],
+  "order": [
+    "Dostları divanın arxasında gizlənirlər.",
+    [
+      "Her friends",
+      "are",
+      "hiding",
+      "behind",
+      "the sofa."
+    ],
+    "Hazırda gedən hərəkəti ifadə edəndə “are hiding” deyirik."
+  ],
+  "num": [
+    "The party starts at a quarter past six. It’s six now.",
+    "Şənliyə neçə dəqiqə qalıb?",
+    15,
+    "“A quarter past six” saat 18:15 deməkdir. Saat altıdan 15 dəqiqə keçmiş."
+  ],
+  "hints": [
+    [
+      "What do you see?",
+      "There are candles on…"
+    ],
+    [
+      "Who planned this surprise?",
+      "I think her friends…"
+    ],
+    [
+      "What gave the secret away?",
+      "The dog might have…"
+    ],
+    [
+      "How would you feel?",
+      "I would be… because…"
+    ],
+    [
+      "What will she say?",
+      "She might say…"
+    ]
+  ],
+  "unit": "dəqiqə",
+  "photo": "birthday.webp"
+}

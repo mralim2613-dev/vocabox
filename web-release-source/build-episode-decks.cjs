@@ -8,8 +8,14 @@ const base = '2d5b7c4cc19fb1a72ea71570d086081f810a029a';
 const readBase = path => execFileSync('git',['show',base+':'+path],{encoding:'utf8'});
 const oldAsset = '/assets/index-BLhpsdAO.js';
 let js = readBase('web-release'+oldAsset);
-let html = readBase('web-release/index.html');
-let sw = readBase('web-release/sw.js');
+const practicePath = 'web-release/practice.html';
+const previousHtml = readFileSync(practicePath, 'utf8');
+const previousAsset = previousHtml.match(/\/assets\/index-episode-[a-f0-9]+\.js/)?.[0] || oldAsset;
+let html = readBase('web-release/index.html').replace(
+  '  <script type="module" src="/assets/vocabox-account.js"></script>',
+  '  <script src="/api/app-config"></script>\n  <script type="module" src="/assets/vocabox-account.js"></script>',
+);
+let sw = readFileSync('web-release/sw.js', 'utf8');
 function replace(value,before,after) {
   const i=value.indexOf(before);
   if(i<0 || value.indexOf(before,i+before.length)>=0) throw Error('Expected one release hook: '+before);
@@ -84,11 +90,14 @@ h(oldAsset,newAsset);
 h('<button data-tab="decks">Dəstlərim</button>','<button data-tab="decks">Dəstlərim</button><button data-tab="discover">Dəstləri kəşf et</button>');
 h('<div class="field"><label for="size">',field+'<div class="field"><label for="size">');
 h('<section id="tab-import"',section+'\n<section id="tab-import"');
-sw=replace(sw,'vocabox-leitner-2','vocabox-episodes-'+digest);
-sw=replace(sw,JSON.stringify(oldAsset),[newAsset,...modules.map(name=>'/assets/'+name+'.mjs')].map(a=>JSON.stringify(a)).join(','));
+sw=replace(sw,JSON.stringify(previousAsset),JSON.stringify(newAsset));
+for (const name of modules) {
+  const asset = JSON.stringify('/assets/' + name + '.mjs');
+  if (!sw.includes(asset)) sw=sw.replace('ASSETS=[', 'ASSETS=[' + asset + ',');
+}
 writeFileSync('web-release'+newAsset,js);
 modules.forEach((name,i)=>writeFileSync('web-release/assets/'+name+'.mjs',moduleSources[i]));
-writeFileSync('web-release/index.html',html);
+writeFileSync(practicePath,html);
 writeFileSync('web-release/sw.js',sw);
 rmSync('web-release'+oldAsset,{force:true});
 for(const name of readdirSync('web-release/assets'))if(/^index-episode-[a-f0-9]{10}\.js$/.test(name)&&'/assets/'+name!==newAsset)rmSync('web-release/assets/'+name);

@@ -1,0 +1,77 @@
+{
+  "title": "Whose Coffee Is It?",
+  "alt": "Kafedə mavi şərfli qadınla çamadanlı kişi eyni stəkana əl uzadır. Barista onlara baxır. Masada bir-birinə bənzəyən üç stəkan var.",
+  "intro": "İki əl, bir stəkan. Səncə, qəhvəni kim sifariş edib?",
+  "target": [
+    92.5,
+    9.5,
+    6,
+    "Find the clock on the wall.",
+    "Clock — saat. Saat divarın yuxarı sağ küncündədir."
+  ],
+  "q": [
+    "Sifarişi nəzakətlə necə dəqiqləşdirərsən?",
+    [
+      "Give it to me.",
+      "Where do you live?",
+      "That’s my seat.",
+      "Could you check the name, please?"
+    ],
+    3,
+    "“Could you …, please?” nəzakətli xahişdir. Burada sifarişin üzərindəki adı yoxlamağı xahiş edirsən."
+  ],
+  "pairs": [
+    [
+      "counter",
+      "piştaxta"
+    ],
+    [
+      "in a hurry",
+      "tələsik"
+    ],
+    [
+      "reach for",
+      "əl uzatmaq"
+    ]
+  ],
+  "order": [
+    "Bu qəhvə kimindir?",
+    [
+      "Whose",
+      "coffee",
+      "is",
+      "this?"
+    ],
+    "“Whose” ilə əşyanın kimə aid olduğunu soruşuruq."
+  ],
+  "num": [
+    "The coffee costs four dollars. I pay with a ten-dollar bill.",
+    "Neçə dollar pul üstü alaram?",
+    6,
+    "On dollardan dörd dolları çıxanda altı dollar qalır. “Change” pul üstü deməkdir."
+  ],
+  "unit": "dollar",
+  "hints": [
+    [
+      "What are the two customers reaching for?",
+      "I can see…"
+    ],
+    [
+      "Why might they be confused?",
+      "I think…"
+    ],
+    [
+      "Who seems to be in a hurry?",
+      "My guess is that…"
+    ],
+    [
+      "How would you settle this?",
+      "Personally, I would…"
+    ],
+    [
+      "What might the barista say next?",
+      "Perhaps…"
+    ]
+  ],
+  "photo": "cafe.webp"
+}

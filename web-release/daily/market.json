@@ -1,0 +1,77 @@
+{
+  "title": "A Market Mishap",
+  "intro": "Portağallar yerə tökülüb. Səncə, buna kim səbəb olub?",
+  "alt": "Bazarda velosipedli oğlan dayanıb. Satıcı qollarını açıb, bir qadın yerə səpələnən portağalları yığır. Solda taxta yeşik var.",
+  "target": [
+    37.5,
+    60,
+    11,
+    "Find the front wheel of the bike.",
+    "Front wheel — ön təkər. Yeşiyin yanındakı böyük təkərə bax."
+  ],
+  "q": [
+    "Satıcıya kömək təklif et.",
+    [
+      "Can you give me a hand?",
+      "Can I give you a hand?",
+      "Can I have an orange?",
+      "What did you buy?"
+    ],
+    1,
+    "“Give someone a hand” kiməsə kömək etməkdir. “Can you give me a hand?” deyəndə isə sən kömək istəyirsən."
+  ],
+  "pairs": [
+    [
+      "vendor",
+      "satıcı"
+    ],
+    [
+      "pick up",
+      "yerdən götürmək"
+    ],
+    [
+      "basket",
+      "səbət"
+    ]
+  ],
+  "order": [
+    "Oğlan kömək etmək üçün dayandı.",
+    [
+      "The boy",
+      "stopped",
+      "to",
+      "help."
+    ],
+    "Məqsədi bildirmək üçün “to help” işlənir."
+  ],
+  "num": [
+    "A dozen oranges fell. She picked up five.",
+    "Yerdə neçə portağal qaldı?",
+    7,
+    "“A dozen” 12 ədəd deməkdir. Beşini götürəndən sonra 7 portağal qalır."
+  ],
+  "hints": [
+    [
+      "What has happened?",
+      "The oranges have…"
+    ],
+    [
+      "How does the vendor feel?",
+      "He looks… because…"
+    ],
+    [
+      "What happened just before this?",
+      "I think the boy…"
+    ],
+    [
+      "How would you offer help?",
+      "Can I give you…"
+    ],
+    [
+      "What happens next?",
+      "After they pick up…"
+    ]
+  ],
+  "unit": "ədəd",
+  "photo": "market.webp"
+}

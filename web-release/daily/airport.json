@@ -1,0 +1,78 @@
+{
+  "title": "Three Red Suitcases",
+  "alt": "Hava limanında sərnişin telefonunda qırmızı çamadan şəklinə baxır. Lentdə üç qırmızı çamadan var. Birinə sarı lent bağlanıb.",
+  "intro": "Üç eyni çamadan gəlir. Hansının sənə aid olduğunu necə yoxlayardın?",
+  "target": [
+    74,
+    46,
+    5,
+    "Find the yellow ribbon.",
+    "Ribbon — lent. Sarı lent ortadakı çamadanın üstündədir."
+  ],
+  "q": [
+    "Çamadanı tanımadığını necə deyərsən?",
+    [
+      "I can’t tell which bag is mine.",
+      "My bag is heavy.",
+      "I packed my bag.",
+      "I checked in online."
+    ],
+    0,
+    "“I can’t tell” burada “ayırd edə bilmirəm” deməkdir. “Mine” mənə aid olan əşyanı bildirir."
+  ],
+  "pairs": [
+    [
+      "luggage",
+      "baqaj"
+    ],
+    [
+      "ribbon",
+      "lent"
+    ],
+    [
+      "pick up",
+      "götürmək"
+    ]
+  ],
+  "order": [
+    "O, əvvəlcə etiketi yoxlamalıdır.",
+    [
+      "He",
+      "should",
+      "check",
+      "the tag",
+      "first."
+    ],
+    "Məsləhət verərkən “should” sözündən sonra feil əsas formada gəlir."
+  ],
+  "num": [
+    "The bus leaves at half past nine. It is nine eighteen now.",
+    "Avtobusun yola düşməsinə neçə dəqiqə qalıb?",
+    12,
+    "“Half past nine” saat 09:30 deməkdir. 09:18-dən 09:30-a 12 dəqiqə var."
+  ],
+  "unit": "dəqiqə",
+  "hints": [
+    [
+      "What is unusual about the bags?",
+      "The first thing I notice is…"
+    ],
+    [
+      "Why might he be checking his phone?",
+      "Maybe…"
+    ],
+    [
+      "Which suitcase would you check first?",
+      "It seems to me that…"
+    ],
+    [
+      "How would you recognise your own bag?",
+      "If I were there,…"
+    ],
+    [
+      "What could go wrong if he rushed?",
+      "I imagine…"
+    ]
+  ],
+  "photo": "airport.webp"
+}

@@ -1,0 +1,77 @@
+{
+  "title": "A Sudden Gust",
+  "alt": "Gün batanda külək çimərlik çətirini suya tərəf aparır. Bir nəfər çətirə əl uzadır, digəri örtüyü yığır. Qumda piknik səbəti var.",
+  "intro": "Külək çətiri aparır. Sən olsan, əvvəlcə nəyi yığışdırardın?",
+  "target": [
+    54,
+    78,
+    10,
+    "Find the open picnic basket.",
+    "Picnic basket — piknik səbəti. Səbət qumun üstündə, örtüyün yanındadır."
+  ],
+  "q": [
+    "Küləyin gücləndiyini necə deyərsən?",
+    [
+      "The wind is dying down.",
+      "The sun is setting.",
+      "The wind is picking up.",
+      "The beach is empty."
+    ],
+    2,
+    "“Pick up” külək haqqında işlənəndə güclənmək deməkdir. “Die down” isə zəifləməkdir."
+  ],
+  "pairs": [
+    [
+      "gust",
+      "qəfil külək"
+    ],
+    [
+      "blanket",
+      "örtük"
+    ],
+    [
+      "chase",
+      "arxasınca qaçmaq"
+    ]
+  ],
+  "order": [
+    "Külək çətiri apardı.",
+    [
+      "The wind",
+      "blew",
+      "the umbrella",
+      "away."
+    ],
+    "“Blow away” küləyin bir şeyi uçurub aparmasıdır. “Blow” feilinin keçmiş zaman forması “blew” olur."
+  ],
+  "num": [
+    "We packed a dozen sandwiches and ate four.",
+    "Neçə sendviç qaldı?",
+    8,
+    "“A dozen” 12 ədəddir. Dördünü yeyəndən sonra səkkizi qalır."
+  ],
+  "unit": "ədəd",
+  "hints": [
+    [
+      "What is happening to the umbrella?",
+      "I can see…"
+    ],
+    [
+      "What changed during the picnic?",
+      "I think…"
+    ],
+    [
+      "What do you think the friends are saying?",
+      "My guess is that…"
+    ],
+    [
+      "Would you stay or leave? Why?",
+      "Personally, I would…"
+    ],
+    [
+      "How would you plan their next picnic?",
+      "Perhaps…"
+    ]
+  ],
+  "photo": "beach.webp"
+}

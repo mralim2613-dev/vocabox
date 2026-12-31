@@ -1,0 +1,78 @@
+{
+  "title": "The Last Train",
+  "intro": "Oğlan qatara gecikib, yoxsa son dəfə vidalaşmaq istəyir?",
+  "alt": "Yağışlı vağzalda çamadanlı oğlan qatarın arxasınca qaçır. Pəncərədə qadın görünür. Peronda zərf, skamyada bir kişi var.",
+  "target": [
+    41.6,
+    91,
+    7,
+    "Find the envelope on the platform.",
+    "Envelope — zərf. Zərf peronda, oğlanın ayağının arxasındadır."
+  ],
+  "q": [
+    "“Qatara gecikdim” fikrini necə deyərsən?",
+    [
+      "I lost the train.",
+      "I missed the train.",
+      "I left the train.",
+      "I caught the train."
+    ],
+    1,
+    "Nəqliyyata gecikəndə “miss” işlənir. “I caught the train” isə “Qatara çatdım” deməkdir."
+  ],
+  "pairs": [
+    [
+      "platform",
+      "peron"
+    ],
+    [
+      "suitcase",
+      "çamadan"
+    ],
+    [
+      "wave",
+      "əl yelləmək"
+    ]
+  ],
+  "order": [
+    "O, bəlkə də, sağollaşmaq istəyir.",
+    [
+      "He",
+      "might",
+      "want",
+      "to",
+      "say goodbye."
+    ],
+    "“Might” ehtimal bildirir. Ondan sonra feil əsas formada işlənir."
+  ],
+  "num": [
+    "It’s ten to eight. The train leaves at eight.",
+    "Qatarın yola düşməsinə neçə dəqiqə qalıb?",
+    10,
+    "“Ten to eight” saat 07:50 deməkdir. Saat səkkizə 10 dəqiqə qalır."
+  ],
+  "hints": [
+    [
+      "What do you notice on the platform?",
+      "On the platform, I can see…"
+    ],
+    [
+      "Why is he running?",
+      "He might have missed…"
+    ],
+    [
+      "Who left the envelope?",
+      "My guess is that…"
+    ],
+    [
+      "What would you do in his place?",
+      "If I were him, I would…"
+    ],
+    [
+      "How does the story end?",
+      "Ten minutes later,…"
+    ]
+  ],
+  "unit": "dəqiqə",
+  "photo": "train.webp"
+}

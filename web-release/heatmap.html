@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Vocabox · Müraciətlər və heatmap</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#172f29;font:16px/1.5 system-ui,sans-serif}
+    main{width:min(980px,94%);margin:32px auto 56px}h1,h2{line-height:1.15}h1{font-size:clamp(26px,5vw,38px);margin-bottom:12px}
+    form,.panel{background:white;border:1px solid #d3dfd6;border-radius:16px;padding:18px;margin:18px 0}
+    .fields{display:flex;gap:12px;flex-wrap:wrap;align-items:end}label{display:grid;gap:4px;font-weight:600}
+    input,select,button{font:inherit;padding:8px 10px;border:1px solid #81988c;border-radius:8px;background:#fff;color:#172f29}
+    button{cursor:pointer;background:#173f35;color:white;border-color:#173f35}button:disabled{opacity:.55;cursor:wait}
+    .copy[hidden]{display:none}.copy{display:flex;gap:8px;margin-top:12px}.copy input{flex:1;min-width:0}small{display:block;margin-top:8px}
+    table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;border-bottom:1px solid #e5ece6;padding:7px}
+    td:last-child,th:last-child{text-align:right}.plots{display:grid;grid-template-columns:minmax(260px,1fr) minmax(200px,1fr);gap:24px}
+    #grid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin:12px 0;aspect-ratio:405/720;max-width:320px}
+    #grid span{display:grid;place-content:center;background:#dce6dd;border-radius:3px;font-size:11px;color:#111}
+    @media(max-width:590px){.plots{grid-template-columns:1fr}input[type=password]{max-width:100%}}
+  </style>
+  <script defer src="/assets/heatmap.js"></script>
+</head>
+<body>
+<main>
+  <h1>Müraciətlər və heatmap</h1>
+  <form id="report">
+    <div class="fields">
+      <label>İdarəetmə açarı<input id="key" type="password" required autocomplete="current-password"></label>
+      <label>Cihaz<select id="device"><option value="mobile">Mobil</option><option value="desktop">Masaüstü</option></select></label>
+      <label>Müddət<select id="days"><option value="1">Son 24 saat</option><option value="7" selected>Son 7 gün</option><option value="30">Son 30 gün</option></select></label>
+      <button type="submit">Göstər</button>
+    </div>
+    <p id="report-status" role="status"></p>
+  </form>
+  <div id="results" hidden>
+    <section class="panel">
+      <h2>Müraciət mərhələləri</h2>
+      <table><thead><tr><th>Mərhələ</th><th>Ziyarət sayı</th></tr></thead><tbody id="funnel"></tbody></table>
+      <small>Mesaj, dəvət və hesablar WhatsApp mesajındakı istinad kodu olduqda cihaz üzrə hesablanır. Rəqəmlər seçilən müddətdə qeydə alınmış hadisələri göstərir.</small>
+    </section>
+    <section class="panel plots">
+      <div>
+        <h2>Klik xəritəsi</h2>
+        <label>Bölmə<select id="section"></select></label>
+        <div id="grid" role="img"></div>
+        <small>Hər xana həmin hissəyə klik edən ayrı ziyarətləri göstərir. Rəng xana üzrə ziyarət sayı artdıqca tündləşir.</small>
+        <p id="top-cell" aria-live="polite"></p>
+      </div>
+      <div>
+        <h2>Bölmələrə çatma</h2>
+        <table><thead><tr><th>Bölmə</th><th>Ziyarət sayı</th></tr></thead><tbody id="reach"></tbody></table>
+      </div>
+    </section>
+  </div>
+  <form id="invitations">
+    <h2>WhatsApp müraciəti və dəvət</h2>
+    <label>Mesajdakı Vocabox kodu<input id="reference" placeholder="12 simvol, varsa" spellcheck="false" autocomplete="off"></label>
+    <small>Mesajı aldıqda qeydə al. İstifadəçini təsdiqlədikdə yeddi gün qüvvədə olan dəvət linki yarat.</small>
+    <div class="fields">
+      <button type="submit" value="message">Mesajı qeydə al</button>
+      <button type="submit" value="invite">Dəvət yarat</button>
+    </div>
+    <p id="invite-status" role="status"></p>
+    <div id="output" class="copy" hidden>
+      <input id="invite-link" aria-label="Dəvət linki" readonly>
+      <button id="copy" type="button">Linki kopyala</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>

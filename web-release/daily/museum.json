@@ -1,0 +1,77 @@
+{
+  "title": "The Little Artist",
+  "alt": "Muzeydə bir qız dəftərində qırmızı yelkənli qayığın rəsmini çəkir. Yaşlı kişi əyilib onun işinə baxır. Qapının yanında mühafizəçi dayanıb.",
+  "intro": "Qız yelkənli qayığı çəkir. Səncə, yanındakı kişi ona nə deyir?",
+  "target": [
+    9,
+    42,
+    7,
+    "Find the guard by the door.",
+    "Guard — mühafizəçi. Mühafizəçi solda, qapının yanında dayanıb."
+  ],
+  "q": [
+    "Muzeydə rəsm çəkmək üçün necə icazə istəyərsən?",
+    [
+      "I drew this last year.",
+      "May I sketch here?",
+      "How much is a ticket?",
+      "This painting is old."
+    ],
+    1,
+    "“May I …?” icazə istəmək üçündür. “Sketch” qaralama rəsm çəkmək deməkdir."
+  ],
+  "pairs": [
+    [
+      "sail",
+      "yelkən"
+    ],
+    [
+      "frame",
+      "çərçivə"
+    ],
+    [
+      "notebook",
+      "dəftər"
+    ]
+  ],
+  "order": [
+    "Qız qayıq şəkli çəkir.",
+    [
+      "The girl",
+      "is",
+      "drawing",
+      "a boat."
+    ],
+    "İndi davam edən hərəkət üçün “is drawing” işlənir."
+  ],
+  "num": [
+    "The tour starts at a quarter to three. It’s two thirty now.",
+    "Ekskursiyanın başlamasına neçə dəqiqə qalıb?",
+    15,
+    "“A quarter to three” saat 14:45 deməkdir. Saat 14:30-dan 15 dəqiqə sonra ekskursiya başlayır."
+  ],
+  "unit": "dəqiqə",
+  "hints": [
+    [
+      "Which painting has caught her eye?",
+      "The first thing I notice is…"
+    ],
+    [
+      "What do you think the man is saying?",
+      "Maybe…"
+    ],
+    [
+      "Why did she choose this picture?",
+      "It seems to me that…"
+    ],
+    [
+      "Which detail would you draw first?",
+      "If I were there,…"
+    ],
+    [
+      "What story could the boat tell?",
+      "I imagine…"
+    ]
+  ],
+  "photo": "museum.webp"
+}

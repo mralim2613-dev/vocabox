@@ -24,3 +24,6 @@
 #accountButton {
   margin-inline-start: auto;
 }
+
+#accountUsernameHint { margin: 4px 0 0; line-height: 1.45; }
+#accountUsernameHint[hidden] { display: none; }
