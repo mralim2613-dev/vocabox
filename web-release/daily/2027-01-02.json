@@ -1,0 +1,48 @@
+{
+  "title": "The Missing Sock",
+  "intro": "İt ev işinə kömək edir, yoxsa corabı topa dəyişmək istəyir?",
+  "alt": "Paltar səbətinin yanında çömbələn qadın əlində qırmızı corab tutub. Qarşısında oturan itin ağzında da qırmızı corab var. Arxada paltaryuyan maşın, döşəmədə sarı tennis topu görünür.",
+  "target": [
+    62.5,
+    89.6,
+    6,
+    "Find the tennis ball on the floor.",
+    "“Tennis ball” tennis topu deməkdir. Sarı top döşəmədə, səbətlə itin pəncələri arasındadır."
+  ],
+  "q": [
+    "“Corabın o biri tayını axtarıram” fikrini ingiliscə necə deyərsən?",
+    [
+      "I’m looking at the other sock.",
+      "I’m putting on the other sock.",
+      "I’m looking for the other sock.",
+      "I’m taking off the other sock."
+    ],
+    2,
+    "“Look for” axtarmaq, “look at” isə baxmaq deməkdir. “The other sock” corabın o biri tayıdır."
+  ],
+  "pairs": [
+    ["laundry basket", "paltar səbəti"],
+    ["a pair of socks", "bir cüt corab"],
+    ["give back", "geri qaytarmaq"]
+  ],
+  "order": [
+    "İt onu geri qaytaracaqmı?",
+    ["Will", "the dog", "give", "it", "back?"],
+    "Sualda “will” mübtədadan əvvəl gəlir. “Give back” ifadəsində “it” əvəzliyi iki sözün arasında işlənir."
+  ],
+  "num": [
+    "The dog drops the sock. The woman puts half a dozen pairs of socks in the basket.",
+    "Qadın səbətə neçə ədəd corab qoyur?",
+    12,
+    "“Half a dozen” altı deməkdir. Hər cütdə iki corab var. Altı cüt 12 corab edir."
+  ],
+  "hints": [
+    ["What is in the dog’s mouth?", "The dog is holding…"],
+    ["Where did the dog find it?", "Maybe the dog found it…"],
+    ["Why is the woman smiling?", "I think she’s smiling because…"],
+    ["How would you get the sock back?", "If I were her, I’d…"],
+    ["What happens when she picks up the ball?", "As soon as she picks it up, the dog…"]
+  ],
+  "unit": "ədəd",
+  "photo": "2027-01-02.webp"
+}
